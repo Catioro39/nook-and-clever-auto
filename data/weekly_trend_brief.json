@@ -1,0 +1,279 @@
+{
+  "generated_at_utc": "2026-12-11T14:41:58.645378+00:00",
+  "publish_lead_window": "Target search wave ~January 2027 (45-60 days ahead)",
+  "seasonal_focus": "January Organization Surge & Cozy Winter Micro-Makeovers",
+  "total_signals_scanned": 36,
+  "published_projects_count": 7,
+  "seasonal_blueprints": [
+    {
+      "priority": 1,
+      "theme": "january home reset checklist",
+      "board_id": "seasonal-home-resets",
+      "board_name": "Seasonal Home Resets, Cozy Hosting & Cleaning Hacks",
+      "suggested_title": "January Home Reset Checklist: 7 Renter-Friendly Ideas Under $35",
+      "amazon_search_seed": "https://www.amazon.com/s?k=january+home+reset+checklist+organizer",
+      "recommended_templates": [
+        "editorial_band",
+        "checklist_teaser",
+        "magazine_cover"
+      ]
+    },
+    {
+      "priority": 2,
+      "theme": "small closet organization hacks",
+      "board_id": "entryway-closet-hacks",
+      "board_name": "Tiny Entryway & Small Closet Storage DIY",
+      "suggested_title": "Small Closet Organization Hacks: 7 Renter-Friendly Ideas Under $35",
+      "amazon_search_seed": "https://www.amazon.com/s?k=small+closet+organization+hacks+organizer",
+      "recommended_templates": [
+        "editorial_band",
+        "checklist_teaser",
+        "magazine_cover"
+      ]
+    },
+    {
+      "priority": 3,
+      "theme": "cool blue reading nook limewash",
+      "board_id": "weekend-micro-makeovers",
+      "board_name": "Weekend Micro Makeovers & Cool Blue Sanctuaries",
+      "suggested_title": "Cool Blue Reading Nook Limewash: 7 Renter-Friendly Ideas Under $35",
+      "amazon_search_seed": "https://www.amazon.com/s?k=cool+blue+reading+nook+limewash+organizer",
+      "recommended_templates": [
+        "editorial_band",
+        "checklist_teaser",
+        "magazine_cover"
+      ]
+    },
+    {
+      "priority": 4,
+      "theme": "IKEA fluted cabinet winter project",
+      "board_id": "ikea-thrift-flips",
+      "board_name": "IKEA Hacks & Neo-Deco Thrift Furniture Flips",
+      "suggested_title": "Ikea Fluted Cabinet Winter Project: 7 Renter-Friendly Ideas Under $35",
+      "amazon_search_seed": "https://www.amazon.com/s?k=IKEA+fluted+cabinet+winter+project+organizer",
+      "recommended_templates": [
+        "editorial_band",
+        "checklist_teaser",
+        "magazine_cover"
+      ]
+    }
+  ],
+  "top_live_opportunities": [
+    {
+      "conversion_score": 86,
+      "source": "Apartment Therapy",
+      "raw_title": "A Family of 5’s Laundry Room Wasn’t Functional Until They Added DIY Custom Cabinets",
+      "url": "https://www.apartmenttherapy.com/diy-custom-cabinets-laundry-room-ba-37704543?utm_source=RSS&utm_medium=feed&utm_campaign=Category%2FChannel%3A+main",
+      "mapped_board_id": "small-laundry-organization",
+      "mapped_board_name": "Small Laundry Room Organization & Utility Hacks",
+      "buyer_intent_hits": 4,
+      "trend_2026_hits": 1,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: A Family of 5’s Laundry Room Wasn’t Functional Until They Added DIY Cust (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 71,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9NRGNSa3pWYVF6cnpQa0NMUUZfOEZTRGpkdThhZjY1LUMxdFQwV0w0SkRvWlpfRHVheURsV0tzazg3cTYwcFNPcU1YbUlQM3A2eThBUE5DVFlCSjc1VDk4eE5PR1ZnZ0JocHdoS013Uk96WWNENENhTlJIejVCVEU?oc=5",
+      "mapped_board_id": "renter-kitchen-bath",
+      "mapped_board_name": "Renter Friendly Kitchen & Bathroom Upgrades",
+      "buyer_intent_hits": 4,
+      "trend_2026_hits": 1,
+      "seasonal_match": false,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Re (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 70,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "We Found 15 Storage And Organization Finds At Amazon For A Cozy, Clutter-Free Fall—All Under $30 - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNeE5IX2tLY09DOFFWV01Rb2VQelVXV19FU0xYZzlZTzBPZV9YRXhESURPTTlRM28tNHR1YnhqSm1rQXBXRFZDUXFxZkowdTIyckhaTTdnZDNTekcxbEt4NF9qOTk2UzdBX0NuWFJjcVRyNXpvNVgtN0lvZ2NQSmRZZ0V5aW5jejBRTnZpc19xVEEtaE16RGhTd0pUUHF1QQ?oc=5",
+      "mapped_board_id": "under-30-amazon-finds",
+      "mapped_board_name": "Under $30 Amazon Home Organization Finds",
+      "buyer_intent_hits": 3,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: We Found 15 Storage And Organization Finds At Amazon For A Cozy, Clutter (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 65,
+      "source": "Apartment Therapy",
+      "raw_title": "I Finally Stopped Using Liquid Laundry Detergent, Thanks to This Plastic-Free Find",
+      "url": "https://www.apartmenttherapy.com/proofed-laundry-detergent-sheets-review-37704307?utm_source=RSS&utm_medium=feed&utm_campaign=Category%2FChannel%3A+main",
+      "mapped_board_id": "small-laundry-organization",
+      "mapped_board_name": "Small Laundry Room Organization & Utility Hacks",
+      "buyer_intent_hits": 1,
+      "trend_2026_hits": 1,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: I Finally Stopped Using Liquid Laundry Detergent, Thanks to This Plastic (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 63,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "Clutter Taking Over? These Best-Selling Amazon Storage and Organization Finds Can Help You Reclaim Some Space - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMHFYd2dhSkVsQmkxVUhIZDd0bmJTZ2VYd3BWMmtyUjhHV2s2OTdobEkwQ1MwdDBJN1g2LVhUU0xEaWtMd1Ryak5qY1VUZV9NNmxlWk1UNkk1N2FjazlxTmtuaktobnlNT1RYcW5Ob1RrSzdMVmFzWEZ3Y2oxSjNNNnNBa3MwbDNvOGFJQjdjLTlQcXBEd1p6dHlYYWRwS0Z2RUE?oc=5",
+      "mapped_board_id": "under-30-amazon-finds",
+      "mapped_board_name": "Under $30 Amazon Home Organization Finds",
+      "buyer_intent_hits": 2,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: Clutter Taking Over? These Best-Selling Amazon Storage and Organization  (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 63,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "We Gave Professional Organizers a $100 Budget to Tidy Up Our Homes—Here’s Exactly What They Bought - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNLTU4WWVUd1JuWW4zNXRMZHFuaUhlZkR2ekNHYjZOMTJiUkdHSjFvYzBIcDNGNFpwQ1NZUHNFQWpjczdKOGFOLW44YmhUMzMycTYtNXhxakNLYUVuU25KcUxkWEhoa2VYZE9YY2dfcHd0V2dRTWFfMHJHR0g3VkMycUhMUXY4ZTU2ME9uMk4yZi16Zy1xV3ZtRm5DS2hXUnk4b053eW1R?oc=5",
+      "mapped_board_id": "under-30-amazon-finds",
+      "mapped_board_name": "Under $30 Amazon Home Organization Finds",
+      "buyer_intent_hits": 2,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: We Gave Professional Organizers a $100 Budget to Tidy Up Our Homes—Here’ (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 63,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "23 Excellent Organizers for Small Spaces | Reviews by Wirecutter - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE13ckY4aTlfMkx3eUhwb1ZfNjdqN3R3VW9MWVRnRmNJRl9zbWVnQTZTSFZTRjVRNWs1MV94Y1hJcTNpU0hxU21hTU9qQ1BEVHY4N0I3dXU0dGh2Qjh6Y016bUkzMVVzbktVbEJTUWIzM0dUUlNX?oc=5",
+      "mapped_board_id": "under-30-amazon-finds",
+      "mapped_board_name": "Under $30 Amazon Home Organization Finds",
+      "buyer_intent_hits": 2,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: 23 Excellent Organizers for Small Spaces | Reviews by Wirecutter (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 63,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "I Unearthed the Smartest Small-Space Storage Hacks on Amazon, Starting at $9 - Cosmopolitan",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUDdhTkF4LVAxeFgwVC0zaFo5anRMdHNzcVpBSTJyNkZDMUx4T0FNdlFwcmx1cms3NF9SR3Z4RGphNVpScXRXRm5kbHk4SkctYjlrNEdkY3hnREJtaS1pZVdldUNsdlQyaTRxQ3NId053SzYyYXlzYkMwRUVBakFYeTBwUWJOLUpuWFE?oc=5",
+      "mapped_board_id": "under-30-amazon-finds",
+      "mapped_board_name": "Under $30 Amazon Home Organization Finds",
+      "buyer_intent_hits": 2,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: I Unearthed the Smartest Small-Space Storage Hacks on Amazon, Starting a (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 63,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "23 Amazon Storage Solutions That Will Tidy Up Every Room in Your Home This Month - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA5VlZXZ01iRl9yUDVEanZka0UwbzVjX3MwY1FoWU1RSE92RnB4ZVhLb21ScGhNNWl4T25MS28yTjNaS0RzUlAzTkMwMk4zQW1LcXZsZS1oYlh1WTFWT0RmV1h1bWticXV5NnY4NkFNZURRTGtT?oc=5",
+      "mapped_board_id": "under-30-amazon-finds",
+      "mapped_board_name": "Under $30 Amazon Home Organization Finds",
+      "buyer_intent_hits": 2,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: 23 Amazon Storage Solutions That Will Tidy Up Every Room in Your Home Th (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 56,
+      "source": "Apartment Therapy",
+      "raw_title": "She Keeps an Egg Carton Next to Her Dryer (It’s Ingenious!)",
+      "url": "https://www.apartmenttherapy.com/egg-carton-next-to-dryer-hack-37704205?utm_source=RSS&utm_medium=feed&utm_campaign=Category%2FChannel%3A+main",
+      "mapped_board_id": "small-laundry-organization",
+      "mapped_board_name": "Small Laundry Room Organization & Utility Hacks",
+      "buyer_intent_hits": 1,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: She Keeps an Egg Carton Next to Her Dryer (It’s Ingenious!) (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 56,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "The Best Solutions for Organizing a Closet of Any Size - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8weHg3WmRsT2dBMXNGZU1lbk01Q1dOSUlvUTY3bUp0V2JPenFGUmt3cFdKVTZpQTZ6QjJMWmd5SlVndEdRTHNBM196V0NhVHQxelljM28tUVRsZjZOcTBGUmItZFRUTnZzV0xVX25jSlhoU2ZwYWc?oc=5",
+      "mapped_board_id": "entryway-closet-hacks",
+      "mapped_board_name": "Tiny Entryway & Small Closet Storage DIY",
+      "buyer_intent_hits": 1,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: The Best Solutions for Organizing a Closet of Any Size (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    },
+    {
+      "conversion_score": 56,
+      "source": "Google News: Small Space Makeovers",
+      "raw_title": "The 8 Best Closet Systems to Organize Your Wardrobe - Better Homes & Gardens",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBqRFg3RjJZd0dibmlFM3huN3M3RTBuUlRGWHBoWTdidDE3Z1lNQWJNdHRYLWx1R3QxZ3ZEb252aElzMFJtdWQ3a3dnR053anpBZURqa2U2RktINmk1?oc=5",
+      "mapped_board_id": "entryway-closet-hacks",
+      "mapped_board_name": "Tiny Entryway & Small Closet Storage DIY",
+      "buyer_intent_hits": 1,
+      "trend_2026_hits": 0,
+      "seasonal_match": true,
+      "novelty_warning": false,
+      "adapted_nook_and_clever_angle": "Renter-Friendly Weekend Guide: The 8 Best Closet Systems to Organize Your Wardrobe (Under $45 + Supply List)",
+      "recommended_pin_templates": [
+        "split_collage",
+        "checklist_teaser",
+        "editorial_band"
+      ]
+    }
+  ]
+}

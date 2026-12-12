@@ -1,0 +1,121 @@
+{
+  "slug": "diy-textured-plaster-wall-art-under-25",
+  "title": "DIY Textured Plaster Wall Art for $22 (Looks Like a $280 Gallery Piece)",
+  "short_title": "DIY Plaster Wall Art ($22)",
+  "meta_description": "Make minimalist organic textured plaster wall art using $7 joint compound, a notched trowel, and a thrifted canvas—complete supply list and frame hack under $25.",
+  "board_id": "budget-wall-art-decor",
+  "secondary_board_id": "weekend-micro-makeovers",
+  "published_date": "2026-12-11",
+  "updated_date": "2026-12-11",
+  "hero_image": "assets/photos/plaster-art-hero.jpg",
+  "detail_image": "assets/photos/diy-supplies-flatlay.jpg",
+  "trend_tag": "Textured Wall Art +160%",
+  "specs": {
+    "budget": "$22",
+    "time": "1 Hour (+ Overnight Dry)",
+    "difficulty": "Beginner",
+    "renter_friendly": "Hangs with Command Strips",
+    "space_needed": "Dining table + drop cloth"
+  },
+  "intro": [
+    "Oversized minimalist textured art is one of the easiest ways to anchor a blank rental living room wall—but boutique 24×36 pieces regularly cost $250 to $450.",
+    "You can make a museum-calm neutral arch or wave relief in one hour using pre-mixed drywall joint compound, a cheap notched tile trowel, and a thrifted canvas you paint right over. No drawing skill required."
+  ],
+  "why_it_works": "Real drywall joint compound dries with subtle sculptural ridges that catch side window light throughout the day—far richer than flat printed posters—and sealing it with matte beige-white paint prevents chalky dust or hairline cracks.",
+  "supplies": [
+    {
+      "name": "Pre-Mixed Lightweight Drywall Joint Compound (1 Quart)",
+      "price": "$7",
+      "why": "Spreads smoothly like thick frosting and dries lighter so large canvases stay Command-strip friendly.",
+      "amazon_query": "pre mixed lightweight drywall joint compound quart",
+      "amazon_url": ""
+    },
+    {
+      "name": "1/4-Inch Square-Notch Plastic Tile Spreader Trowel",
+      "price": "$5",
+      "why": "Creates crisp, continuous architectural grooves in a single sweeping motion.",
+      "amazon_query": "1/4 inch square notch plastic adhesive spreader trowel",
+      "amazon_url": ""
+    },
+    {
+      "name": "24 x 36 Inch Stretched Canvas (or Thrifted Artwork to Paint Over)",
+      "price": "$10",
+      "why": "Check thrift stores for framed $8 canvases—you get the wood frame for free and simply gesso right over the old print.",
+      "amazon_query": "24x36 blank stretched canvas value pack",
+      "amazon_url": ""
+    },
+    {
+      "name": "Heavy-Duty Velcro Picture Hanging Strips (16 lb Rated)",
+      "price": "$8",
+      "why": "Hangs large lightweight plaster canvases flush on apartment walls with zero nail holes.",
+      "amazon_query": "command large picture hanging strips 16 lb value pack",
+      "amazon_url": ""
+    }
+  ],
+  "steps": [
+    {
+      "heading": "1. Mix 15% Matte White Paint Into Your Joint Compound",
+      "body": "Scoop 2 cups of lightweight joint compound into a disposable bowl and stir in 3 tablespoons of matte warm-white or cream wall paint plus 1 tablespoon of white PVA glue. The glue prevents hairline cracking as it dries."
+    },
+    {
+      "heading": "2. Spread an Even 1/8-Inch Base Coat",
+      "body": "Using a flat putty knife, frost the entire canvas with a smooth 1/8-inch layer of your mixture. Do not leave thick mounds over 1/4 inch—thick spots take 48 hours to dry and crack easily."
+    },
+    {
+      "heading": "3. Sweep Your Notched Trowel in One Confident Arch",
+      "body": "Hold the notched tile spreader at a 45-degree angle and sweep a single continuous arch or S-curve across the wet compound. Wipe the teeth clean between passes. Not happy with a pass? Scrape it smooth with your putty knife and try again—you have 20 minutes of open work time."
+    },
+    {
+      "heading": "4. Dry Flat Overnight & Soften Sharp Edges",
+      "body": "Let the canvas dry completely flat for 24 hours (propping it up early makes thick plaster sag). Lightly kiss any overly jagged ridges with a fine sanding sponge so the grooves feel velvety and intentional."
+    },
+    {
+      "heading": "5. Seal with Matte Paint & Hang with Zero Nails",
+      "body": "Brush on one final coat of matte warm cream, travertine beige, or soft terracotta paint to lock in the texture and stop chalk transfer. Attach four pairs of heavy-duty velcro hanging strips along the wood stretcher frame and press firmly to your wall."
+    }
+  ],
+  "mistakes_to_avoid": [
+    "Using pure joint compound with no glue or paint on a flexible canvas—the fabric flexes and causes spiderweb cracks.",
+    "Piling plaster 1/2 inch thick; keep ridges under 1/4 inch so the piece stays light enough for rental Command strips.",
+    "Hanging the canvas in direct damp bathroom steam unless sealed with two coats of matte polycrylic."
+  ],
+  "faqs": [
+    {
+      "q": "Will joint compound art crack on a regular canvas?",
+      "a": "Adding 1 tablespoon of PVA craft glue (or Mod Podge) per 2 cups of lightweight joint compound adds just enough flexibility to prevent cracks on stretched canvas."
+    },
+    {
+      "q": "How do I frame a large DIY plaster canvas cheaply?",
+      "a": "Glue four thin 1×2 pine lattice strips around the outside edges of the canvas with wood glue and stain them warm walnut—creates a $12 designer floater frame."
+    }
+  ],
+  "pin_variants": [
+    {
+      "template": "magazine_cover",
+      "hook_badge": "NO ART SKILLS NEEDED",
+      "headline": "Make $280 Textured Plaster Wall Art for Just $22",
+      "subheadline": "The PVA glue trick that stops canvas cracking + supply list",
+      "pin_title": "DIY Textured Plaster Wall Art Under $25 (No-Crack Canvas Trick)",
+      "pin_description": "Want oversized neutral textured wall art without spending $300? Make your own sculptural plaster arch canvas in 1 hour using $7 joint compound, a notched spreader, and our no-crack glue mix. Tap for exact ratios!",
+      "alt_text": "Warm sunlit apartment interior showcasing textured minimalist wall art styled above a fluted oak cabinet."
+    },
+    {
+      "template": "editorial_band",
+      "hook_badge": "$22 THRIFT CANVAS HACK",
+      "headline": "Easy DIY Textured Plaster Art Using a $5 Tile Spreader",
+      "subheadline": "1-hour weekend craft • Lightweight for renter hanging strips",
+      "pin_title": "Easy DIY Textured Plaster Canvas Art Tutorial Under $25",
+      "pin_description": "Paint right over an $8 thrift store canvas with lightweight joint compound and a notched tile trowel for custom gallery texture. Includes our cheap $12 DIY floater frame hack!",
+      "alt_text": "Minimalist textured DIY plaster art styling idea for budget-friendly small apartment walls."
+    },
+    {
+      "template": "bold_lower_third",
+      "hook_badge": "1-HOUR BUDGET CRAFT",
+      "headline": "Stop Paying $300 for Textured Wall Art — Make It for $22",
+      "subheadline": "Exact joint compound + glue formula + $12 floater frame hack",
+      "pin_title": "Budget DIY Textured Wall Art Tutorial ($22 Gallery Dupe)",
+      "pin_description": "Skip flat cheap posters and make real architectural plaster relief art in one afternoon. Learn the exact thickness limit so your canvas never cracks and hangs safely with Command strips.",
+      "alt_text": "Editorial budget DIY textured art and fluted oak styling in a sunlit modern apartment."
+    }
+  ]
+}

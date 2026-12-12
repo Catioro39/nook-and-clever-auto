@@ -1,0 +1,130 @@
+[
+  {
+    "id": "small-laundry-organization",
+    "slug": "laundry-organization",
+    "name": "Small Laundry Room Organization & Utility Hacks",
+    "short_label": "Laundry & Utility",
+    "trend_signal": "Utility & laundry room organization searches surged +390% — extreme save rate and high Amazon basket conversion.",
+    "description": "Clever small laundry room organization ideas, narrow rolling carts, magnetic washer storage, budget shelf upgrades, and renter-friendly utility closet makeovers under $40.",
+    "primary_keywords": [
+      "small laundry room organization",
+      "laundry closet hacks",
+      "narrow laundry cart ideas",
+      "budget laundry room makeover",
+      "renter friendly laundry storage"
+    ],
+    "accent_color": "#486557"
+  },
+  {
+    "id": "renter-kitchen-bath",
+    "slug": "renter-kitchen-bath",
+    "name": "Renter Friendly Kitchen & Bathroom Upgrades",
+    "short_label": "Renter Upgrades",
+    "trend_signal": "Evergreen #1 high-intent US Pinterest category; peel-and-stick, contact paper, and no-drill hardware convert reliably on Amazon.",
+    "description": "Landlord-safe renter friendly kitchen and bathroom upgrades you can install in one weekend. Peel-and-stick backsplash, no-drill shelves, cabinet hardware swaps, and under-sink organization.",
+    "primary_keywords": [
+      "renter friendly kitchen makeover",
+      "peel and stick backsplash ideas",
+      "renter friendly bathroom upgrades",
+      "no drill bathroom storage",
+      "apartment kitchen hacks"
+    ],
+    "accent_color": "#C45D3E"
+  },
+  {
+    "id": "weekend-micro-makeovers",
+    "slug": "micro-makeovers",
+    "name": "Weekend Micro Makeovers & Cool Blue Sanctuaries",
+    "short_label": "Micro-Makeovers",
+    "trend_signal": "2026 breakout trend: achievable 2-hour projects (painting doors, bookshelf backs, limewash reading nooks in icy/cool blue tones).",
+    "description": "High-impact weekend micro-makeovers you can finish before Sunday dinner. Limewash accent walls, cool blue reading nooks, painted trim and doors, and small apartment resets under $50.",
+    "primary_keywords": [
+      "weekend DIY room makeover",
+      "cool blue bedroom decor",
+      "DIY limewash wall tutorial",
+      "small apartment reading nook",
+      "budget micro makeover ideas"
+    ],
+    "accent_color": "#547387"
+  },
+  {
+    "id": "ikea-thrift-flips",
+    "slug": "furniture-flips",
+    "name": "IKEA Hacks & Neo-Deco Thrift Furniture Flips",
+    "short_label": "Furniture Flips",
+    "trend_signal": "Neo-Deco 'affordable luxury' + FunHaus bold thrift flips are replacing minimalist beige across Pinterest Smart Feed.",
+    "description": "Turn flat-pack IKEA pieces and thrift store finds into custom Neo-Deco furniture. Fluted pole-wrap doors, brass hardware upgrades, scalloped trim, and bold paint flips with exact supply lists.",
+    "primary_keywords": [
+      "IKEA cabinet hack fluted",
+      "thrift store furniture flip",
+      "neo deco furniture DIY",
+      "budget sideboard makeover",
+      "DIY pole wrap dresser"
+    ],
+    "accent_color": "#C6923A"
+  },
+  {
+    "id": "entryway-closet-hacks",
+    "slug": "entryway-closets",
+    "name": "Tiny Entryway & Small Closet Storage DIY",
+    "short_label": "Entryway & Closets",
+    "trend_signal": "High buyer intent for renters and starter homes lacking mudrooms; heavy clicks on slim shoe cabinets, wall hooks, and vertical racks.",
+    "description": "Small entryway drop zones, slim hallway storage, and tiny reach-in closet organization hacks. Maximize every square inch with budget-friendly wall hooks, narrow benches, and vertical dividers.",
+    "primary_keywords": [
+      "small entryway organization",
+      "no foyer entryway ideas",
+      "tiny closet storage hacks",
+      "renter friendly mudroom DIY",
+      "narrow hallway storage ideas"
+    ],
+    "accent_color": "#486557"
+  },
+  {
+    "id": "budget-wall-art-decor",
+    "slug": "wall-art-decor",
+    "name": "Budget DIY Wall Art, Plaster & Upcycled Decor",
+    "short_label": "Wall Art & Crafts",
+    "trend_signal": "Afrohemian textiles, DIY plaster textured art, and curated vintage framing are growing +130% to +220% in Pinterest craft searches.",
+    "description": "Easy DIY textured plaster art, framed vintage ephemera, woven natural fiber wall hangings, and budget gallery wall tutorials that make blank rental walls look designer-curated.",
+    "primary_keywords": [
+      "DIY textured plaster wall art",
+      "budget gallery wall ideas",
+      "upcycled frame decor DIY",
+      "air dry clay home decor",
+      "renter friendly wall art hacks"
+    ],
+    "accent_color": "#C45D3E"
+  },
+  {
+    "id": "under-30-amazon-finds",
+    "slug": "amazon-home-finds",
+    "name": "Under $30 Amazon Home Organization Finds",
+    "short_label": "Under $30 Finds",
+    "trend_signal": "Highest direct Amazon Associates conversion rate on Pinterest when paired with explicit price hooks ('$24 Amazon Find').",
+    "description": "Tested under-$30 Amazon home organization finds, clever under-sink pull-outs, clear pantry bins, cordless cabinet lights, and renter-approved storage upgrades that actually solve clutter.",
+    "primary_keywords": [
+      "Amazon home organization finds under 30",
+      "under sink bathroom organizer Amazon",
+      "small kitchen Amazon must haves",
+      "renter friendly Amazon upgrades",
+      "best budget home organizers"
+    ],
+    "accent_color": "#C6923A"
+  },
+  {
+    "id": "seasonal-home-resets",
+    "slug": "seasonal-resets",
+    "name": "Seasonal Home Resets, Cozy Hosting & Cleaning Hacks",
+    "short_label": "Seasonal Resets",
+    "trend_signal": "Pinterest traffic peaks 45-60 days before every season/holiday (New Year Reset, Spring Refresh, Back-to-School, Fall Cozy, Holiday Hosting).",
+    "description": "Practical seasonal home reset checklists, natural DIY cleaning sprays, small-space cozy styling, and budget hosting prep published 60 days ahead so your home is always ready.",
+    "primary_keywords": [
+      "Sunday home reset checklist",
+      "spring home organization reset",
+      "cozy fall apartment decor budget",
+      "natural DIY cleaning recipes",
+      "small space holiday hosting tips"
+    ],
+    "accent_color": "#547387"
+  }
+]

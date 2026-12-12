@@ -1,0 +1,127 @@
+{
+  "slug": "ikea-cabinet-neo-deco-fluted-flip",
+  "title": "IKEA Ivar to Neo-Deco Fluted Sideboard: The $46 Pole-Wrap Weekend Flip",
+  "short_title": "Neo-Deco Fluted Cabinet Flip ($46)",
+  "meta_description": "Turn a basic flat-pack IKEA cabinet or thrifted console into a designer Neo-Deco fluted oak sideboard using flexible pole wrap and brass half-moon pulls for $46.",
+  "board_id": "ikea-thrift-flips",
+  "secondary_board_id": "weekend-micro-makeovers",
+  "published_date": "2026-12-11",
+  "updated_date": "2026-12-11",
+  "hero_image": "assets/photos/fluted-cabinet-hero.jpg",
+  "detail_image": "assets/photos/diy-supplies-flatlay.jpg",
+  "trend_tag": "Neo-Deco Trend 2026",
+  "specs": {
+    "budget": "$46",
+    "time": "2.5 Hours",
+    "difficulty": "Beginner–Intermediate",
+    "renter_friendly": "Freestanding Furniture",
+    "space_needed": "Any 31–48 inch cabinet"
+  },
+  "intro": [
+    "Custom fluted oak sideboards are selling for $900 to $1,800 right now as Neo-Deco craftsmanship replaces flat white laminate. The good news: you can get the exact architectural texture on a basic IKEA Ivar cabinet—or any flat-front thrift store console—for under $50 in supplies.",
+    "The secret is flexible oak-veneered pole wrap (sold in rolls at hardware stores and online), which cuts cleanly with a sharp utility knife along the fabric backing—no table saw required."
+  ],
+  "why_it_works": "Vertical wood fluting creates rich shadow lines that immediately hide flat-pack seams, while oversized brushed brass half-moon pulls anchor the center line like a $1,200 boutique piece.",
+  "supplies": [
+    {
+      "name": "Flexible Red Oak Fluted Wood Pole Wrap Roll (12 x 48 in)",
+      "price": "$24",
+      "why": "Bends smoothly and trims along slat grooves with a razor knife—ideal for apartment DIYers with no power saw.",
+      "amazon_query": "flexible oak fluted wood tambour pole wrap sheet diy furniture",
+      "amazon_url": ""
+    },
+    {
+      "name": "Brushed Brass Half-Moon Cabinet Pulls (Set of 2)",
+      "price": "$12",
+      "why": "Creates a cohesive circular Neo-Deco medallion when mounted side-by-side across double doors.",
+      "amazon_query": "brushed brass half moon cabinet pulls modern pair",
+      "amazon_url": ""
+    },
+    {
+      "name": "Loctite Power Grab Express Heavy-Duty Construction Adhesive",
+      "price": "$6",
+      "why": "Grabs slatted wood instantly without sliding while drying—no nail gun required.",
+      "amazon_query": "loctite power grab express heavy duty construction adhesive tube",
+      "amazon_url": ""
+    },
+    {
+      "name": "Matte Clear Water-Based Polycrylic Sealer (8 oz)",
+      "price": "$9",
+      "why": "Protects raw oak slats from water rings and fingerprints without turning the wood orange.",
+      "amazon_query": "minwax polycrylic matte clear protective finish 8 oz",
+      "amazon_url": ""
+    }
+  ],
+  "steps": [
+    {
+      "heading": "1. Remove Doors & Sand Glossy Laminate First",
+      "body": "Pop the cabinet doors off their hinges and lay them flat on a drop cloth. If you are flipping a slick laminate piece instead of raw pine, scuff the front face with 120-grit sandpaper and wipe clean so adhesive grips permanently."
+    },
+    {
+      "heading": "2. Cut Pole Wrap Width Along the Fabric Backing",
+      "body": "Unroll the fluted wood over your cabinet door. Count the slats needed to match the door width, flip it face-down, and slice the cloth backing cleanly between slats using a metal straightedge and fresh utility blade."
+    },
+    {
+      "heading": "3. Trim Height Cleanly with a Fine-Tooth Handsaw or Mitre Box",
+      "body": "Wrap painter's tape tightly across your cut line to prevent veneer splintering, then trim to exact door height using a $12 manual miter box and fine-tooth backsaw. Sand the cut ends lightly with 220-grit paper."
+    },
+    {
+      "heading": "4. Glue and Weight Down for 30 Minutes",
+      "body": "Apply a zigzag bead of heavy-duty construction adhesive 1/2 inch inside the perimeter of each door. Press the fluted sheet flush with the edges, lay a flat cutting board on top, and stack 3–4 heavy hardcover books for 30 minutes."
+    },
+    {
+      "heading": "5. Seal Matte & Mount Half-Moon Brass Pulls",
+      "body": "Brush on two thin coats of matte water-based polycrylic (dries in 1 hour). Measure carefully so the two half-moon brass pulls sit perfectly aligned across the center door seam—pre-drill through the front with painter's tape over the mark to prevent wood tear-out."
+    }
+  ],
+  "mistakes_to_avoid": [
+    "Skipping painter's tape before cutting oak slats—thin wood veneer chips fast without tape support.",
+    "Using oil-based polyurethane on light oak or pine; it yellows noticeably within 6 months. Always use water-based matte polycrylic.",
+    "Mounting pulls too close to the center gap without testing door swing clearance—leave at least 1/8 inch between the brass halves."
+  ],
+  "faqs": [
+    {
+      "q": "Can I do this flip without any power tools at all?",
+      "a": "You only need a basic cordless drill to make the four small screw holes for the brass pulls (or stick-on brass pulls if you want 100% tool-free). Every cut can be done with a razor knife and a manual miter box."
+    },
+    {
+      "q": "How do I match the cabinet sides to the fluted oak doors?",
+      "a": "Lightly stain raw IKEA pine sides with a diluted warm oak gel stain or paint the cabinet body a muted warm cream or sage so the natural oak doors pop intentionally."
+    }
+  ],
+  "pin_variants": [
+    {
+      "template": "editorial_band",
+      "hook_badge": "NEO-DECO FLIP • $46",
+      "headline": "Turn a Basic IKEA Cabinet Into a Fluted Oak Sideboard",
+      "subheadline": "No table saw needed • 2.5-hour weekend furniture flip",
+      "pin_title": "IKEA Fluted Cabinet Hack: $46 Neo-Deco Pole Wrap Sideboard Flip",
+      "pin_description": "Love $1,200 fluted wood sideboards? Recreate the Neo-Deco look on a basic IKEA Ivar or thrift store cabinet using flexible oak pole wrap and half-moon brass pulls—no table saw needed. Tap for exact measurements & supply list!",
+      "alt_text": "Warm fluted oak sideboard cabinet DIY flip with brushed brass half-moon pulls styled with a ceramic lamp against a sunlit cream wall."
+    },
+    {
+      "template": "bold_lower_third",
+      "hook_badge": "NO TABLE SAW NEEDED",
+      "headline": "The $46 IKEA Fluted Cabinet Flip That Looks $1,200",
+      "subheadline": "Flexible oak pole wrap + half-moon brass pulls tutorial",
+      "pin_title": "Easy Fluted Wood Furniture Flip Tutorial (No Power Saw Required)",
+      "pin_description": "Learn the tape-and-razor trick to cut flexible fluted oak pole wrap cleanly in an apartment, plus the exact matte sealer that keeps oak from turning orange. Click for full instructions.",
+      "alt_text": "Neo-Deco DIY fluted oak cabinet makeover with warm afternoon shadows and vintage framed print."
+    },
+    {
+      "template": "checklist_teaser",
+      "hook_badge": "4-ITEM SUPPLY LIST",
+      "headline": "Fluted Oak Sideboard DIY Breakdown",
+      "subheadline": "Exact materials & costs to flip any flat-front cabinet",
+      "checklist_items": [
+        "Flexible oak pole wrap roll ($24)",
+        "Brushed brass half-moon pulls ($12)",
+        "Heavy-duty grab adhesive ($6)",
+        "Matte non-yellowing sealer ($9)"
+      ],
+      "pin_title": "Fluted IKEA Cabinet Hack Supply List & Cost Breakdown ($46 Total)",
+      "pin_description": "Save this 4-item shopping list before your weekend thrift or IKEA cabinet flip. Includes exact non-yellowing sealer recommendation and hardware spacing tips. Tap for the full tutorial.",
+      "alt_text": "DIY fluted wood cabinet flip supply checklist pin showing oak sideboard and 4 budget materials."
+    }
+  ]
+}

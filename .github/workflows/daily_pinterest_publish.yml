@@ -1,0 +1,58 @@
+name: Daily Safe Pinterest Publisher (3x/day EST Peak)
+
+on:
+  schedule:
+    # 08:30 EST (13:30 UTC), 12:15 EST (17:15 UTC), 16:30 EST (21:30 UTC)
+    - cron: "30 13 * * *"
+    - cron: "15 17 * * *"
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+    inputs:
+      max_pins:
+        description: "Max pins to publish in this manual run (1-3)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-pin:
+    runs-on: ubuntu-latest
+    env:
+      PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install lightweight dependencies
+        run: pip install requests
+
+      - name: Publish 1 safe pin via Official Pinterest API v5
+        run: |
+          MAX_PINS="${{ github.event.inputs.max_pins || '1' }}"
+          python agents/publisher_agent.py --mode api-publish --max-pins "$MAX_PINS"
+
+      - name: Save updated anti-ban publish ledger
+        run: |
+          git config user.name "nook-and-clever-bot"
+          git config user.email "bot@nookandclever.local"
+          git add data/publish_ledger.json data/pipeline/05_publish_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(publisher): record published pin in anti-ban ledger"
+            git push
+          fi
+
+      - name: Notify Telegram on failure
+        if: failure()
+        run: |
+          python -c "from agents.telegram_notifier import send_telegram; send_telegram('Publicação diária no Pinterest FALHOU. Veja o log: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}', level='ERROR')"

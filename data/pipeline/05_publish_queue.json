@@ -1,0 +1,58 @@
+{
+  "agent": "Agent 5 — Safe Pinterest Publisher & Scheduler",
+  "generated_at_utc": "2026-12-12T21:20:04.301950+00:00",
+  "mode": "plan",
+  "anti_ban_guardrails": {
+    "daily_hard_cap": 3,
+    "published_today": 0,
+    "remaining_safe_slots_today": 3,
+    "url_cooldown_days": 7
+  },
+  "automation_channels": {
+    "native_rss_autopublish_url": "https://nook-and-clever.netlify.app/pins-rss.xml",
+    "bulk_schedule_csv": "output/pinterest_schedule.csv",
+    "official_api_v5_status": "not_requested",
+    "official_api_token_configured": false
+  },
+  "total_scheduled_pins_ready": 21,
+  "next_safe_batch_today": [
+    {
+      "scheduled_date_est": "2026-12-12",
+      "scheduled_time_est": "08:30",
+      "board_name": "Weekend Micro Makeovers & Cool Blue Sanctuaries",
+      "template": "editorial_band",
+      "pin_image_file": "output/pins/cool-blue-limewash-reading-nook-makeover__v1_editorial_band.png",
+      "pin_title": "Cool Blue DIY Faux Limewash Reading Nook Makeover ($38 Weekend Project)",
+      "pin_description": "Obsessed with the 2026 Cool Blue sanctuary trend? Skip $80 specialty paint and create a soft, cloudy limewash reading nook accent wall in 2 hours using 2 flat paint samples and baking soda. Tap for the exact mixing ratio!",
+      "alt_text": "Serene apartment reading nook featuring dusty cool-blue DIY limewash textured wall, cream boucle chair with warm ochre pillow, and brass reading lamp.",
+      "destination_url": "https://nook-and-clever.netlify.app/projects/cool-blue-limewash-reading-nook-makeover.html",
+      "dimensions": "1000x1500"
+    },
+    {
+      "scheduled_date_est": "2026-12-12",
+      "scheduled_time_est": "12:15",
+      "board_name": "Budget DIY Wall Art, Plaster & Upcycled Decor",
+      "template": "magazine_cover",
+      "pin_image_file": "output/pins/diy-textured-plaster-wall-art-under-25__v1_magazine_cover.png",
+      "pin_title": "DIY Textured Plaster Wall Art Under $25 (No-Crack Canvas Trick)",
+      "pin_description": "Want oversized neutral textured wall art without spending $300? Make your own sculptural plaster arch canvas in 1 hour using $7 joint compound, a notched spreader, and our no-crack glue mix. Tap for exact ratios!",
+      "alt_text": "Warm sunlit apartment interior showcasing textured minimalist wall art styled above a fluted oak cabinet.",
+      "destination_url": "https://nook-and-clever.netlify.app/projects/diy-textured-plaster-wall-art-under-25.html",
+      "dimensions": "1000x1500"
+    },
+    {
+      "scheduled_date_est": "2026-12-12",
+      "scheduled_time_est": "16:30",
+      "board_name": "IKEA Hacks & Neo-Deco Thrift Furniture Flips",
+      "template": "editorial_band",
+      "pin_image_file": "output/pins/ikea-cabinet-neo-deco-fluted-flip__v1_editorial_band.png",
+      "pin_title": "IKEA Fluted Cabinet Hack: $46 Neo-Deco Pole Wrap Sideboard Flip",
+      "pin_description": "Love $1,200 fluted wood sideboards? Recreate the Neo-Deco look on a basic IKEA Ivar or thrift store cabinet using flexible oak pole wrap and half-moon brass pulls—no table saw needed. Tap for exact measurements & supply list!",
+      "alt_text": "Warm fluted oak sideboard cabinet DIY flip with brushed brass half-moon pulls styled with a ceramic lamp against a sunlit cream wall.",
+      "destination_url": "https://nook-and-clever.netlify.app/projects/ikea-cabinet-neo-deco-fluted-flip.html",
+      "dimensions": "1000x1500"
+    }
+  ],
+  "api_publish_results": [],
+  "cooldown_skips_count": 0
+}

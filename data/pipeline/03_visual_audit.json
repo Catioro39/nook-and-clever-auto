@@ -1,0 +1,401 @@
+{
+  "agent": "Agent 3 — Visual Retention & Hook Director",
+  "generated_at_utc": "2026-12-12T21:20:03.852079+00:00",
+  "total_pins_audited": 21,
+  "avg_retention_ctr_score": 98.6,
+  "template_distribution": {
+    "editorial_band": 6,
+    "bold_lower_third": 4,
+    "magazine_cover": 4,
+    "checklist_teaser": 3,
+    "split_collage": 4
+  },
+  "mirrored_to_dist_pins": 21,
+  "project_audits": [
+    {
+      "slug": "cool-blue-limewash-reading-nook-makeover",
+      "variants_count": 3,
+      "avg_ctr_score": 97.7,
+      "variants": [
+        {
+          "template": "editorial_band",
+          "headline": "DIY Limewash Reading Nook Makeover for $38",
+          "retention_ctr_score": 93,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 2,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/cool-blue-limewash-reading-nook-makeover__v1_editorial_band.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "bold_lower_third",
+          "headline": "The $38 Faux Limewash Recipe That Looks Like Real Plaster",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 3,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/cool-blue-limewash-reading-nook-makeover__v2_bold_lower_third.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "magazine_cover",
+          "headline": "Turn One Empty Corner Into a Calm Cool-Blue Reading Nook",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 6,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/cool-blue-limewash-reading-nook-makeover__v3_magazine_cover.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "diy-textured-plaster-wall-art-under-25",
+      "variants_count": 3,
+      "avg_ctr_score": 100.0,
+      "variants": [
+        {
+          "template": "magazine_cover",
+          "headline": "Make $280 Textured Plaster Wall Art for Just $22",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 3,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/diy-textured-plaster-wall-art-under-25__v1_magazine_cover.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "editorial_band",
+          "headline": "Easy DIY Textured Plaster Art Using a $5 Tile Spreader",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 6,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/diy-textured-plaster-wall-art-under-25__v2_editorial_band.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "bold_lower_third",
+          "headline": "Stop Paying $300 for Textured Wall Art — Make It for $22",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 4,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/diy-textured-plaster-wall-art-under-25__v3_bold_lower_third.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "ikea-cabinet-neo-deco-fluted-flip",
+      "variants_count": 3,
+      "avg_ctr_score": 92.3,
+      "variants": [
+        {
+          "template": "editorial_band",
+          "headline": "Turn a Basic IKEA Cabinet Into a Fluted Oak Sideboard",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 3,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/ikea-cabinet-neo-deco-fluted-flip__v1_editorial_band.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "bold_lower_third",
+          "headline": "The $46 IKEA Fluted Cabinet Flip That Looks $1,200",
+          "retention_ctr_score": 93,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 2,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/ikea-cabinet-neo-deco-fluted-flip__v2_bold_lower_third.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "checklist_teaser",
+          "headline": "Fluted Oak Sideboard DIY Breakdown",
+          "retention_ctr_score": 84,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 1,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/ikea-cabinet-neo-deco-fluted-flip__v3_checklist_teaser.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
+      "variants_count": 3,
+      "avg_ctr_score": 100.0,
+      "variants": [
+        {
+          "template": "magazine_cover",
+          "headline": "3 Renter Kitchen Upgrades Under $50 That Look Custom",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 4,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/renter-friendly-peel-and-stick-kitchen-upgrade__v1_magazine_cover.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "split_collage",
+          "headline": "The Landlord-Safe Backsplash Trick Every Renter Needs",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 5,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/renter-friendly-peel-and-stick-kitchen-upgrade__v2_split_collage.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "bold_lower_third",
+          "headline": "Renters: Upgrade Your Kitchen Without Touching Your Deposit",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 7,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/renter-friendly-peel-and-stick-kitchen-upgrade__v3_bold_lower_third.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "small-laundry-room-organization-under-35",
+      "variants_count": 3,
+      "avg_ctr_score": 100.0,
+      "variants": [
+        {
+          "template": "editorial_band",
+          "headline": "7 Small Laundry Room Hacks That Use Every Inch",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 10,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/small-laundry-room-organization-under-35__v1_editorial_band.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "split_collage",
+          "headline": "Tiny Laundry Closet? Try This $34 Layout",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 6,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/small-laundry-room-organization-under-35__v2_split_collage.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "checklist_teaser",
+          "headline": "Small Laundry Room Reset Under $35",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 6,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/small-laundry-room-organization-under-35__v3_checklist_teaser.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "tiny-entryway-drop-zone-weekend-diy",
+      "variants_count": 3,
+      "avg_ctr_score": 100.0,
+      "variants": [
+        {
+          "template": "magazine_cover",
+          "headline": "Build a Tiny Entryway Drop Zone in Just 10 Inches of Depth",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 3,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/tiny-entryway-drop-zone-weekend-diy__v1_magazine_cover.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "editorial_band",
+          "headline": "Small Apartment Entryway Layout That Stops Clutter",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 4,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/tiny-entryway-drop-zone-weekend-diy__v2_editorial_band.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "split_collage",
+          "headline": "No Entryway Closet? Steal This $42 Wall Layout",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 4,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/tiny-entryway-drop-zone-weekend-diy__v3_split_collage.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "under-sink-bathroom-organization-hacks",
+      "variants_count": 3,
+      "avg_ctr_score": 100.0,
+      "variants": [
+        {
+          "template": "checklist_teaser",
+          "headline": "Under-Sink Bathroom Organization That Fits Around Pipes",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 7,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/under-sink-bathroom-organization-hacks__v1_checklist_teaser.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "editorial_band",
+          "headline": "6 Under-Sink Bathroom Hacks That Double Tiny Cabinet Space",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 6,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/under-sink-bathroom-organization-hacks__v2_editorial_band.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "split_collage",
+          "headline": "Finally Organize Around That Awkward Sink Pipe ($29)",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 5,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/under-sink-bathroom-organization-hacks__v3_split_collage.png",
+          "exists_on_disk": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: Weekly Content Factory (Trends -> Remodel -> Pins -> Netlify)
+
+on:
+  schedule:
+    # Every Sunday at 13:00 UTC (10:00 BRT / 08:00 EST)
+    - cron: "0 13 * * 0"
+  workflow_dispatch:
+    inputs:
+      guides_count:
+        description: "How many new remodeled DIY guides to produce"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_TEXT_MODELS: ${{ vars.GEMINI_TEXT_MODELS || 'gemini-2.5-pro,gemini-2.5-flash,gemini-2.0-flash' }}
+      GEMINI_IMAGE_MODELS: ${{ vars.GEMINI_IMAGE_MODELS || 'imagen-3.0-generate-002,gemini-2.5-flash-image,gemini-2.0-flash-exp-image-generation' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies & Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium --with-deps
+
+      - name: Run 5-Agent Growth Crew + Gemini Content Producer
+        run: |
+          COUNT="${{ github.event.inputs.guides_count || '2' }}"
+          python scripts/run_pipeline.py --produce-cloud "$COUNT" --notify-telegram
+
+      - name: Deploy dist/ to Netlify Production
+        if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != ''
+        run: |
+          npx --yes netlify-cli@latest deploy --prod --dir=dist --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN"
+
+      - name: Commit newly generated guides, photos, pins & reports
+        run: |
+          git config user.name "nook-and-clever-bot"
+          git config user.email "bot@nookandclever.local"
+          git add content/ assets/photos/ output/ data/ docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(crew): weekly trend scout, new guides & pins"
+            git push
+          else
+            echo "No new files to commit."
+          fi
+
+      - name: Notify Telegram on workflow failure
+        if: failure()
+        run: |
+          python -c "from agents.telegram_notifier import send_telegram; send_telegram('Workflow semanal FALHOU no GitHub Actions. Veja o log: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}', level='ERROR')"

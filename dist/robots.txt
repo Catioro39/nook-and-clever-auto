@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nook-and-clever.netlify.app/sitemap.xml

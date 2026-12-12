@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: {{ width }}px;
+    height: {{ height }}px;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    background: #FAF7F2;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-top {
+    height: 54%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 10px solid #FAF7F2;
+  }
+  .panel-bottom {
+    height: 46%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel-top img, .panel-bottom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .panel-tag {
+    position: absolute;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(31, 29, 26, 0.8);
+    color: #FAF7F2;
+  }
+  .tag-top { top: 34px; left: 36px; }
+  .tag-bottom { bottom: 34px; right: 36px; background: rgba(250, 247, 242, 0.92); color: #1F1D1A; }
+  .bridge-card {
+    position: absolute;
+    top: 54%;
+    left: 48px;
+    right: 48px;
+    transform: translateY(-50%);
+    background: #FAF7F2;
+    border: 3px solid #E2D7C6;
+    border-radius: 24px;
+    padding: 40px 48px 36px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(20, 18, 15, 0.34);
+    z-index: 10;
+  }
+  .pill {
+    display: inline-block;
+    background: #C45D3E;
+    color: #FFF;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: #1F1D1A;
+    margin-bottom: 16px;
+  }
+  .sub {
+    font-size: 25px;
+    font-weight: 500;
+    color: #5A534A;
+    margin-bottom: 18px;
+  }
+  .brand-line {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {{ accent_color }};
+  }
+</style>
+</head>
+<body>
+  <div class="panel-top">
+    <img src="{{ hero_uri }}" alt="" />
+    <div class="panel-tag tag-top">THE RESULT</div>
+  </div>
+  <div class="panel-bottom">
+    <img src="{{ detail_uri }}" alt="" />
+    <div class="panel-tag tag-bottom">STEP-BY-STEP + SUPPLIES &rarr;</div>
+  </div>
+  <div class="bridge-card">
+    <div class="pill">{{ variant.hook_badge }}</div>
+    <h1>{{ variant.headline }}</h1>
+    <div class="sub">{{ variant.subheadline }}</div>
+    <div class="brand-line">{{ brand.brand_name }} &bull; {{ brand.domain }}</div>
+  </div>
+</body>
+</html>

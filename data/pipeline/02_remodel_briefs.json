@@ -1,0 +1,275 @@
+{
+  "agent": "Agent 2 — Remodel & Conversion Architect",
+  "generated_at_utc": "2026-12-12T21:20:03.825497+00:00",
+  "briefs_count": 4,
+  "remodel_briefs": [
+    {
+      "priority": 1,
+      "signal_type": "evergreen_niche_winner",
+      "source_inspiration": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass Refill Station",
+      "conversion_score": 98,
+      "proposed_slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
+      "target_url": "https://nook-and-clever.netlify.app/projects/5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil.html",
+      "target_board_id": "seasonal-home-resets",
+      "target_board_name": "Seasonal Home Resets, Cozy Hosting & Cleaning Hacks",
+      "remodeled_title": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass (Renter-Safe DIY Under $27)",
+      "budget_cap": "$27",
+      "conversion_mechanics": {
+        "renter_safety_required": true,
+        "imperial_measurements_required": true,
+        "mistakes_to_avoid_count": 3,
+        "min_affiliate_supplies": 4
+      },
+      "monetizable_supplies": [
+        {
+          "name": "16 oz Amber Glass Spray Bottles with Labels (Set of 3)",
+          "est_price": "$16",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=amber+glass+spray+bottles+16+oz+waterproof+labels&tag=nookandclever-20"
+        },
+        {
+          "name": "Collapsible Cleaning Caddy with Handle",
+          "est_price": "$15",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=cleaning+caddy+organizer+under+sink+handle&tag=nookandclever-20"
+        },
+        {
+          "name": "Waffle-Weave Microfiber Cleaning Cloths (12-Pack)",
+          "est_price": "$12",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=waffle+weave+microfiber+cleaning+cloths+neutral&tag=nookandclever-20"
+        },
+        {
+          "name": "Stackable Clear Seasonal Storage Bins with Lids",
+          "est_price": "$24",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=clear+stackable+storage+bins+latching+lids&tag=nookandclever-20"
+        }
+      ],
+      "pin_strategy_variants": [
+        {
+          "variant": 1,
+          "template": "split_collage",
+          "hook_type": "Budget + Curiosity / Result",
+          "hook_badge": "RENTER-SAFE • UNDER $27",
+          "suggested_headline": "5-Ingredient Natural DIY Cleaning Sprays & Amber Under $27",
+          "cta_goal": "Click for exact dimensions + landlord-safe steps"
+        },
+        {
+          "variant": 2,
+          "template": "checklist_teaser",
+          "hook_type": "Supply Checklist / Buyer Intent",
+          "hook_badge": "4-ITEM AMAZON LIST",
+          "suggested_headline": "Exact $27 Supply List for This Weekend Reset",
+          "cta_goal": "High-intent Amazon Associates click-through"
+        },
+        {
+          "variant": 3,
+          "template": "editorial_band",
+          "hook_type": "Mistake Prevention / Time Hook",
+          "hook_badge": "60-MINUTE WEEKEND WIN",
+          "suggested_headline": "Stop Wasting Space: Try This $27 Layout",
+          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
+        }
+      ],
+      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '5-Ingredient Natural DIY Cleaning Sprays & Amber Glass Refill Station' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
+    },
+    {
+      "priority": 2,
+      "signal_type": "live_trend",
+      "source_inspiration": "24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces - Refinery29",
+      "conversion_score": 76,
+      "proposed_slug": "24-renter-friendly-amazon-fixtures-storage-solutions-for-s",
+      "target_url": "https://nook-and-clever.netlify.app/projects/24-renter-friendly-amazon-fixtures-storage-solutions-for-s.html",
+      "target_board_id": "under-30-amazon-finds",
+      "target_board_name": "Under $30 Amazon Home Organization Finds",
+      "remodeled_title": "24 Renter-Friendly Amazon Fixtures & Storage Solutions (Renter-Safe DIY Under $35)",
+      "budget_cap": "$35",
+      "conversion_mechanics": {
+        "renter_safety_required": true,
+        "imperial_measurements_required": true,
+        "mistakes_to_avoid_count": 3,
+        "min_affiliate_supplies": 4
+      },
+      "monetizable_supplies": [
+        {
+          "name": "2-Tier Clear L-Shaped Pull-Out Organizer",
+          "est_price": "$19",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=L+shaped+2+tier+pull+out+organizer+clear&tag=nookandclever-20"
+        },
+        {
+          "name": "9-Inch Non-Slip Clear Pantry Turntable",
+          "est_price": "$11",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=clear+lazy+susan+turntable+pantry+fridge&tag=nookandclever-20"
+        },
+        {
+          "name": "Under-Shelf Slide-In Wire Storage Basket",
+          "est_price": "$14",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=under+shelf+wire+storage+basket+pantry&tag=nookandclever-20"
+        },
+        {
+          "name": "Silicone Waterproof Cabinet Drip Liner",
+          "est_price": "$13",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=silicone+waterproof+under+sink+cabinet+mat&tag=nookandclever-20"
+        }
+      ],
+      "pin_strategy_variants": [
+        {
+          "variant": 1,
+          "template": "magazine_cover",
+          "hook_type": "Budget + Curiosity / Result",
+          "hook_badge": "RENTER-SAFE • UNDER $35",
+          "suggested_headline": "24 Renter-Friendly Amazon Fixtures & Storage Sol Under $35",
+          "cta_goal": "Click for exact dimensions + landlord-safe steps"
+        },
+        {
+          "variant": 2,
+          "template": "editorial_band",
+          "hook_type": "Supply Checklist / Buyer Intent",
+          "hook_badge": "4-ITEM AMAZON LIST",
+          "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
+          "cta_goal": "High-intent Amazon Associates click-through"
+        },
+        {
+          "variant": 3,
+          "template": "bold_lower_third",
+          "hook_type": "Mistake Prevention / Time Hook",
+          "hook_badge": "60-MINUTE WEEKEND WIN",
+          "suggested_headline": "Stop Wasting Space: Try This $35 Layout",
+          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
+        }
+      ],
+      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
+    },
+    {
+      "priority": 3,
+      "signal_type": "live_trend",
+      "source_inspiration": "16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy",
+      "conversion_score": 62,
+      "proposed_slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
+      "target_url": "https://nook-and-clever.netlify.app/projects/16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom.html",
+      "target_board_id": "renter-kitchen-bath",
+      "target_board_name": "Renter Friendly Kitchen & Bathroom Upgrades",
+      "remodeled_title": "16 Brilliant Bathroom Storage Ideas to Steal from Real (Renter-Safe DIY Under $35)",
+      "budget_cap": "$35",
+      "conversion_mechanics": {
+        "renter_safety_required": true,
+        "imperial_measurements_required": true,
+        "mistakes_to_avoid_count": 3,
+        "min_affiliate_supplies": 4
+      },
+      "monetizable_supplies": [
+        {
+          "name": "Thick Waterproof Peel-and-Stick Tile / Contact Paper",
+          "est_price": "$26",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=peel+and+stick+tile+backsplash+renter+friendly&tag=nookandclever-20"
+        },
+        {
+          "name": "No-Drill Adhesive Shower / Bath Organizer Rack",
+          "est_price": "$18",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=no+drill+adhesive+bathroom+organizer+matte+black&tag=nookandclever-20"
+        },
+        {
+          "name": "Delicate-Surface Painter's Tape (Deposit Barrier)",
+          "est_price": "$7",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=frogtape+delicate+surface+yellow+painters+tape&tag=nookandclever-20"
+        },
+        {
+          "name": "Brushed Brass Cabinet Hardware Pack",
+          "est_price": "$19",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=brushed+brass+cabinet+pulls+3+inch&tag=nookandclever-20"
+        }
+      ],
+      "pin_strategy_variants": [
+        {
+          "variant": 1,
+          "template": "checklist_teaser",
+          "hook_type": "Budget + Curiosity / Result",
+          "hook_badge": "RENTER-SAFE • UNDER $35",
+          "suggested_headline": "16 Brilliant Bathroom Storage Ideas to Steal fro Under $35",
+          "cta_goal": "Click for exact dimensions + landlord-safe steps"
+        },
+        {
+          "variant": 2,
+          "template": "split_collage",
+          "hook_type": "Supply Checklist / Buyer Intent",
+          "hook_badge": "4-ITEM AMAZON LIST",
+          "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
+          "cta_goal": "High-intent Amazon Associates click-through"
+        },
+        {
+          "variant": 3,
+          "template": "magazine_cover",
+          "hook_type": "Mistake Prevention / Time Hook",
+          "hook_badge": "60-MINUTE WEEKEND WIN",
+          "suggested_headline": "Stop Wasting Space: Try This $35 Layout",
+          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
+        }
+      ],
+      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
+    },
+    {
+      "priority": 4,
+      "signal_type": "evergreen_niche_winner",
+      "source_inspiration": "Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods",
+      "conversion_score": 92,
+      "proposed_slug": "tiny-reach-in-closet-double-space-hacks-using-velvet-hange",
+      "target_url": "https://nook-and-clever.netlify.app/projects/tiny-reach-in-closet-double-space-hacks-using-velvet-hange.html",
+      "target_board_id": "entryway-closet-hacks",
+      "target_board_name": "Tiny Entryway & Small Closet Storage DIY",
+      "remodeled_title": "Tiny Reach-In Closet Double-Space Hacks Using Velvet H (Renter-Safe DIY Under $32)",
+      "budget_cap": "$32",
+      "conversion_mechanics": {
+        "renter_safety_required": true,
+        "imperial_measurements_required": true,
+        "mistakes_to_avoid_count": 3,
+        "min_affiliate_supplies": 4
+      },
+      "monetizable_supplies": [
+        {
+          "name": "Closet Rod Extender (Doubles Hanging Space)",
+          "est_price": "$15",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=closet+rod+extender+double+hanging+space&tag=nookandclever-20"
+        },
+        {
+          "name": "Clear Acrylic Closet Shelf Dividers (4-Pack)",
+          "est_price": "$18",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=clear+acrylic+shelf+dividers+closet&tag=nookandclever-20"
+        },
+        {
+          "name": "Slim Velvet Non-Slip Hangers (30-Pack)",
+          "est_price": "$17",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=slim+velvet+non+slip+hangers+beige&tag=nookandclever-20"
+        },
+        {
+          "name": "Natural Oak Shaker Wall Peg Rail",
+          "est_price": "$17",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=natural+oak+shaker+peg+rail+24+inch&tag=nookandclever-20"
+        }
+      ],
+      "pin_strategy_variants": [
+        {
+          "variant": 1,
+          "template": "editorial_band",
+          "hook_type": "Budget + Curiosity / Result",
+          "hook_badge": "RENTER-SAFE • UNDER $32",
+          "suggested_headline": "Tiny Reach-In Closet Double-Space Hacks Using Ve Under $32",
+          "cta_goal": "Click for exact dimensions + landlord-safe steps"
+        },
+        {
+          "variant": 2,
+          "template": "bold_lower_third",
+          "hook_type": "Supply Checklist / Buyer Intent",
+          "hook_badge": "4-ITEM AMAZON LIST",
+          "suggested_headline": "Exact $32 Supply List for This Weekend Reset",
+          "cta_goal": "High-intent Amazon Associates click-through"
+        },
+        {
+          "variant": 3,
+          "template": "split_collage",
+          "hook_type": "Mistake Prevention / Time Hook",
+          "hook_badge": "60-MINUTE WEEKEND WIN",
+          "suggested_headline": "Stop Wasting Space: Try This $32 Layout",
+          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
+        }
+      ],
+      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed 'Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
+    }
+  ]
+}

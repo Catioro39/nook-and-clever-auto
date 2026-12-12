@@ -1,0 +1,121 @@
+{
+  "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
+  "title": "Weekend Renter Kitchen Upgrade: Zellige Peel-and-Stick Backsplash & Brass Pulls ($48)",
+  "short_title": "Renter Kitchen Upgrade Under $50",
+  "meta_description": "Upgrade a dated rental kitchen in one Saturday without losing your security deposit. Step-by-step peel-and-stick zellige tile, warm under-cabinet LEDs, and hardware swap.",
+  "board_id": "renter-kitchen-bath",
+  "secondary_board_id": "under-30-amazon-finds",
+  "published_date": "2026-12-11",
+  "updated_date": "2026-12-11",
+  "hero_image": "assets/photos/kitchen-hero.jpg",
+  "detail_image": "assets/photos/diy-supplies-flatlay.jpg",
+  "trend_tag": "Renter Kitchen High-Intent",
+  "specs": {
+    "budget": "$48",
+    "time": "3 Hours",
+    "difficulty": "Beginner",
+    "renter_friendly": "100% Deposit-Safe",
+    "space_needed": "10 sq ft standard backsplash"
+  },
+  "intro": [
+    "Standard apartment kitchens usually have the same three mood-killers: harsh overhead fluorescent lighting, yellowed drywall behind the counter, and builder-grade silver knobs.",
+    "You cannot retile or rewire a rental, but three reversible swaps—a glossy zellige-look peel-and-stick backsplash mounted over painter's tape, rechargeable warm under-cabinet lights, and antique brass pulls—completely shift the room in a single Saturday afternoon."
+  ],
+  "why_it_works": "Warm 2700K under-cabinet lighting reflects off glossy cream tiles and immediately softens cold overhead apartment light, while swapping hardware gives cabinetry a custom feel you can unscrew and take to your next lease.",
+  "supplies": [
+    {
+      "name": "Cream Zellige-Look 3D Peel-and-Stick Tile Sheets (10-Pack)",
+      "price": "$26",
+      "why": "Subtle color variation looks far more authentic than flat printed vinyl sheets.",
+      "amazon_query": "cream zellige peel and stick tile backsplash glossy",
+      "amazon_url": ""
+    },
+    {
+      "name": "USB-C Rechargeable Warm 2700K Under-Cabinet LED Bars (2-Pack)",
+      "price": "$16",
+      "why": "Magnetic mounting strips snap on with zero wiring and instantly add designer counter glow.",
+      "amazon_query": "rechargeable under cabinet led lighting warm white 2700k magnetic",
+      "amazon_url": ""
+    },
+    {
+      "name": "Brushed Antique Brass Cabinet Pulls (10-Pack, 3-inch Center)",
+      "price": "$19",
+      "why": "Check your existing screw-hole spacing first—3 inches and 3.75 inches are the two most common US apartment sizes.",
+      "amazon_query": "brushed antique brass cabinet pulls 3 inch center to center 10 pack",
+      "amazon_url": ""
+    },
+    {
+      "name": "FrogTape Delicate Surface Painter's Tape (1.88-Inch)",
+      "price": "$7",
+      "why": "The secret renter insurance layer so peel-and-stick adhesive never rips landlord drywall paint on move-out.",
+      "amazon_query": "frogtape delicate surface painters tape yellow",
+      "amazon_url": ""
+    }
+  ],
+  "steps": [
+    {
+      "heading": "1. Degrease the Wall Like Your Deposit Depends on It",
+      "body": "Wipe the entire backsplash wall with warm water and Dawn dish soap, then follow with rubbing alcohol. Invisible cooking grease is the #1 reason peel-and-stick tiles curl off the wall after two weeks."
+    },
+    {
+      "heading": "2. Apply the Landlord-Safe Painter's Tape Barrier",
+      "body": "If your apartment wall is painted drywall (not existing ceramic tile), run horizontal strips of delicate-surface painter's tape edge-to-edge behind the tile zone. Leave a clean 1/4-inch margin at the top edge so no yellow peeks out. On move-out day, everything peels down cleanly."
+    },
+    {
+      "heading": "3. Dry-Fit Around Outlets First",
+      "body": "Shut off the kitchen circuit breaker and unscrew the outlet faceplates. Measure and cut tile notches with sharp utility shears or a fresh razor blade on a cutting mat, working from the most visible center corner outward."
+    },
+    {
+      "heading": "4. Swap Cabinet Hardware & Bag the Originals",
+      "body": "Unscrew every builder-grade knob and immediately drop them—with their original screws—into a labeled Ziploc bag taped inside the back of your pantry cabinet. Install the brushed brass pulls using a manual screwdriver (power drills easily strip rental particleboard)."
+    },
+    {
+      "heading": "5. Mount Warm 2700K LED Bars Under Upper Cabinets",
+      "body": "Wipe the underside of your upper cabinets, stick the thin magnetic mounting plates 2 inches back from the front lip so the bar stays hidden from eye level, and click the rechargeable LED bars into place."
+    }
+  ],
+  "mistakes_to_avoid": [
+    "Installing vinyl peel-and-stick tiles directly behind a gas burner with no metal backguard—keep tiles at least 8 inches away from open flame.",
+    "Ordering 5-inch cabinet pulls without measuring center-to-center screw distance first.",
+    "Choosing 5000K 'cool daylight' LED bars—they make wood and cream tile look sterile and blue. Always pick 2700K–3000K warm white."
+  ],
+  "faqs": [
+    {
+      "q": "Does peel-and-stick tile really come off cleanly at move-out?",
+      "a": "Yes—especially over existing tile or over a delicate-surface painter's tape layer. Warm each corner with a hair dryer on medium for 15 seconds while peeling slowly at a 45-degree angle."
+    },
+    {
+      "q": "How often do rechargeable under-cabinet lights need charging?",
+      "a": "On motion-sensor or evening-only use (about 1–2 hours a night), most 1800mAh USB-C bars last 2 to 3 weeks between charges."
+    }
+  ],
+  "pin_variants": [
+    {
+      "template": "magazine_cover",
+      "hook_badge": "DEPOSIT-SAFE DIY",
+      "headline": "3 Renter Kitchen Upgrades Under $50 That Look Custom",
+      "subheadline": "Peel-and-stick zellige tile + warm 2700K LEDs + brass pulls",
+      "pin_title": "Renter Friendly Kitchen Upgrade Under $50 (Peel-and-Stick Tile + Brass Pulls)",
+      "pin_description": "Hate your rental kitchen's bare walls and harsh lighting? Here is the exact $48 weekend upgrade—including the painter's tape trick that protects your security deposit when installing zellige peel-and-stick backsplash. Tap for the step-by-step guide.",
+      "alt_text": "Sunlit renter friendly kitchen upgrade with glossy cream zellige peel-and-stick backsplash, antique brass pulls, and warm under-cabinet LED glow."
+    },
+    {
+      "template": "split_collage",
+      "hook_badge": "SATURDAY PROJECT • 3 HRS",
+      "headline": "The Landlord-Safe Backsplash Trick Every Renter Needs",
+      "subheadline": "No drywall damage on move-out day + exact Amazon links",
+      "pin_title": "Landlord-Safe Peel and Stick Backsplash Hack for Rental Kitchens",
+      "pin_description": "Worried peel-and-stick backsplash will rip apartment paint? Use this delicate-surface tape method plus warm rechargeable LED bars to give your rental kitchen a $1,000 look for under $50. Click for full steps and mistakes to avoid.",
+      "alt_text": "Two-panel collage showing finished renter-friendly kitchen backsplash above and brass pulls, tile sheets, and painter's tape flatlay below."
+    },
+    {
+      "template": "bold_lower_third",
+      "hook_badge": "$48 WEEKEND FLIP",
+      "headline": "Renters: Upgrade Your Kitchen Without Touching Your Deposit",
+      "subheadline": "Zero wiring • Removable in 20 minutes • Full supply list",
+      "pin_title": "3 Reversible Renter Kitchen Hacks Under $50 (Zero Drilling Required)",
+      "pin_description": "Transform a basic apartment kitchen in 3 hours flat. Get the exact 2700K warm LED lights, zellige-look adhesive tiles, and brushed brass hardware measurements that fit standard US rentals.",
+      "alt_text": "Editorial kitchen makeover featuring warm illuminated cream backsplash and antique brass pulls."
+    }
+  ]
+}

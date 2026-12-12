@@ -1,0 +1,63 @@
+{
+  "brand_name": "Nook & Clever",
+  "tagline": "Smart Weekend DIY, Renter-Friendly Makeovers & Small-Space Organization",
+  "short_bio": "Smart weekend DIY, renter-friendly micro-makeovers & small-space organization under $50. Step-by-step guides & supply lists for real homes.",
+  "handle_suggestions": [
+    "@nookandclever",
+    "@nookandcleverdiy",
+    "@nookandcleverhome"
+  ],
+  "domain": "nook-and-clever.netlify.app",
+  "site_url": "https://nook-and-clever.netlify.app",
+  "pinterest_domain_verify": "e237d37844d590bb24fbe0c79d69ad03",
+  "contact_email": "hello@nookandclever.com",
+  "founder_persona": {
+    "name": "Clara Bennett",
+    "role": "Founder & Small-Space DIY Editor",
+    "bio": "Clara started Nook & Clever after transforming three tiny rental apartments on a weekend budget. Every guide here is built around real dimensions, landlord-safe materials, and honest supply costs under $50."
+  },
+  "market": {
+    "country": "US",
+    "language": "en-US",
+    "currency": "USD",
+    "currency_symbol": "$",
+    "timezone": "America/New_York",
+    "peak_posting_hours_est": ["08:30", "12:15", "16:30", "20:00", "21:30"]
+  },
+  "monetization": {
+    "amazon_associates_tag": "nookandclever-20",
+    "affiliate_disclosure_short": "This post contains affiliate links. As an Amazon Associate, Nook & Clever earns from qualifying purchases at no extra cost to you.",
+    "enable_ad_slots": true,
+    "ad_network_target": "Google AdSense -> Journey by Mediavine (at 10k sessions/mo)"
+  },
+  "palette": {
+    "paper_cream": "#FAF7F2",
+    "linen_sand": "#EFE8DD",
+    "warm_stone": "#E2D7C6",
+    "espresso": "#1F1D1A",
+    "muted_ink": "#5A534A",
+    "terracotta": "#C45D3E",
+    "terracotta_dark": "#9E452A",
+    "sage": "#486557",
+    "cool_blue": "#547387",
+    "ochre": "#C6923A"
+  },
+  "typography": {
+    "display": "Fraunces",
+    "body": "Plus Jakarta Sans"
+  },
+  "pinterest_safety": {
+    "daily_fresh_pins_min": 3,
+    "daily_fresh_pins_max": 5,
+    "min_days_between_same_url": 7,
+    "pin_dimensions_default": {
+      "width": 1000,
+      "height": 1500
+    },
+    "pin_dimensions_tall": {
+      "width": 1080,
+      "height": 1920
+    },
+    "require_human_review": true
+  }
+}

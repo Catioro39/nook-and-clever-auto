@@ -1,0 +1,294 @@
+"""
+Build the complete Nook & Clever static website into dist/ (ready for 1-click Netlify deploy).
+Includes:
+- Editorial home page, 8 SEO Pinterest board hubs, all DIY project pages
+- Pinterest Rich Pin Open Graph tags + Schema.org HowTo JSON-LD
+- Amazon Associates affiliate URL resolution (direct SiteStripe URL or tagged search fallback)
+- Required compliance pages (About, Affiliate Disclosure, Privacy Policy)
+- sitemap.xml, robots.txt, rss.xml
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote_plus
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_DIR = ROOT / "config"
+CONTENT_DIR = ROOT / "content" / "projects"
+TEMPLATES_DIR = ROOT / "templates" / "site"
+ASSETS_DIR = ROOT / "assets"
+DIST_DIR = ROOT / "dist"
+
+
+def load_json(path: Path):
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def resolve_amazon_url(supply: dict, tag: str) -> str:
+    direct = (supply.get("amazon_url") or "").strip()
+    if direct:
+        return direct
+    query = quote_plus(supply.get("amazon_query") or supply.get("name", ""))
+    return f"https://www.amazon.com/s?k={query}&tag={tag}"
+
+
+def build_howto_json_ld(project: dict, brand: dict, canonical_url: str, og_image: str) -> str:
+    data = {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": project["title"],
+        "description": project["meta_description"],
+        "image": og_image,
+        "estimatedCost": {
+            "@type": "MonetaryAmount",
+            "currency": brand["market"]["currency"],
+            "value": project["specs"]["budget"].replace("$", "").strip(),
+        },
+        "supply": [
+            {"@type": "HowToSupply", "name": item["name"]}
+            for item in project.get("supplies", [])
+        ],
+        "step": [
+            {
+                "@type": "HowToStep",
+                "name": step["heading"],
+                "text": step["body"],
+            }
+            for step in project.get("steps", [])
+        ],
+        "author": {
+            "@type": "Person",
+            "name": brand["founder_persona"]["name"],
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": brand["brand_name"],
+            "url": brand["site_url"],
+        },
+        "mainEntityOfPage": canonical_url,
+    }
+    return json.dumps(data, indent=2, ensure_ascii=False)
+
+
+def build_site() -> None:
+    brand = load_json(CONFIG_DIR / "brand.json")
+    boards = load_json(CONFIG_DIR / "boards.json")
+    board_map = {b["id"]: b for b in boards}
+    site_url = brand["site_url"].rstrip("/")
+    amazon_tag = brand["monetization"]["amazon_associates_tag"]
+
+    projects = []
+    for pfile in sorted(CONTENT_DIR.glob("*.json")):
+        proj = load_json(pfile)
+        for item in proj.get("supplies", []):
+            item["resolved_url"] = resolve_amazon_url(item, amazon_tag)
+        projects.append(proj)
+
+    projects.sort(key=lambda p: (p.get("published_date", ""), p["slug"]), reverse=True)
+
+    # Clean and prepare dist/
+    if DIST_DIR.exists():
+        shutil.rmtree(DIST_DIR)
+    (DIST_DIR / "projects").mkdir(parents=True, exist_ok=True)
+    (DIST_DIR / "boards").mkdir(parents=True, exist_ok=True)
+    shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
+
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATES_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
+    )
+
+    urls_for_sitemap: list[tuple[str, str]] = []
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    # 1. Home page
+    home_tpl = env.get_template("index.html")
+    featured = projects[0]
+    home_html = home_tpl.render(
+        brand=brand,
+        boards=boards,
+        board_map=board_map,
+        projects=projects,
+        featured=featured,
+        root_prefix="",
+        page_title=f"{brand['brand_name']} — {brand['tagline']}",
+        meta_description=brand["short_bio"],
+        canonical_url=f"{site_url}/",
+        og_type="website",
+        og_image=f"{site_url}/{featured['hero_image']}",
+    )
+    (DIST_DIR / "index.html").write_text(home_html, encoding="utf-8")
+    urls_for_sitemap.append((f"{site_url}/", today))
+
+    # 2. Individual Project pages
+    proj_tpl = env.get_template("project.html")
+    for proj in projects:
+        board = board_map[proj["board_id"]]
+        canonical = f"{site_url}/projects/{proj['slug']}.html"
+        og_img = f"{site_url}/{proj['hero_image']}"
+        related = [p for p in projects if p["slug"] != proj["slug"]][:4]
+        howto_ld = build_howto_json_ld(proj, brand, canonical, og_img)
+        html = proj_tpl.render(
+            brand=brand,
+            boards=boards,
+            board=board,
+            board_map=board_map,
+            project=proj,
+            related_projects=related,
+            howto_json_ld=howto_ld,
+            root_prefix="../",
+            page_title=f"{proj['title']} | {brand['brand_name']}",
+            meta_description=proj["meta_description"],
+            canonical_url=canonical,
+            og_type="article",
+            og_image=og_img,
+        )
+        (DIST_DIR / "projects" / f"{proj['slug']}.html").write_text(html, encoding="utf-8")
+        urls_for_sitemap.append((canonical, proj.get("updated_date", today)))
+
+    # 3. Board / Category hub pages
+    cat_tpl = env.get_template("category.html")
+    for b in boards:
+        b_projects = [
+            p for p in projects
+            if p["board_id"] == b["id"] or p.get("secondary_board_id") == b["id"]
+        ]
+        canonical = f"{site_url}/boards/{b['slug']}.html"
+        og_img = (
+            f"{site_url}/{b_projects[0]['hero_image']}"
+            if b_projects
+            else f"{site_url}/assets/brand/pinterest-banner.jpg"
+        )
+        html = cat_tpl.render(
+            brand=brand,
+            boards=boards,
+            board=b,
+            board_projects=b_projects,
+            root_prefix="../",
+            page_title=f"{b['name']} | {brand['brand_name']}",
+            meta_description=b["description"],
+            canonical_url=canonical,
+            og_type="website",
+            og_image=og_img,
+        )
+        (DIST_DIR / "boards" / f"{b['slug']}.html").write_text(html, encoding="utf-8")
+        urls_for_sitemap.append((canonical, today))
+
+    # 4. Compliance & E-E-A-T pages (About, Affiliate Disclosure, Privacy Policy)
+    legal_tpl = env.get_template("legal.html")
+    legal_pages = [
+        (
+            "about.html",
+            "About Us",
+            f"About {brand['brand_name']}",
+            f"""
+            <p>{brand['founder_persona']['bio']}</p>
+            <p>We publish measured, weekend-achievable DIY makeovers, small-space organization blueprints, and honest under-$50 Amazon finds built for renters and starter homes across the United States.</p>
+            <h2>What Makes Our Guides Different</h2>
+            <ul>
+              <li><strong>Real measurements first:</strong> We call out narrow 5-inch washer gaps, P-trap pipe clearance, and standard US cabinet hardware spacing before you spend a dollar.</li>
+              <li><strong>Security-deposit respect:</strong> Every wall, tile, and hardware hack includes clear move-out removal notes.</li>
+              <li><strong>Honest trade-offs:</strong> Every article ends with common mistakes to avoid so you don't buy organizers that fail in real apartments.</li>
+            </ul>
+            <p>Questions or collaboration inquiries? Reach out at <strong>{brand['contact_email']}</strong>.</p>
+            """,
+        ),
+        (
+            "disclosure.html",
+            "FTC & Amazon Compliance",
+            "Affiliate Disclosure",
+            f"""
+            <p><strong>{brand['brand_name']}</strong> is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
+            <p>When you click on product recommendations or supply lists in our tutorials and make a qualifying purchase, we may earn a small commission at <strong>zero extra cost to you</strong>. This helps keep our step-by-step guides and printable checklists completely free.</p>
+            <p>We only recommend supplies, tools, and organizers that fit the specific measurements and budget goals of each project.</p>
+            """,
+        ),
+        (
+            "privacy.html",
+            "Legal",
+            "Privacy Policy",
+            f"""
+            <p><strong>Last updated:</strong> {today}</p>
+            <p>{brand['brand_name']} respects your privacy. This website is a static editorial publication hosted via Netlify.</p>
+            <h3>Cookies, Analytics &amp; Advertising</h3>
+            <p>We may use privacy-friendly analytics, Pinterest tags, and third-party advertising networks (such as Google AdSense or Mediavine) that place cookies to serve relevant ads and measure traffic performance.</p>
+            <h3>Affiliate Links</h3>
+            <p>Clicking outbound links to retailers such as Amazon.com may set a standard 24-hour affiliate referral cookie governed by that retailer's privacy policy.</p>
+            <h3>Contact</h3>
+            <p>For privacy requests, contact <strong>{brand['contact_email']}</strong>.</p>
+            """,
+        ),
+    ]
+    for filename, eyebrow, heading, body_html in legal_pages:
+        canonical = f"{site_url}/{filename}"
+        html = legal_tpl.render(
+            brand=brand,
+            boards=boards,
+            root_prefix="",
+            eyebrow=eyebrow,
+            heading=heading,
+            body_html=body_html,
+            page_title=f"{heading} | {brand['brand_name']}",
+            meta_description=f"{heading} for {brand['brand_name']}.",
+            canonical_url=canonical,
+            og_type="website",
+            og_image=f"{site_url}/assets/brand/pinterest-banner.jpg",
+        )
+        (DIST_DIR / filename).write_text(html, encoding="utf-8")
+        urls_for_sitemap.append((canonical, today))
+
+    # 5. sitemap.xml
+    sitemap_entries = "\n".join(
+        f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>"
+        for loc, lastmod in urls_for_sitemap
+    )
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{sitemap_entries}\n"
+        "</urlset>\n"
+    )
+    (DIST_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+
+    # 6. robots.txt
+    robots_txt = f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n"
+    (DIST_DIR / "robots.txt").write_text(robots_txt, encoding="utf-8")
+
+    # 7. rss.xml (useful for Pinterest RSS Auto-Publishing or IFTTT/Zapier if ever desired!)
+    rss_items = []
+    for p in projects:
+        link = f"{site_url}/projects/{p['slug']}.html"
+        img = f"{site_url}/{p['hero_image']}"
+        rss_items.append(
+            f"""    <item>
+      <title>{p['title'].replace('&', '&amp;')}</title>
+      <link>{link}</link>
+      <guid>{link}</guid>
+      <description>{p['meta_description'].replace('&', '&amp;')}</description>
+      <enclosure url="{img}" type="image/jpeg" />
+    </item>"""
+        )
+    rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{brand['brand_name'].replace('&', '&amp;')}</title>
+    <link>{site_url}/</link>
+    <description>{brand['short_bio'].replace('&', '&amp;')}</description>
+{chr(10).join(rss_items)}
+  </channel>
+</rss>
+"""
+    (DIST_DIR / "rss.xml").write_text(rss_xml, encoding="utf-8")
+
+    print(f"[build_site] Built {len(projects)} project guides, {len(boards)} board hubs, and 3 policy pages into {DIST_DIR}")
+
+
+if __name__ == "__main__":
+    build_site()

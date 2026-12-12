@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{{ howto_json_ld | safe }}
+</script>
+{% endblock %}
+
+{% block content %}
+<article class="article-header">
+  <div class="container narrow">
+    <div class="disclosure-bar">
+      <strong>Disclosure:</strong> {{ brand.monetization.affiliate_disclosure_short }}
+      <a href="{{ root_prefix }}disclosure.html" style="text-decoration:underline; margin-left:4px;">Learn more</a>
+    </div>
+
+    <span class="eyebrow">
+      <a href="{{ root_prefix }}boards/{{ board.slug }}.html">{{ board.name }}</a> &bull; {{ project.trend_tag }}
+    </span>
+    <h1>{{ project.title }}</h1>
+
+    <div class="byline">
+      <span>By <strong>{{ brand.founder_persona.name }}</strong></span>
+      <span>&bull;</span>
+      <span>Updated {{ project.updated_date }}</span>
+      <span>&bull;</span>
+      <span class="pill pill-sage">{{ project.specs.renter_friendly }}</span>
+    </div>
+
+    <div class="specs-grid">
+      <div class="spec-item"><span>Budget</span><strong>{{ project.specs.budget }}</strong></div>
+      <div class="spec-item"><span>Time</span><strong>{{ project.specs.time }}</strong></div>
+      <div class="spec-item"><span>Level</span><strong>{{ project.specs.difficulty }}</strong></div>
+      <div class="spec-item"><span>Renter Status</span><strong>{{ project.specs.renter_friendly }}</strong></div>
+      <div class="spec-item"><span>Space Needed</span><strong>{{ project.specs.space_needed }}</strong></div>
+    </div>
+
+    <div class="article-hero-wrap">
+      <div class="article-hero-img">
+        <img src="{{ root_prefix }}{{ project.hero_image }}" alt="{{ project.title }}" />
+      </div>
+      <div class="article-summary-card">
+        <div>
+          <span class="eyebrow" style="margin-bottom:10px;">Why This Works</span>
+          <div class="why-box">{{ project.why_it_works }}</div>
+          {% for para in project.intro %}
+          <p style="font-size:0.95rem; color:var(--muted); margin:14px 0 0;">{{ para }}</p>
+          {% endfor %}
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#supply-list" style="width:100%;">Jump to Supply List ({{ project.specs.budget }}) &darr;</a>
+          <button class="btn btn-outline no-print" onclick="window.print()" style="width:100%;">Print Step-by-Step Checklist</button>
+        </div>
+      </div>
+    </div>
+
+    {% if brand.monetization.enable_ad_slots %}
+    <aside class="ad-slot" aria-label="Advertisement slot">
+      Display Ad Placement #1 — Ready for Google AdSense / Journey by Mediavine
+    </aside>
+    {% endif %}
+
+    <section class="supply-section" id="supply-list">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="eyebrow">Shop This Project</span>
+          <h2 style="margin:6px 0 0; font-size:1.75rem;">Exact Supply List &amp; Measurements</h2>
+        </div>
+        <span class="pill pill-terra">Total Est. {{ project.specs.budget }}</span>
+      </div>
+
+      <div class="supply-list">
+        {% for item in project.supplies %}
+        <div class="supply-item">
+          <div>
+            <h4>{{ item.name }}</h4>
+            <p>{{ item.why }}</p>
+          </div>
+          <div class="supply-action">
+            <span class="supply-price">{{ item.price }}</span>
+            <a class="btn-amazon" href="{{ item.resolved_url }}" target="_blank" rel="nofollow sponsored noopener">
+              Check on Amazon &rarr;
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section style="margin-top:34px;">
+      <span class="eyebrow">Weekend Tutorial</span>
+      <h2 style="font-size:1.85rem; margin:8px 0 18px;">Step-by-Step Instructions</h2>
+      {% for step in project.steps %}
+      <div class="step-card">
+        <h3>{{ step.heading }}</h3>
+        <p>{{ step.body }}</p>
+      </div>
+      {% endfor %}
+    </section>
+
+    {% if brand.monetization.enable_ad_slots %}
+    <aside class="ad-slot" aria-label="Advertisement slot">
+      Display Ad Placement #2 — In-Content High-Viewability Unit
+    </aside>
+    {% endif %}
+
+    <section class="mistakes-box">
+      <span class="eyebrow">Before You Buy</span>
+      <h2 style="font-size:1.5rem; margin:6px 0 0;">Common Mistakes to Avoid</h2>
+      <ul>
+        {% for m in project.mistakes_to_avoid %}
+        <li>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section style="margin:36px 0;">
+      <span class="eyebrow">Quick Answers</span>
+      <h2 style="font-size:1.65rem; margin:6px 0 14px;">Frequently Asked Questions</h2>
+      {% for f in project.faqs %}
+      <div class="faq-item">
+        <h4>{{ f.q }}</h4>
+        <p>{{ f.a }}</p>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section style="margin-top:46px; padding-top:28px; border-top:1px solid var(--stone);">
+      <span class="eyebrow">Keep Exploring</span>
+      <h2 style="font-size:1.6rem; margin:6px 0 20px;">More Under-$50 Weekend Guides</h2>
+      <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+        {% for rel in related_projects %}
+        <article class="project-card">
+          <a class="card-media" href="{{ root_prefix }}projects/{{ rel.slug }}.html" style="aspect-ratio:4/3;">
+            <img src="{{ root_prefix }}{{ rel.hero_image }}" alt="{{ rel.title }}" loading="lazy" />
+            <span class="card-budget-tag">{{ rel.specs.budget }}</span>
+          </a>
+          <div class="card-body">
+            <h3><a href="{{ root_prefix }}projects/{{ rel.slug }}.html">{{ rel.short_title }}</a></h3>
+            <p>{{ rel.meta_description }}</p>
+            <a class="card-cta" href="{{ root_prefix }}projects/{{ rel.slug }}.html" style="font-weight:700; font-size:0.86rem;">Read Guide &rarr;</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</article>
+{% endblock %}
