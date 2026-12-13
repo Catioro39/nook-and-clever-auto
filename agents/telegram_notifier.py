@@ -63,12 +63,14 @@ def send_telegram(message: str, level: str = "INFO") -> bool:
                 url,
                 json={
                     "chat_id": chat_id,
-                    "text": formatted.replace("*", "")[:4000],
+                    "text": formatted.replace("*", "").replace("`", "")[:4000],
                     "disable_web_page_preview": True,
                 },
                 timeout=12,
             )
-        resp.raise_for_status()
+        if resp.status_code != 200:
+            print(f"[Telegram] API returned HTTP {resp.status_code}: {resp.text[:300]}")
+            return False
         print(f"[Telegram] Sent ({level}) notification to chat {chat_id}.")
         return True
     except Exception as exc:

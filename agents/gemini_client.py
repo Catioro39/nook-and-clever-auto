@@ -34,6 +34,59 @@ DEFAULT_IMAGE_MODELS = [
 ]
 
 
+def discover_live_models(api_key: str) -> tuple[list[str], list[str]]:
+    """
+    Query Google's /v1beta/models endpoint so the client NEVER breaks when model
+    versions roll forward (e.g. Gemini 2.5 -> 3.0 -> 4.0 or Imagen 3 -> 4).
+    Returns (text_models_ranked, image_models_ranked).
+    """
+    try:
+        resp = requests.get(f"{GEMINI_API_BASE}/models?key={api_key}&pageSize=100", timeout=20)
+        resp.raise_for_status()
+        raw_models = resp.json().get("models", [])
+    except Exception as exc:
+        print(f"[GeminiClient] Live model discovery failed: {exc}")
+        return [], []
+
+    text_models: list[str] = []
+    image_models: list[str] = []
+    skip_tokens = ("embedding", "aqa", "tts", "audio", "robotics", "veo", "lyria", "learnlm")
+
+    for m in raw_models:
+        name = m.get("name", "").replace("models/", "").strip()
+        methods = m.get("supportedGenerationMethods", [])
+        low = name.lower()
+        if not name or any(tok in low for tok in skip_tokens):
+            continue
+        if ("imagen" in low and "predict" in methods) or ("image" in low and "generateContent" in methods):
+            image_models.append(name)
+        elif low.startswith("gemini") and "generateContent" in methods and "image" not in low:
+            text_models.append(name)
+
+    def text_rank(m: str) -> tuple:
+        low = m.lower()
+        # Prefer newer versions first, prefer flash/pro stable over exp/preview
+        ver = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
+        v_num = float(ver.group(1)) if ver else 0.0
+        is_pro = 1 if "pro" in low else 0
+        is_flash = 1 if "flash" in low and "lite" not in low else 0
+        is_exp = 1 if ("exp" in low or "preview" in low) else 0
+        return (-v_num, is_exp, -(is_pro * 2 + is_flash), m)
+
+    def img_rank(m: str) -> tuple:
+        low = m.lower()
+        is_imagen = 0 if low.startswith("imagen") else 1
+        return (is_imagen, m)
+
+    text_models.sort(key=text_rank)
+    image_models.sort(key=img_rank)
+    if text_models:
+        print(f"[GeminiClient] Discovered live text models: {text_models[:6]}")
+    if image_models:
+        print(f"[GeminiClient] Discovered live image models: {image_models[:4]}")
+    return text_models, image_models
+
+
 def _get_api_key() -> str:
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key:
@@ -80,6 +133,10 @@ def generate_json_with_fallback(
         raise RuntimeError(msg)
 
     models = _parse_model_list("GEMINI_TEXT_MODELS", DEFAULT_TEXT_MODELS)
+    discovered_text, _ = discover_live_models(api_key)
+    for dm in discovered_text:
+        if dm not in models:
+            models.append(dm)
     primary_model = models[0]
     errors: list[str] = []
 
@@ -146,6 +203,10 @@ def generate_image_with_fallback(
         return False, "missing_api_key"
 
     models = _parse_model_list("GEMINI_IMAGE_MODELS", DEFAULT_IMAGE_MODELS)
+    _, discovered_img = discover_live_models(api_key)
+    for dm in discovered_img:
+        if dm not in models:
+            models.append(dm)
     errors: list[str] = []
 
     for model in models:
@@ -222,6 +283,10 @@ def generate_vision_json_with_fallback(
     img_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
 
     models = _parse_model_list("GEMINI_TEXT_MODELS", DEFAULT_TEXT_MODELS)
+    discovered_text, _ = discover_live_models(api_key)
+    for dm in discovered_text:
+        if dm not in models:
+            models.append(dm)
     errors: list[str] = []
 
     for model in models:
