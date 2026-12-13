@@ -1,9 +1,9 @@
 {
   "agent": "Agent 4 — Site & Conversion Builder",
-  "generated_at_utc": "2026-12-13T05:46:30.095762+00:00",
+  "generated_at_utc": "2026-12-13T06:14:35.029084+00:00",
   "site_url": "https://nook-and-clever.netlify.app",
   "pins_rss_url": "https://nook-and-clever.netlify.app/pins-rss.xml",
-  "projects_built": 7,
+  "projects_built": 8,
   "all_conversion_checks_passed": true,
   "compliance_files": {
     "about.html": true,
@@ -14,6 +14,16 @@
     "pins-rss.xml": true
   },
   "project_conversion_audits": [
+    {
+      "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
+      "conversion_passed": true,
+      "amazon_cta_buttons": 5,
+      "has_ftc_disclosure": true,
+      "has_pinterest_rich_pin_meta": true,
+      "has_howto_schema": true,
+      "has_sponsored_rel": true,
+      "has_ad_slots_ready": false
+    },
     {
       "slug": "cool-blue-limewash-reading-nook-makeover",
       "conversion_passed": true,

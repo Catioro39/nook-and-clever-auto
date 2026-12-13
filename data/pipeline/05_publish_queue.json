@@ -1,6 +1,6 @@
 {
   "agent": "Agent 5 — Safe Pinterest Publisher & Scheduler",
-  "generated_at_utc": "2026-12-13T05:46:30.096732+00:00",
+  "generated_at_utc": "2026-12-13T06:14:35.029702+00:00",
   "mode": "plan",
   "anti_ban_guardrails": {
     "daily_hard_cap": 3,
@@ -14,11 +14,23 @@
     "official_api_v5_status": "not_requested",
     "official_api_token_configured": false
   },
-  "total_scheduled_pins_ready": 21,
+  "total_scheduled_pins_ready": 24,
   "next_safe_batch_today": [
     {
-      "scheduled_date_est": "2026-12-12",
+      "scheduled_date_est": "2026-12-14",
       "scheduled_time_est": "08:30",
+      "board_name": "Under $30 Amazon Home Organization Finds",
+      "template": "magazine_cover",
+      "pin_image_file": "output/pins/15-amazon-storage-deals-that-will-instantly-organize-small__v1_magazine_cover.png",
+      "pin_title": "15 Amazon Storage Deals Under $35 for Small Apartment Cabinets",
+      "pin_description": "Tired of cramming bottles under your sink? These 15 budget Amazon storage deals under $35 use L-shaped pull-outs, 9-inch turntables, and slide-in baskets to organize tiny cabinets with zero drilling. Tap for exact measurements and the 45-minute setup guide!",
+      "alt_text": "Organized under-sink apartment cabinet with clear two-tier pull-out bins, a silicone drip mat, and neatly labeled bottles.",
+      "destination_url": "https://nook-and-clever.netlify.app/projects/15-amazon-storage-deals-that-will-instantly-organize-small.html",
+      "dimensions": "1000x1500"
+    },
+    {
+      "scheduled_date_est": "2026-12-14",
+      "scheduled_time_est": "12:15",
       "board_name": "Weekend Micro Makeovers & Cool Blue Sanctuaries",
       "template": "editorial_band",
       "pin_image_file": "output/pins/cool-blue-limewash-reading-nook-makeover__v1_editorial_band.png",
@@ -29,8 +41,8 @@
       "dimensions": "1000x1500"
     },
     {
-      "scheduled_date_est": "2026-12-12",
-      "scheduled_time_est": "12:15",
+      "scheduled_date_est": "2026-12-14",
+      "scheduled_time_est": "16:30",
       "board_name": "Budget DIY Wall Art, Plaster & Upcycled Decor",
       "template": "magazine_cover",
       "pin_image_file": "output/pins/diy-textured-plaster-wall-art-under-25__v1_magazine_cover.png",
@@ -38,18 +50,6 @@
       "pin_description": "Want oversized neutral textured wall art without spending $300? Make your own sculptural plaster arch canvas in 1 hour using $7 joint compound, a notched spreader, and our no-crack glue mix. Tap for exact ratios!",
       "alt_text": "Warm sunlit apartment interior showcasing textured minimalist wall art styled above a fluted oak cabinet.",
       "destination_url": "https://nook-and-clever.netlify.app/projects/diy-textured-plaster-wall-art-under-25.html",
-      "dimensions": "1000x1500"
-    },
-    {
-      "scheduled_date_est": "2026-12-12",
-      "scheduled_time_est": "16:30",
-      "board_name": "IKEA Hacks & Neo-Deco Thrift Furniture Flips",
-      "template": "editorial_band",
-      "pin_image_file": "output/pins/ikea-cabinet-neo-deco-fluted-flip__v1_editorial_band.png",
-      "pin_title": "IKEA Fluted Cabinet Hack: $46 Neo-Deco Pole Wrap Sideboard Flip",
-      "pin_description": "Love $1,200 fluted wood sideboards? Recreate the Neo-Deco look on a basic IKEA Ivar or thrift store cabinet using flexible oak pole wrap and half-moon brass pulls—no table saw needed. Tap for exact measurements & supply list!",
-      "alt_text": "Warm fluted oak sideboard cabinet DIY flip with brushed brass half-moon pulls styled with a ceramic lamp against a sunlit cream wall.",
-      "destination_url": "https://nook-and-clever.netlify.app/projects/ikea-cabinet-neo-deco-fluted-flip.html",
       "dimensions": "1000x1500"
     }
   ],
