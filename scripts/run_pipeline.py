@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 from agents import (
     cloud_producer_agent,
     publisher_agent,
+    qa_verifier_agent,
     remodel_architect_agent,
     site_conversion_agent,
     trend_scout_agent,
@@ -34,7 +35,7 @@ from agents.telegram_notifier import send_telegram
 DOCS_DIR = ROOT / "docs"
 
 
-def write_system_status(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> Path:
+def write_system_status(r1: dict, r2: dict, r_qa: dict, r3: dict, r4: dict, r5: dict) -> Path:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     tpl_summary = ", ".join(f"`{k}`: {v}" for k, v in sorted(r3["template_distribution"].items()))
     lines = [
@@ -52,6 +53,7 @@ def write_system_status(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> Pat
         "| :--- | :--- | :--- | :--- |",
         f"| **Agent 1** | Trend & Viral Niche Scout | OK | {r1['total_live_signals']} live signals + {len(r1['top_evergreen_winners'])} evergreen winners (`01_trend_queue.json`) |",
         f"| **Agent 2** | Remodel & Conversion Architect | OK | {r2['briefs_count']} remodeled under-$50 blueprints (`02_remodel_briefs.json`) |",
+        f"| **Agent QA** | Editorial Sense & Vision Verifier | {'PASS' if r_qa['quarantined'] == 0 else 'QUARANTINED'} | {r_qa['approved']}/{r_qa['total_checked']} approved, {r_qa['auto_healed_photos']} photo fixes, {r_qa['quarantined']} blocked (`02c_qa_verification.json`) |",
         f"| **Agent 3** | Visual Retention & Hook Director | OK | {r3['total_pins_audited']} pins audited — Avg CTR Score **{r3['avg_retention_ctr_score']}/100** (`03_visual_audit.json`) |",
         f"| **Agent 4** | Site & Conversion Builder | {'PASS' if r4['all_conversion_checks_passed'] else 'WARN'} | {r4['projects_built']} guides + `pins-rss.xml` + FTC/RichPin/HowTo checks (`04_site_audit.json`) |",
         f"| **Agent 5** | Safe Pinterest Publisher | OK | {len(r5['next_safe_batch_today'])}/{r5['anti_ban_guardrails']['daily_hard_cap']} safe pins queued today (`05_publish_queue.json`) |",
@@ -100,15 +102,19 @@ def main() -> None:
         r1 = trend_scout_agent.run()
         r2 = remodel_architect_agent.run()
         cloud_report = None
+        new_slugs = None
         if args.produce_cloud > 0:
             cloud_report = cloud_producer_agent.run(count=args.produce_cloud)
+            new_slugs = [p["slug"] for p in cloud_report.get("produced", [])]
+        # Verify newly generated guides with Multimodal Vision (or all guides deterministically if no new cloud guides)
+        r_qa = qa_verifier_agent.run(only_slugs=new_slugs, enable_vision=bool(new_slugs))
         r3 = visual_director_agent.run(render=not args.skip_render, tall=args.tall)
         r4 = site_conversion_agent.run()
         r5 = publisher_agent.run(
             mode="api-publish" if args.publish_api else "plan",
             max_pins=args.max_pins,
         )
-        status_path = write_system_status(r1, r2, r3, r4, r5)
+        status_path = write_system_status(r1, r2, r_qa, r3, r4, r5)
         print(f"=== CREW COMPLETE | Dashboard: {status_path} ===")
 
         if args.notify_telegram:
@@ -117,6 +123,7 @@ def main() -> None:
             send_telegram(
                 f"Pipeline concluído!\n"
                 f"• Novos guias criados: `{new_cnt}`\n"
+                f"• Agente Verificador QA: `{r_qa['approved']}/{r_qa['total_checked']}` aprovados | Fotos corrigidas: `{r_qa['auto_healed_photos']}` | Bloqueados: `{r_qa['quarantined']}`\n"
                 f"• Guias no site: `{r4['projects_built']}` (Checks: `{'PASS' if r4['all_conversion_checks_passed'] else 'WARN'}`)\n"
                 f"• Pins auditados: `{r3['total_pins_audited']}` (CTR médio: `{r3['avg_retention_ctr_score']}/100`)\n"
                 f"• Publicados via API agora: `{pub_cnt}`\n"

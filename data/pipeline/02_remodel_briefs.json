@@ -1,6 +1,6 @@
 {
   "agent": "Agent 2 — Remodel & Conversion Architect",
-  "generated_at_utc": "2026-12-12T21:20:03.825497+00:00",
+  "generated_at_utc": "2026-12-13T05:28:53.960768+00:00",
   "briefs_count": 4,
   "remodel_briefs": [
     {
@@ -73,13 +73,13 @@
     {
       "priority": 2,
       "signal_type": "live_trend",
-      "source_inspiration": "24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces - Refinery29",
-      "conversion_score": 76,
-      "proposed_slug": "24-renter-friendly-amazon-fixtures-storage-solutions-for-s",
-      "target_url": "https://nook-and-clever.netlify.app/projects/24-renter-friendly-amazon-fixtures-storage-solutions-for-s.html",
+      "source_inspiration": "15 Amazon Storage Deals That Will Instantly Organize Small Spaces (All Under $150!) - Apartment Therapy",
+      "conversion_score": 75,
+      "proposed_slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
+      "target_url": "https://nook-and-clever.netlify.app/projects/15-amazon-storage-deals-that-will-instantly-organize-small.html",
       "target_board_id": "under-30-amazon-finds",
       "target_board_name": "Under $30 Amazon Home Organization Finds",
-      "remodeled_title": "24 Renter-Friendly Amazon Fixtures & Storage Solutions (Renter-Safe DIY Under $35)",
+      "remodeled_title": "15 Amazon Storage Deals That Will Instantly Organize S (Renter-Safe DIY Under $35)",
       "budget_cap": "$35",
       "conversion_mechanics": {
         "renter_safety_required": true,
@@ -115,7 +115,7 @@
           "template": "magazine_cover",
           "hook_type": "Budget + Curiosity / Result",
           "hook_badge": "RENTER-SAFE • UNDER $35",
-          "suggested_headline": "24 Renter-Friendly Amazon Fixtures & Storage Sol Under $35",
+          "suggested_headline": "15 Amazon Storage Deals That Will Instantly Orga Under $35",
           "cta_goal": "Click for exact dimensions + landlord-safe steps"
         },
         {
@@ -135,7 +135,7 @@
           "cta_goal": "Maximize saves + outbound clicks to full tutorial"
         }
       ],
-      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
+      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '15 Amazon Storage Deals That Will Instantly Organize Small Spaces (All Under $150!)' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
     },
     {
       "priority": 3,

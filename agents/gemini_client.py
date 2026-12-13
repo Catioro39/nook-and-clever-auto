@@ -201,3 +201,63 @@ def generate_image_with_fallback(
         level="WARN",
     )
     return False, "fallback_library_photo"
+
+
+def generate_vision_json_with_fallback(
+    prompt: str,
+    image_path: Path,
+    system_instruction: str = "",
+    retries_per_model: int = 2,
+) -> tuple[dict, str]:
+    """
+    Multimodal Gemini Vision call (image + text -> strict JSON audit) with retry & model fallback.
+    Used by the QA & Vision Verifier agent to confirm a photo actually matches the DIY guide.
+    """
+    api_key = _get_api_key()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY missing for multimodal vision check")
+
+    ext = image_path.suffix.lower().lstrip(".")
+    mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext}"
+    img_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
+
+    models = _parse_model_list("GEMINI_TEXT_MODELS", DEFAULT_TEXT_MODELS)
+    errors: list[str] = []
+
+    for model in models:
+        url = f"{GEMINI_API_BASE}/models/{model}:generateContent?key={api_key}"
+        payload: dict = {
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"inlineData": {"mimeType": mime, "data": img_b64}},
+                        {"text": prompt},
+                    ],
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2,
+                "responseMimeType": "application/json",
+            },
+        }
+        if system_instruction:
+            payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+
+        for attempt in range(1, retries_per_model + 1):
+            try:
+                resp = requests.post(url, json=payload, timeout=90)
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    raise RuntimeError(f"HTTP {resp.status_code}")
+                if resp.status_code == 404:
+                    errors.append(f"{model}: 404")
+                    break
+                resp.raise_for_status()
+                text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                return _extract_json_block(text), model
+            except Exception as exc:
+                errors.append(f"{model} (try {attempt}): {exc}")
+                if attempt < retries_per_model:
+                    time.sleep(3 * attempt)
+
+    raise RuntimeError(f"All Gemini vision models failed: {errors}")

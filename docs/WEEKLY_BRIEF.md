@@ -1,7 +1,7 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-12 21:20 UTC
-- **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~January 2027)
+- **Generated:** 2026-12-13 05:28 UTC
+- **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
 - **Live Signals Scanned:** 40 across 3 active US feeds
 - **Board Gaps (0 guides yet):** Seasonal Resets
 
@@ -12,10 +12,10 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Massive seasonal spike every January & Spring; converts strongly on amber spray bottles, microfiber cloths, and caddy baskets.
 
-### 2. [LIVE TREND • 76/100] 24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces - Refinery29
+### 2. [LIVE TREND • 75/100] 15 Amazon Storage Deals That Will Instantly Organize Small Spaces (All Under $150!) - Apartment Therapy
 - **Board:** Under $30 Amazon Home Organization Finds
 - **Source:** Google News: Small Space Organization
-- **Why / Signal:** 24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces &nbsp;&nbsp; Refinery29
+- **Why / Signal:** 15 Amazon Storage Deals That Will Instantly Organize Small Spaces (All Under $150!) &nbsp;&nbsp; Apartment Therapy
 
 ### 3. [EVERGREEN WINNER • 95/100] Rental Pantry Organization With Clear Turntables & Under-Shelf Baskets
 - **Board:** Under $30 Amazon Home Organization Finds

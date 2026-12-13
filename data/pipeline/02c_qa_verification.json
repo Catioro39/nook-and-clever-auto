@@ -1,0 +1,67 @@
+{
+  "agent": "Agent QA — Editorial Sense & Vision Verifier",
+  "generated_at_utc": "2026-12-13T05:28:53.986091+00:00",
+  "vision_enabled": false,
+  "total_checked": 7,
+  "approved": 7,
+  "auto_healed_photos": 0,
+  "quarantined": 0,
+  "checks": [
+    {
+      "slug": "cool-blue-limewash-reading-nook-makeover",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "diy-textured-plaster-wall-art-under-25",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "ikea-cabinet-neo-deco-fluted-flip",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "small-laundry-room-organization-under-35",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "tiny-entryway-drop-zone-weekend-diy",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "under-sink-bathroom-organization-hacks",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    }
+  ]
+}
