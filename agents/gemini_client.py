@@ -28,10 +28,14 @@ DEFAULT_TEXT_MODELS = [
 ]
 
 DEFAULT_IMAGE_MODELS = [
-    "imagen-3.0-generate-002",
+    "gemini-3-pro-image-preview",
     "gemini-2.5-flash-image",
     "gemini-2.0-flash-exp-image-generation",
+    "imagen-3.0-generate-002",
 ]
+
+# Primary Nano Banana retry waits (seconds): immediate retry (5s) -> 15 min (900s) -> 30 min (1800s)
+DEFAULT_PRIMARY_IMAGE_RETRY_DELAYS = [5, 900, 1800]
 
 
 def discover_live_models(api_key: str) -> tuple[list[str], list[str]]:
@@ -75,8 +79,12 @@ def discover_live_models(api_key: str) -> tuple[list[str], list[str]]:
 
     def img_rank(m: str) -> tuple:
         low = m.lower()
-        is_imagen = 0 if low.startswith("imagen") else 1
-        return (is_imagen, m)
+        # Prefer Nano Banana (gemini-*-image*) newest version first, then Imagen newest version
+        is_nano_banana = 0 if ("gemini" in low and "image" in low) else 1
+        ver = re.search(r"(?:gemini|imagen)-(\d+(?:\.\d+)?)", low)
+        v_num = float(ver.group(1)) if ver else 0.0
+        is_pro = 1 if "pro" in low else 0
+        return (is_nano_banana, -v_num, -is_pro, m)
 
     text_models.sort(key=text_rank)
     image_models.sort(key=img_rank)
@@ -189,28 +197,56 @@ def generate_json_with_fallback(
     raise RuntimeError(f"All Gemini text models failed: {errors}")
 
 
+def _parse_int_list(env_var: str, default: list[int]) -> list[int]:
+    raw = os.environ.get(env_var, "").strip()
+    if not raw:
+        return list(default)
+    vals = []
+    for part in raw.split(","):
+        part = part.strip()
+        if part.isdigit():
+            vals.append(int(part))
+    return vals or list(default)
+
+
 def generate_image_with_fallback(
     prompt: str,
     output_path: Path,
     retries_per_model: int = 2,
 ) -> tuple[bool, str]:
     """
-    Generates a vertical 2:3 editorial photo using Imagen 3 or Gemini Image models,
-    with retries and model fallback. Returns (success, model_used_or_reason).
+    Generates a vertical 2:3 editorial photo prioritizing the newest live Nano Banana
+    (`gemini-*-image*`) model first.
+    For the primary live model:
+      - Attempt 1: immediate
+      - Attempt 2: immediate retry (5s)
+      - Attempt 3: wait 15 minutes (900s)
+      - Attempt 4: wait 30 minutes (1800s)
+    If it still fails after all 4 attempts (or returns 404), falls back cleanly to the
+    next available image model (older Nano Banana -> Imagen -> library fallback).
     """
     api_key = _get_api_key()
     if not api_key:
         return False, "missing_api_key"
 
-    models = _parse_model_list("GEMINI_IMAGE_MODELS", DEFAULT_IMAGE_MODELS)
+    # Put live-discovered newest Nano Banana models FIRST, followed by env/default fallbacks
     _, discovered_img = discover_live_models(api_key)
-    for dm in discovered_img:
-        if dm not in models:
-            models.append(dm)
+    env_or_default = _parse_model_list("GEMINI_IMAGE_MODELS", DEFAULT_IMAGE_MODELS)
+    models: list[str] = []
+    for m in discovered_img + env_or_default:
+        if m not in models:
+            models.append(m)
+
+    primary_delays = _parse_int_list("GEMINI_IMAGE_RETRY_DELAYS", DEFAULT_PRIMARY_IMAGE_RETRY_DELAYS)
     errors: list[str] = []
+    primary_tried_live = False
 
     for model in models:
-        for attempt in range(1, retries_per_model + 1):
+        is_primary_candidate = not primary_tried_live
+        delays = primary_delays if is_primary_candidate else [4] * max(0, retries_per_model - 1)
+        total_attempts = 1 + len(delays)
+
+        for attempt in range(1, total_attempts + 1):
             try:
                 if model.startswith("imagen-"):
                     url = f"{GEMINI_API_BASE}/models/{model}:predict?key={api_key}"
@@ -226,6 +262,7 @@ def generate_image_with_fallback(
                     if resp.status_code == 404:
                         errors.append(f"{model}: 404")
                         break
+                    primary_tried_live = True
                     resp.raise_for_status()
                     b64 = resp.json()["predictions"][0]["bytesBase64Encoded"]
                 else:
@@ -238,6 +275,7 @@ def generate_image_with_fallback(
                     if resp.status_code == 404:
                         errors.append(f"{model}: 404")
                         break
+                    primary_tried_live = True
                     resp.raise_for_status()
                     parts = resp.json()["candidates"][0]["content"]["parts"]
                     b64 = next(
@@ -248,13 +286,27 @@ def generate_image_with_fallback(
 
                 output_path.parent.mkdir(parents=True, exist_ok=True)
                 output_path.write_bytes(base64.b64decode(b64))
+                if not is_primary_candidate:
+                    send_telegram(
+                        f"Modelo principal de imagem indisponível; foto `{output_path.name}` gerada via fallback `{model}`.",
+                        level="WARN",
+                    )
                 return True, model
             except Exception as exc:
-                err_msg = f"{model} (tentativa {attempt}): {exc}"
+                err_msg = f"{model} (tentativa {attempt}/{total_attempts}): {exc}"
                 print(f"[GeminiImage] {err_msg}")
                 errors.append(err_msg)
-                if attempt < retries_per_model:
-                    time.sleep(4 * attempt)
+                if attempt < total_attempts:
+                    wait_s = delays[attempt - 1]
+                    if wait_s >= 60:
+                        mins = round(wait_s / 60)
+                        send_telegram(
+                            f"Nano Banana (`{model}`) falhou na tentativa {attempt}/{total_attempts} para `{output_path.name}`.\n"
+                            f"Aguardando *{mins} min* para tentar novamente antes de trocar de modelo.",
+                            level="WARN",
+                        )
+                    print(f"[GeminiImage] Waiting {wait_s}s before retry {attempt + 1}/{total_attempts} on {model}...")
+                    time.sleep(wait_s)
 
     send_telegram(
         f"Nenhum modelo de imagem Gemini/Imagen respondeu para `{output_path.name}`. "
