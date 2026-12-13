@@ -78,8 +78,8 @@ def fetch_pinterest_boards(token: str) -> dict[str, str]:
 
 
 def publish_pin_via_api(token: str, board_id: str, row: dict, site_url: str) -> dict:
-    pin_filename = Path(row["pin_image_file"]).name
-    public_image_url = f"{site_url.rstrip('/')}/pins/{pin_filename}"
+    pin_stem = Path(row["pin_image_file"]).stem
+    public_image_url = f"{site_url.rstrip('/')}/pins/{pin_stem}.jpg"
     payload = {
         "board_id": board_id,
         "title": row["pin_title"][:100],

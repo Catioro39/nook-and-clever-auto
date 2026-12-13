@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -46,10 +48,14 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
     """
     site_url = brand["site_url"].rstrip("/")
     dist_pins = DIST_DIR / "pins"
+    if dist_pins.exists():
+        shutil.rmtree(dist_pins)
     dist_pins.mkdir(parents=True, exist_ok=True)
     if OUTPUT_PINS_DIR.exists():
         for png in OUTPUT_PINS_DIR.glob("*.png"):
-            shutil.copy2(png, dist_pins / png.name)
+            jpg_out = dist_pins / f"{png.stem}.jpg"
+            with Image.open(png) as im:
+                im.convert("RGB").save(jpg_out, format="JPEG", quality=90, optimize=True)
 
     now = datetime.now(timezone.utc)
     items_xml = []
@@ -60,10 +66,10 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
         if not variants:
             continue
         v1 = variants[0]
-        pin_filename = f"{proj['slug']}__v1_{v1['template']}.png"
+        pin_jpg = f"{proj['slug']}__v1_{v1['template']}.jpg"
         pin_url = (
-            f"{site_url}/pins/{pin_filename}"
-            if (dist_pins / pin_filename).exists()
+            f"{site_url}/pins/{pin_jpg}"
+            if (dist_pins / pin_jpg).exists()
             else f"{site_url}/{proj['hero_image']}"
         )
         dest_url = f"{site_url}/projects/{proj['slug']}.html"
@@ -75,8 +81,8 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
       <guid isPermaLink="true">{html.escape(dest_url)}</guid>
       <pubDate>{pub_dt}</pubDate>
       <description>{html.escape(v1['pin_description'])}</description>
-      <enclosure url="{html.escape(pin_url)}" type="image/png" />
-      <media:content url="{html.escape(pin_url)}" medium="image" type="image/png" />
+      <enclosure url="{html.escape(pin_url)}" type="image/jpeg" />
+      <media:content url="{html.escape(pin_url)}" medium="image" type="image/jpeg" />
     </item>"""
         )
 

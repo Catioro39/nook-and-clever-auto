@@ -1,6 +1,6 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-13 05:35 UTC
+- **Generated:** 2026-12-13 05:39 UTC
 - **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
 - **Live Signals Scanned:** 40 across 3 active US feeds
 - **Board Gaps (0 guides yet):** Seasonal Resets
