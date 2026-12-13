@@ -1,6 +1,6 @@
 # Nook & Clever — Multi-Agent Growth System Status
 
-**Last Full Crew Run:** 2026-12-13 05:28 UTC  
+**Last Full Crew Run:** 2026-12-13 05:35 UTC  
 **Live Website:** https://nook-and-clever.netlify.app  
 **Pinterest Auto-Publish Pin RSS:** https://nook-and-clever.netlify.app/pins-rss.xml  
 
@@ -25,10 +25,10 @@
 
 1. **[EVERGREEN WINNER • 98/100] 5-Ingredient Natural DIY Cleaning Sprays & Amber Glass (Renter-Safe DIY Under $27)**
    - Board: `Seasonal Home Resets, Cozy Hosting & Cleaning Hacks` | Budget: `$27` | Templates: `split_collage, checklist_teaser, editorial_band`
-1. **[LIVE TREND • 75/100] 15 Amazon Storage Deals That Will Instantly Organize S (Renter-Safe DIY Under $35)**
-   - Board: `Under $30 Amazon Home Organization Finds` | Budget: `$35` | Templates: `magazine_cover, editorial_band, bold_lower_third`
 1. **[LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real (Renter-Safe DIY Under $35)**
-   - Board: `Renter Friendly Kitchen & Bathroom Upgrades` | Budget: `$35` | Templates: `checklist_teaser, split_collage, magazine_cover`
+   - Board: `Renter Friendly Kitchen & Bathroom Upgrades` | Budget: `$35` | Templates: `magazine_cover, editorial_band, bold_lower_third`
+1. **[EVERGREEN WINNER • 95/100] Rental Pantry Organization With Clear Turntables & Und (Renter-Safe DIY Under $29)**
+   - Board: `Under $30 Amazon Home Organization Finds` | Budget: `$29` | Templates: `checklist_teaser, split_collage, magazine_cover`
 1. **[EVERGREEN WINNER • 92/100] Tiny Reach-In Closet Double-Space Hacks Using Velvet H (Renter-Safe DIY Under $32)**
    - Board: `Tiny Entryway & Small Closet Storage DIY` | Budget: `$32` | Templates: `editorial_band, bold_lower_third, split_collage`
 

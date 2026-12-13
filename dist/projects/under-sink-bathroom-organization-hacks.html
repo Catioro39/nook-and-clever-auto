@@ -94,7 +94,8 @@
 </script>
 
 </head>
-<body>
+<body class="has-sticky-bar">
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-lockup" href="../index.html">
@@ -112,20 +113,27 @@
         <a href="../boards/amazon-home-finds.html">Under $30 Finds</a>
         <a class="nav-pill" href="../about.html">About</a>
       </nav>
+      <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" onclick="const d=document.getElementById('mobile-nav'); const o=d.classList.toggle('open'); this.setAttribute('aria-expanded', o);">
+        Menu &#9776;
+      </button>
     </div>
+    <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="../boards/laundry-organization.html">Laundry &amp; Utility</a>
+      <a href="../boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
+      <a href="../boards/micro-makeovers.html">Micro-Makeovers</a>
+      <a href="../boards/furniture-flips.html">Furniture Flips</a>
+      <a href="../boards/entryway-closets.html">Entryway &amp; Closets</a>
+      <a href="../boards/amazon-home-finds.html">Under $30 Finds</a>
+      <a href="../about.html">About Nook &amp; Clever</a>
+    </nav>
   </header>
 
   <main>
     
 <article class="article-header">
   <div class="container narrow">
-    <div class="disclosure-bar">
-      <strong>Disclosure:</strong> This post contains affiliate links. As an Amazon Associate, Nook &amp; Clever earns from qualifying purchases at no extra cost to you.
-      <a href="../disclosure.html" style="text-decoration:underline; margin-left:4px;">Learn more</a>
-    </div>
-
     <span class="eyebrow">
-      <a href="../boards/amazon-home-finds.html">Under $30 Amazon Home Organization Finds</a> &bull; High-Conversion Amazon Finds
+      <a href="../boards/amazon-home-finds.html">Under $30 Finds</a> &bull; Weekend DIY Guide
     </span>
     <h1>Under-Sink Bathroom Organization: 6 No-Drill Amazon Finds Under $29</h1>
 
@@ -133,16 +141,26 @@
       <span>By <strong>Clara Bennett</strong></span>
       <span>&bull;</span>
       <span>Updated 2026-12-11</span>
-      <span>&bull;</span>
       <span class="pill pill-sage">100% No-Drill</span>
     </div>
 
-    <div class="specs-grid">
-      <div class="spec-item"><span>Budget</span><strong>$29</strong></div>
+    <p class="disclosure-inline">
+      This post contains affiliate links. As an Amazon Associate, Nook &amp; Clever earns from qualifying purchases at no extra cost to you.
+      <a href="../disclosure.html">Full disclosure</a>.
+    </p>
+
+    <div class="specs-strip">
+      <div class="spec-item"><span>Est. Budget</span><strong>$29</strong></div>
       <div class="spec-item"><span>Time</span><strong>20 Minutes</strong></div>
-      <div class="spec-item"><span>Level</span><strong>Super Easy</strong></div>
-      <div class="spec-item"><span>Renter Status</span><strong>100% No-Drill</strong></div>
-      <div class="spec-item"><span>Space Needed</span><strong>Fits around standard P-trap pipes</strong></div>
+      <div class="spec-item"><span>Difficulty</span><strong>Super Easy</strong></div>
+      <div class="spec-item"><span>Fits Space</span><strong>Fits around standard P-trap pipes</strong></div>
+    </div>
+
+    <div class="jump-nav no-print">
+      <a href="#supply-list">Shop Supplies (4) &darr;</a>
+      <a href="#steps">Step-by-Step (5)</a>
+      <a href="#mistakes">Mistakes to Avoid</a>
+      <a href="#faq">FAQ</a>
     </div>
 
     <div class="article-hero-wrap">
@@ -151,133 +169,181 @@
       </div>
       <div class="article-summary-card">
         <div>
-          <span class="eyebrow" style="margin-bottom:10px;">Why This Works</span>
+          <span class="eyebrow" style="margin-bottom:8px;">Why This Works</span>
           <div class="why-box">Clear pull-out trays bring the deep back 14 inches straight to you with one tug, while inside-door hooks turn dead vertical wood into an instant station for hair tools and washcloths.</div>
           
-          <p style="font-size:0.95rem; color:var(--muted); margin:14px 0 0;">The cabinet beneath a small apartment bathroom sink is almost always a black hole: one giant plumbing P-trap splits the space right down the middle, leaving half-used lotions knocked over in the dark back corner.</p>
+          <p style="font-size:0.94rem; color:var(--muted); margin:13px 0 0;">The cabinet beneath a small apartment bathroom sink is almost always a black hole: one giant plumbing P-trap splits the space right down the middle, leaving half-used lotions knocked over in the dark back corner.</p>
           
-          <p style="font-size:0.95rem; color:var(--muted); margin:14px 0 0;">Standard rectangular bins waste half the vertical height. Switching to one L-shaped two-tier sliding drawer (designed specifically to hug around plumbing pipes) plus inside-door adhesive hooks doubles your usable storage in 20 minutes flat.</p>
+          <p style="font-size:0.94rem; color:var(--muted); margin:13px 0 0;">Standard rectangular bins waste half the vertical height. Switching to one L-shaped two-tier sliding drawer (designed specifically to hug around plumbing pipes) plus inside-door adhesive hooks doubles your usable storage in 20 minutes flat.</p>
           
         </div>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#supply-list" style="width:100%;">Jump to Supply List ($29) &darr;</a>
-          <button class="btn btn-outline no-print" onclick="window.print()" style="width:100%;">Print Step-by-Step Checklist</button>
+          <a class="btn btn-primary" href="#supply-list" style="width:100%;">Shop Supply List ($29) &darr;</a>
+          <button class="btn btn-outline no-print" onclick="window.print()" style="width:100%;">Print Checklist</button>
         </div>
       </div>
     </div>
 
     
-    <aside class="ad-slot" aria-label="Advertisement slot">
-      Display Ad Placement #1 — Ready for Google AdSense / Journey by Mediavine
-    </aside>
+    
+    <div class="top-pick-box reveal">
+      <div>
+        <span class="pill pill-ochre">&#9733; Most Essential Pick for This Project</span>
+        <h3>L-Shaped 2-Tier Clear Sliding Under-Sink Organizer</h3>
+        <p>The narrow top tier clears the sink pipe while the wide bottom drawer slides out smoothly for tall bottles.</p>
+      </div>
+      <div class="supply-action">
+        <span class="supply-price">~$19</span>
+        <a class="btn-amazon" href="https://www.amazon.com/s?k=L+shaped+2+tier+clear+pull+out+under+sink+bathroom+organizer&amp;tag=nookandclever-20" target="_blank" rel="nofollow sponsored noopener">
+          Check Price on Amazon &rarr;
+        </a>
+        <span class="price-note">Prices vary on Amazon</span>
+      </div>
+    </div>
     
 
-    <section class="supply-section" id="supply-list">
+    <section class="supply-section reveal" id="supply-list">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <span class="eyebrow">Shop This Project</span>
-          <h2 style="margin:6px 0 0; font-size:1.75rem;">Exact Supply List &amp; Measurements</h2>
+          <h2 style="margin:5px 0 0; font-size:1.7rem;">Exact Supply List &amp; Measurements</h2>
         </div>
         <span class="pill pill-terra">Total Est. $29</span>
       </div>
 
       <div class="supply-list">
         
+        
         <div class="supply-item">
+          <div class="supply-num">01</div>
           <div>
+            <span class="pill pill-ochre" style="font-size:0.68rem; padding:3px 9px;">
+              Essential Pick
+            </span>
             <h4>L-Shaped 2-Tier Clear Sliding Under-Sink Organizer</h4>
             <p>The narrow top tier clears the sink pipe while the wide bottom drawer slides out smoothly for tall bottles.</p>
           </div>
           <div class="supply-action">
-            <span class="supply-price">$19</span>
+            <span class="supply-price">~$19</span>
             <a class="btn-amazon" href="https://www.amazon.com/s?k=L+shaped+2+tier+clear+pull+out+under+sink+bathroom+organizer&amp;tag=nookandclever-20" target="_blank" rel="nofollow sponsored noopener">
-              Check on Amazon &rarr;
+              Check Price on Amazon &rarr;
             </a>
+            <span class="price-note">Verify current price</span>
           </div>
         </div>
         
         <div class="supply-item">
+          <div class="supply-num">02</div>
           <div>
+            <span class="pill pill-sage" style="font-size:0.68rem; padding:3px 9px;">
+              Renter Favorite
+            </span>
             <h4>9-Inch Bamboo Lazy Susan Turntable (Non-Slip)</h4>
             <p>Spins daily skincare, contact solution, and sprays within easy reach on the opposite side of the pipe.</p>
           </div>
           <div class="supply-action">
-            <span class="supply-price">$10</span>
+            <span class="supply-price">~$10</span>
             <a class="btn-amazon" href="https://www.amazon.com/s?k=9+inch+bamboo+lazy+susan+turntable+bathroom+cabinet&amp;tag=nookandclever-20" target="_blank" rel="nofollow sponsored noopener">
-              Check on Amazon &rarr;
+              Check Price on Amazon &rarr;
             </a>
+            <span class="price-note">Verify current price</span>
           </div>
         </div>
         
         <div class="supply-item">
+          <div class="supply-num">03</div>
           <div>
+            <span class="pill pill-sage" style="font-size:0.68rem; padding:3px 9px;">
+              Smart Upgrade
+            </span>
             <h4>Matte Black Waterproof Adhesive Door Hooks (4-Pack)</h4>
             <p>Mount inside the cabinet door for hair dryer cords, loofahs, and hand towels—removes cleanly with heat.</p>
           </div>
           <div class="supply-action">
-            <span class="supply-price">$8</span>
+            <span class="supply-price">~$8</span>
             <a class="btn-amazon" href="https://www.amazon.com/s?k=matte+black+waterproof+adhesive+hooks+bathroom+cabinet+door&amp;tag=nookandclever-20" target="_blank" rel="nofollow sponsored noopener">
-              Check on Amazon &rarr;
+              Check Price on Amazon &rarr;
             </a>
+            <span class="price-note">Verify current price</span>
           </div>
         </div>
         
         <div class="supply-item">
+          <div class="supply-num">04</div>
           <div>
+            <span class="pill pill-sage" style="font-size:0.68rem; padding:3px 9px;">
+              Pro Finish
+            </span>
             <h4>Silicone Waterproof Under-Sink Cabinet Drip Mat (22 x 19 in)</h4>
             <p>Protects rental particleboard from sneaky pipe drips and hair dye spills—huge deposit saver.</p>
           </div>
           <div class="supply-action">
-            <span class="supply-price">$14</span>
+            <span class="supply-price">~$14</span>
             <a class="btn-amazon" href="https://www.amazon.com/s?k=silicone+under+sink+mat+waterproof+bathroom+vanity&amp;tag=nookandclever-20" target="_blank" rel="nofollow sponsored noopener">
-              Check on Amazon &rarr;
+              Check Price on Amazon &rarr;
             </a>
+            <span class="price-note">Verify current price</span>
           </div>
         </div>
         
       </div>
     </section>
 
-    <section style="margin-top:34px;">
-      <span class="eyebrow">Weekend Tutorial</span>
-      <h2 style="font-size:1.85rem; margin:8px 0 18px;">Step-by-Step Instructions</h2>
+    <section id="steps" style="margin-top:34px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+        <div>
+          <span class="eyebrow">Weekend Tutorial</span>
+          <h2 style="font-size:1.8rem; margin:6px 0 0;">Step-by-Step Instructions</h2>
+        </div>
+        <span class="pill no-print" id="step-counter">Check off steps as you go</span>
+      </div>
+
       
-      <div class="step-card">
-        <h3>1. Pull Everything Out &amp; Check Expiration Dates</h3>
-        <p>Empty the entire vanity onto a bath towel. Toss expired sunscreen, crusty travel hotel shampoos, and dried-out masks—most people clear 35% of their cabinet volume in the first 5 minutes.</p>
+      <div class="step-card reveal" data-step="1">
+        <input class="step-check no-print" type="checkbox" aria-label="Mark step 1 complete" />
+        <div>
+          <h3>1. Pull Everything Out &amp; Check Expiration Dates</h3>
+          <p>Empty the entire vanity onto a bath towel. Toss expired sunscreen, crusty travel hotel shampoos, and dried-out masks—most people clear 35% of their cabinet volume in the first 5 minutes.</p>
+        </div>
       </div>
       
-      <div class="step-card">
-        <h3>2. Measure Both Sides of the P-Trap Pipe</h3>
-        <p>Measure width from the left wall to the pipe, right wall to the pipe, and total height from cabinet floor to the bottom of the sink basin. L-shaped organizers usually need 8.5 inches of bottom width and 13 inches of clear height.</p>
+      <div class="step-card reveal" data-step="2">
+        <input class="step-check no-print" type="checkbox" aria-label="Mark step 2 complete" />
+        <div>
+          <h3>2. Measure Both Sides of the P-Trap Pipe</h3>
+          <p>Measure width from the left wall to the pipe, right wall to the pipe, and total height from cabinet floor to the bottom of the sink basin. L-shaped organizers usually need 8.5 inches of bottom width and 13 inches of clear height.</p>
+        </div>
       </div>
       
-      <div class="step-card">
-        <h3>3. Drop In a Waterproof Silicone Drip Mat</h3>
-        <p>Wipe the cabinet floor clean and lay down a trimmed silicone tray liner. If a shampoo cap leaks or the pipe sweats, you rinse the mat in the tub instead of paying for water-warped rental wood.</p>
+      <div class="step-card reveal" data-step="3">
+        <input class="step-check no-print" type="checkbox" aria-label="Mark step 3 complete" />
+        <div>
+          <h3>3. Drop In a Waterproof Silicone Drip Mat</h3>
+          <p>Wipe the cabinet floor clean and lay down a trimmed silicone tray liner. If a shampoo cap leaks or the pipe sweats, you rinse the mat in the tub instead of paying for water-warped rental wood.</p>
+        </div>
       </div>
       
-      <div class="step-card">
-        <h3>4. Place the L-Shaped Sliding Drawer on the Wider Side</h3>
-        <p>Load tall bottles (shampoo backstock, hairspray, cleaning spray) into the deep pull-out bottom tray, and short daily jars (cotton rounds, floss, moisturizer) into the narrower upper tier.</p>
+      <div class="step-card reveal" data-step="4">
+        <input class="step-check no-print" type="checkbox" aria-label="Mark step 4 complete" />
+        <div>
+          <h3>4. Place the L-Shaped Sliding Drawer on the Wider Side</h3>
+          <p>Load tall bottles (shampoo backstock, hairspray, cleaning spray) into the deep pull-out bottom tray, and short daily jars (cotton rounds, floss, moisturizer) into the narrower upper tier.</p>
+        </div>
       </div>
       
-      <div class="step-card">
-        <h3>5. Add a Mini Turntable + Inside-Door Hooks</h3>
-        <p>Set the 9-inch bamboo turntable on the narrower side of the pipe for quick-grab daily bottles. Wipe the inside of the cabinet door with rubbing alcohol, apply 2–3 matte black adhesive hooks, and check that the door shuts cleanly without hitting your organizer.</p>
+      <div class="step-card reveal" data-step="5">
+        <input class="step-check no-print" type="checkbox" aria-label="Mark step 5 complete" />
+        <div>
+          <h3>5. Add a Mini Turntable + Inside-Door Hooks</h3>
+          <p>Set the 9-inch bamboo turntable on the narrower side of the pipe for quick-grab daily bottles. Wipe the inside of the cabinet door with rubbing alcohol, apply 2–3 matte black adhesive hooks, and check that the door shuts cleanly without hitting your organizer.</p>
+        </div>
       </div>
       
     </section>
 
-    
-    <aside class="ad-slot" aria-label="Advertisement slot">
-      Display Ad Placement #2 — In-Content High-Viewability Unit
-    </aside>
-    
-
-    <section class="mistakes-box">
-      <span class="eyebrow">Before You Buy</span>
-      <h2 style="font-size:1.5rem; margin:6px 0 0;">Common Mistakes to Avoid</h2>
+    <section id="mistakes" class="mistakes-box reveal">
+      <span class="eyebrow">Honest Trade-Offs</span>
+      <h2 style="font-size:1.45rem; margin:6px 0 0;">Common Mistakes to Avoid Before Buying</h2>
       <ul>
         
         <li>Sticking hooks inside the cabinet door before placing your pull-out drawer—always test door clearance first so hooks do not collide with shelves.</li>
@@ -289,9 +355,9 @@
       </ul>
     </section>
 
-    <section style="margin:36px 0;">
+    <section id="faq" style="margin:34px 0;">
       <span class="eyebrow">Quick Answers</span>
-      <h2 style="font-size:1.65rem; margin:6px 0 14px;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.6rem; margin:6px 0 12px;">Frequently Asked Questions</h2>
       
       <div class="faq-item">
         <h4>What if my bathroom sink is a pedestal sink with no cabinet at all?</h4>
@@ -305,12 +371,12 @@
       
     </section>
 
-    <section style="margin-top:46px; padding-top:28px; border-top:1px solid var(--stone);">
+    <section style="margin-top:42px; padding-top:26px; border-top:1px solid var(--stone);">
       <span class="eyebrow">Keep Exploring</span>
-      <h2 style="font-size:1.6rem; margin:6px 0 20px;">More Under-$50 Weekend Guides</h2>
+      <h2 style="font-size:1.55rem; margin:6px 0 18px;">More Under-$50 Weekend Guides</h2>
       <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
         
-        <article class="project-card">
+        <article class="project-card reveal">
           <a class="card-media" href="../projects/tiny-entryway-drop-zone-weekend-diy.html" style="aspect-ratio:4/3;">
             <img src="../assets/photos/entryway-hero.jpg" alt="No Foyer? Build a 10-Inch-Deep Tiny Entryway Drop Zone in 1 Hour ($42)" loading="lazy" />
             <span class="card-budget-tag">$42</span>
@@ -318,11 +384,11 @@
           <div class="card-body">
             <h3><a href="../projects/tiny-entryway-drop-zone-weekend-diy.html">Tiny Entryway Drop Zone ($42)</a></h3>
             <p>Create an organized apartment entryway drop zone on a narrow blank wall with a slim peg rail, narrow shoe rack, and key ledge—takes only 10 inches of floor depth.</p>
-            <a class="card-cta" href="../projects/tiny-entryway-drop-zone-weekend-diy.html" style="font-weight:700; font-size:0.86rem;">Read Guide &rarr;</a>
+            <a class="card-cta" href="../projects/tiny-entryway-drop-zone-weekend-diy.html" style="font-weight:700; font-size:0.85rem;">Read Guide &rarr;</a>
           </div>
         </article>
         
-        <article class="project-card">
+        <article class="project-card reveal">
           <a class="card-media" href="../projects/small-laundry-room-organization-under-35.html" style="aspect-ratio:4/3;">
             <img src="../assets/photos/laundry-hero.jpg" alt="7 Small Laundry Room Organization Hacks Under $35 (Renter-Safe)" loading="lazy" />
             <span class="card-budget-tag">$34</span>
@@ -330,11 +396,11 @@
           <div class="card-body">
             <h3><a href="../projects/small-laundry-room-organization-under-35.html">Small Laundry Room Hacks Under $35</a></h3>
             <p>Turn a cramped laundry closet into a calm, functional utility nook in 45 minutes using narrow rolling carts, magnetic shelves, and labeled baskets under $35.</p>
-            <a class="card-cta" href="../projects/small-laundry-room-organization-under-35.html" style="font-weight:700; font-size:0.86rem;">Read Guide &rarr;</a>
+            <a class="card-cta" href="../projects/small-laundry-room-organization-under-35.html" style="font-weight:700; font-size:0.85rem;">Read Guide &rarr;</a>
           </div>
         </article>
         
-        <article class="project-card">
+        <article class="project-card reveal">
           <a class="card-media" href="../projects/renter-friendly-peel-and-stick-kitchen-upgrade.html" style="aspect-ratio:4/3;">
             <img src="../assets/photos/kitchen-hero.jpg" alt="Weekend Renter Kitchen Upgrade: Zellige Peel-and-Stick Backsplash &amp; Brass Pulls ($48)" loading="lazy" />
             <span class="card-budget-tag">$48</span>
@@ -342,11 +408,11 @@
           <div class="card-body">
             <h3><a href="../projects/renter-friendly-peel-and-stick-kitchen-upgrade.html">Renter Kitchen Upgrade Under $50</a></h3>
             <p>Upgrade a dated rental kitchen in one Saturday without losing your security deposit. Step-by-step peel-and-stick zellige tile, warm under-cabinet LEDs, and hardware swap.</p>
-            <a class="card-cta" href="../projects/renter-friendly-peel-and-stick-kitchen-upgrade.html" style="font-weight:700; font-size:0.86rem;">Read Guide &rarr;</a>
+            <a class="card-cta" href="../projects/renter-friendly-peel-and-stick-kitchen-upgrade.html" style="font-weight:700; font-size:0.85rem;">Read Guide &rarr;</a>
           </div>
         </article>
         
-        <article class="project-card">
+        <article class="project-card reveal">
           <a class="card-media" href="../projects/ikea-cabinet-neo-deco-fluted-flip.html" style="aspect-ratio:4/3;">
             <img src="../assets/photos/fluted-cabinet-hero.jpg" alt="IKEA Ivar to Neo-Deco Fluted Sideboard: The $46 Pole-Wrap Weekend Flip" loading="lazy" />
             <span class="card-budget-tag">$46</span>
@@ -354,7 +420,7 @@
           <div class="card-body">
             <h3><a href="../projects/ikea-cabinet-neo-deco-fluted-flip.html">Neo-Deco Fluted Cabinet Flip ($46)</a></h3>
             <p>Turn a basic flat-pack IKEA cabinet or thrifted console into a designer Neo-Deco fluted oak sideboard using flexible pole wrap and brass half-moon pulls for $46.</p>
-            <a class="card-cta" href="../projects/ikea-cabinet-neo-deco-fluted-flip.html" style="font-weight:700; font-size:0.86rem;">Read Guide &rarr;</a>
+            <a class="card-cta" href="../projects/ikea-cabinet-neo-deco-fluted-flip.html" style="font-weight:700; font-size:0.85rem;">Read Guide &rarr;</a>
           </div>
         </article>
         
@@ -363,6 +429,11 @@
   </div>
 </article>
 
+<div class="mobile-sticky-bar no-print" role="region" aria-label="Quick supply list jump">
+  <span>4 Supplies &bull; Est. $29</span>
+  <a href="#supply-list">Shop This Project &darr;</a>
+</div>
+
   </main>
 
   <footer class="site-footer">
@@ -370,15 +441,15 @@
       <div class="footer-grid">
         <div>
           <div class="brand-title" style="color:#FFF; margin-bottom:10px;">Nook &amp; Clever</div>
-          <p style="color:#CFC6B8; font-size:0.92rem; max-width:38ch; margin:0 0 14px;">
+          <p style="color:#CFC6B8; font-size:0.9rem; max-width:38ch; margin:0 0 14px;">
             Smart weekend DIY, renter-friendly micro-makeovers &amp; small-space organization under $50. Step-by-step guides &amp; supply lists for real homes.
           </p>
-          <p style="color:#9E9588; font-size:0.8rem; margin:0;">
+          <p style="color:#9E9588; font-size:0.78rem; margin:0;">
             This post contains affiliate links. As an Amazon Associate, Nook &amp; Clever earns from qualifying purchases at no extra cost to you.
           </p>
         </div>
         <div>
-          <h4>Explore Boards</h4>
+          <h4>Explore Guides</h4>
           <ul class="footer-links">
             
             <li><a href="../boards/laundry-organization.html">Laundry &amp; Utility</a></li>
@@ -409,5 +480,59 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && els.length) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { obs.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+      }
+
+      var bar = document.getElementById('read-progress');
+      if (bar) {
+        window.addEventListener('scroll', function () {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+    })();
+  </script>
+  
+<script>
+  (function () {
+    var key = 'nc_steps_under-sink-bathroom-organization-hacks';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    var cards = document.querySelectorAll('.step-card');
+    var counter = document.getElementById('step-counter');
+
+    function updateCounter() {
+      var done = document.querySelectorAll('.step-card.done').length;
+      if (counter) counter.textContent = done + ' / ' + cards.length + ' steps completed';
+    }
+
+    cards.forEach(function (card) {
+      var id = card.getAttribute('data-step');
+      var cb = card.querySelector('.step-check');
+      if (!cb) return;
+      if (saved[id]) { cb.checked = true; card.classList.add('done'); }
+      cb.addEventListener('change', function () {
+        card.classList.toggle('done', cb.checked);
+        saved[id] = cb.checked;
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+        updateCounter();
+      });
+    });
+    updateCounter();
+  })();
+</script>
+
 </body>
 </html>

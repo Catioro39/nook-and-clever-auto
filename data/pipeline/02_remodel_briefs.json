@@ -1,6 +1,6 @@
 {
   "agent": "Agent 2 — Remodel & Conversion Architect",
-  "generated_at_utc": "2026-12-13T05:28:53.960768+00:00",
+  "generated_at_utc": "2026-12-13T05:35:34.787726+00:00",
   "briefs_count": 4,
   "remodel_briefs": [
     {
@@ -73,73 +73,6 @@
     {
       "priority": 2,
       "signal_type": "live_trend",
-      "source_inspiration": "15 Amazon Storage Deals That Will Instantly Organize Small Spaces (All Under $150!) - Apartment Therapy",
-      "conversion_score": 75,
-      "proposed_slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
-      "target_url": "https://nook-and-clever.netlify.app/projects/15-amazon-storage-deals-that-will-instantly-organize-small.html",
-      "target_board_id": "under-30-amazon-finds",
-      "target_board_name": "Under $30 Amazon Home Organization Finds",
-      "remodeled_title": "15 Amazon Storage Deals That Will Instantly Organize S (Renter-Safe DIY Under $35)",
-      "budget_cap": "$35",
-      "conversion_mechanics": {
-        "renter_safety_required": true,
-        "imperial_measurements_required": true,
-        "mistakes_to_avoid_count": 3,
-        "min_affiliate_supplies": 4
-      },
-      "monetizable_supplies": [
-        {
-          "name": "2-Tier Clear L-Shaped Pull-Out Organizer",
-          "est_price": "$19",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=L+shaped+2+tier+pull+out+organizer+clear&tag=nookandclever-20"
-        },
-        {
-          "name": "9-Inch Non-Slip Clear Pantry Turntable",
-          "est_price": "$11",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=clear+lazy+susan+turntable+pantry+fridge&tag=nookandclever-20"
-        },
-        {
-          "name": "Under-Shelf Slide-In Wire Storage Basket",
-          "est_price": "$14",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=under+shelf+wire+storage+basket+pantry&tag=nookandclever-20"
-        },
-        {
-          "name": "Silicone Waterproof Cabinet Drip Liner",
-          "est_price": "$13",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=silicone+waterproof+under+sink+cabinet+mat&tag=nookandclever-20"
-        }
-      ],
-      "pin_strategy_variants": [
-        {
-          "variant": 1,
-          "template": "magazine_cover",
-          "hook_type": "Budget + Curiosity / Result",
-          "hook_badge": "RENTER-SAFE • UNDER $35",
-          "suggested_headline": "15 Amazon Storage Deals That Will Instantly Orga Under $35",
-          "cta_goal": "Click for exact dimensions + landlord-safe steps"
-        },
-        {
-          "variant": 2,
-          "template": "editorial_band",
-          "hook_type": "Supply Checklist / Buyer Intent",
-          "hook_badge": "4-ITEM AMAZON LIST",
-          "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
-          "cta_goal": "High-intent Amazon Associates click-through"
-        },
-        {
-          "variant": 3,
-          "template": "bold_lower_third",
-          "hook_type": "Mistake Prevention / Time Hook",
-          "hook_badge": "60-MINUTE WEEKEND WIN",
-          "suggested_headline": "Stop Wasting Space: Try This $35 Layout",
-          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
-        }
-      ],
-      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '15 Amazon Storage Deals That Will Instantly Organize Small Spaces (All Under $150!)' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
-    },
-    {
-      "priority": 3,
-      "signal_type": "live_trend",
       "source_inspiration": "16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy",
       "conversion_score": 62,
       "proposed_slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
@@ -179,7 +112,7 @@
       "pin_strategy_variants": [
         {
           "variant": 1,
-          "template": "checklist_teaser",
+          "template": "magazine_cover",
           "hook_type": "Budget + Curiosity / Result",
           "hook_badge": "RENTER-SAFE • UNDER $35",
           "suggested_headline": "16 Brilliant Bathroom Storage Ideas to Steal fro Under $35",
@@ -187,7 +120,7 @@
         },
         {
           "variant": 2,
-          "template": "split_collage",
+          "template": "editorial_band",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
@@ -195,7 +128,7 @@
         },
         {
           "variant": 3,
-          "template": "magazine_cover",
+          "template": "bold_lower_third",
           "hook_type": "Mistake Prevention / Time Hook",
           "hook_badge": "60-MINUTE WEEKEND WIN",
           "suggested_headline": "Stop Wasting Space: Try This $35 Layout",
@@ -203,6 +136,73 @@
         }
       ],
       "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
+    },
+    {
+      "priority": 3,
+      "signal_type": "evergreen_niche_winner",
+      "source_inspiration": "Rental Pantry Organization With Clear Turntables & Under-Shelf Baskets",
+      "conversion_score": 95,
+      "proposed_slug": "rental-pantry-organization-with-clear-turntables-under-she",
+      "target_url": "https://nook-and-clever.netlify.app/projects/rental-pantry-organization-with-clear-turntables-under-she.html",
+      "target_board_id": "under-30-amazon-finds",
+      "target_board_name": "Under $30 Amazon Home Organization Finds",
+      "remodeled_title": "Rental Pantry Organization With Clear Turntables & Und (Renter-Safe DIY Under $29)",
+      "budget_cap": "$29",
+      "conversion_mechanics": {
+        "renter_safety_required": true,
+        "imperial_measurements_required": true,
+        "mistakes_to_avoid_count": 3,
+        "min_affiliate_supplies": 4
+      },
+      "monetizable_supplies": [
+        {
+          "name": "2-Tier Clear L-Shaped Pull-Out Organizer",
+          "est_price": "$19",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=L+shaped+2+tier+pull+out+organizer+clear&tag=nookandclever-20"
+        },
+        {
+          "name": "9-Inch Non-Slip Clear Pantry Turntable",
+          "est_price": "$11",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=clear+lazy+susan+turntable+pantry+fridge&tag=nookandclever-20"
+        },
+        {
+          "name": "Under-Shelf Slide-In Wire Storage Basket",
+          "est_price": "$14",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=under+shelf+wire+storage+basket+pantry&tag=nookandclever-20"
+        },
+        {
+          "name": "Silicone Waterproof Cabinet Drip Liner",
+          "est_price": "$13",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=silicone+waterproof+under+sink+cabinet+mat&tag=nookandclever-20"
+        }
+      ],
+      "pin_strategy_variants": [
+        {
+          "variant": 1,
+          "template": "checklist_teaser",
+          "hook_type": "Budget + Curiosity / Result",
+          "hook_badge": "RENTER-SAFE • UNDER $29",
+          "suggested_headline": "Rental Pantry Organization With Clear Turntables Under $29",
+          "cta_goal": "Click for exact dimensions + landlord-safe steps"
+        },
+        {
+          "variant": 2,
+          "template": "split_collage",
+          "hook_type": "Supply Checklist / Buyer Intent",
+          "hook_badge": "4-ITEM AMAZON LIST",
+          "suggested_headline": "Exact $29 Supply List for This Weekend Reset",
+          "cta_goal": "High-intent Amazon Associates click-through"
+        },
+        {
+          "variant": 3,
+          "template": "magazine_cover",
+          "hook_type": "Mistake Prevention / Time Hook",
+          "hook_badge": "60-MINUTE WEEKEND WIN",
+          "suggested_headline": "Stop Wasting Space: Try This $29 Layout",
+          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
+        }
+      ],
+      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed 'Rental Pantry Organization With Clear Turntables & Under-Shelf Baskets' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
     },
     {
       "priority": 4,

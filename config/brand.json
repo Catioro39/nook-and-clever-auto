@@ -27,7 +27,7 @@
   "monetization": {
     "amazon_associates_tag": "nookandclever-20",
     "affiliate_disclosure_short": "This post contains affiliate links. As an Amazon Associate, Nook & Clever earns from qualifying purchases at no extra cost to you.",
-    "enable_ad_slots": true,
+    "enable_ad_slots": false,
     "ad_network_target": "Google AdSense -> Journey by Mediavine (at 10k sessions/mo)"
   },
   "palette": {

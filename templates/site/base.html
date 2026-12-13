@@ -24,7 +24,8 @@
   <link rel="stylesheet" href="{{ root_prefix }}assets/css/style.css" />
   {% block head_extra %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+  {% block top_extra %}{% endblock %}
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-lockup" href="{{ root_prefix }}index.html">
@@ -42,7 +43,19 @@
         <a href="{{ root_prefix }}boards/amazon-home-finds.html">Under $30 Finds</a>
         <a class="nav-pill" href="{{ root_prefix }}about.html">About</a>
       </nav>
+      <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" onclick="const d=document.getElementById('mobile-nav'); const o=d.classList.toggle('open'); this.setAttribute('aria-expanded', o);">
+        Menu &#9776;
+      </button>
     </div>
+    <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="{{ root_prefix }}boards/laundry-organization.html">Laundry &amp; Utility</a>
+      <a href="{{ root_prefix }}boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
+      <a href="{{ root_prefix }}boards/micro-makeovers.html">Micro-Makeovers</a>
+      <a href="{{ root_prefix }}boards/furniture-flips.html">Furniture Flips</a>
+      <a href="{{ root_prefix }}boards/entryway-closets.html">Entryway &amp; Closets</a>
+      <a href="{{ root_prefix }}boards/amazon-home-finds.html">Under $30 Finds</a>
+      <a href="{{ root_prefix }}about.html">About {{ brand.brand_name }}</a>
+    </nav>
   </header>
 
   <main>
@@ -54,15 +67,15 @@
       <div class="footer-grid">
         <div>
           <div class="brand-title" style="color:#FFF; margin-bottom:10px;">{{ brand.brand_name }}</div>
-          <p style="color:#CFC6B8; font-size:0.92rem; max-width:38ch; margin:0 0 14px;">
+          <p style="color:#CFC6B8; font-size:0.9rem; max-width:38ch; margin:0 0 14px;">
             {{ brand.short_bio }}
           </p>
-          <p style="color:#9E9588; font-size:0.8rem; margin:0;">
+          <p style="color:#9E9588; font-size:0.78rem; margin:0;">
             {{ brand.monetization.affiliate_disclosure_short }}
           </p>
         </div>
         <div>
-          <h4>Explore Boards</h4>
+          <h4>Explore Guides</h4>
           <ul class="footer-links">
             {% for b in boards[:5] %}
             <li><a href="{{ root_prefix }}boards/{{ b.slug }}.html">{{ b.short_label }}</a></li>
@@ -85,5 +98,30 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && els.length) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { obs.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+      }
+
+      var bar = document.getElementById('read-progress');
+      if (bar) {
+        window.addEventListener('scroll', function () {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+    })();
+  </script>
+  {% block body_scripts %}{% endblock %}
 </body>
 </html>

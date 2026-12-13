@@ -99,7 +99,7 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
 def audit_project_html(slug: str) -> dict:
     page_path = DIST_DIR / "projects" / f"{slug}.html"
     content = page_path.read_text(encoding="utf-8")
-    amazon_ctas = content.count("Check on Amazon")
+    amazon_ctas = content.count("Check Price on Amazon") + content.count("Check on Amazon")
     has_disclosure = "As an Amazon Associate" in content
     has_rich_pin = 'name="pinterest-rich-pin" content="true"' in content
     has_howto_ld = '"@type": "HowTo"' in content

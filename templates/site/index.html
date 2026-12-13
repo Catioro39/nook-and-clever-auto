@@ -4,18 +4,18 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Featured Weekend Guide &bull; {{ featured.trend_tag }}</span>
+        <span class="eyebrow">Editor's Weekend Pick &bull; {{ board_map[featured.board_id].short_label }}</span>
         <h1>{{ featured.title }}</h1>
         <p>{{ featured.meta_description }}</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="projects/{{ featured.slug }}.html">Read Full Guide &amp; Supply List &rarr;</a>
+          <a class="btn btn-primary" href="projects/{{ featured.slug }}.html">Read Guide &amp; Supplies &rarr;</a>
           <a class="btn btn-outline" href="#all-guides">Browse All Projects</a>
         </div>
       </div>
       <a class="hero-media" href="projects/{{ featured.slug }}.html">
         <img src="{{ featured.hero_image }}" alt="{{ featured.title }}" />
         <div class="hero-badge-float">
-          <span><strong>{{ featured.specs.budget }}</strong> Budget &bull; {{ featured.specs.time }}</span>
+          <span><strong>{{ featured.specs.budget }}</strong> Est. &bull; {{ featured.specs.time }}</span>
           <span class="pill pill-sage">{{ featured.specs.renter_friendly }}</span>
         </div>
       </a>
@@ -38,7 +38,7 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Latest Small-Space Tutorials</span>
+        <span class="eyebrow">Small-Space Tutorials</span>
         <h2>Weekend Projects Worth Your Saturday</h2>
       </div>
       <span class="pill pill-terra">Every guide under $50</span>
@@ -46,7 +46,7 @@
 
     <div class="card-grid">
       {% for p in projects %}
-      <article class="project-card">
+      <article class="project-card reveal">
         <a class="card-media" href="projects/{{ p.slug }}.html">
           <img src="{{ p.hero_image }}" alt="{{ p.title }}" loading="lazy" />
           <span class="card-budget-tag">{{ p.specs.budget }} &bull; {{ p.specs.time }}</span>
@@ -71,10 +71,10 @@
 
 <section class="section">
   <div class="container">
-    <div class="manifesto">
+    <div class="manifesto reveal">
       <div>
         <span class="eyebrow">The Nook &amp; Clever Standard</span>
-        <h2 style="font-size:clamp(1.6rem, 2.5vw, 2.2rem); margin:10px 0 14px;">Real Measurements. Honest Budgets. Zero Deposit Regret.</h2>
+        <h2 style="font-size:clamp(1.55rem, 2.5vw, 2.15rem); margin:10px 0 14px;">Real Measurements. Honest Budgets. Zero Deposit Regret.</h2>
         <p style="color:var(--muted); margin:0;">
           Too many home DIY tutorials skip the awkward details—like P-trap sink clearance, landlord drywall paint, or baseboard trim that blocks rolling carts. Every guide on {{ brand.brand_name }} gives you exact inches, honest mistakes to avoid, and direct links to supplies that fit small American homes.
         </p>
@@ -93,8 +93,8 @@
           <span>Landlord-safe or cleanly reversible methods</span>
         </div>
         <div class="stat-box">
-          <strong>8 Boards</strong>
-          <span>Curated weekly around live home design trends</span>
+          <strong>8 Guides</strong>
+          <span>Curated weekly around real small-space problems</span>
         </div>
       </div>
     </div>
