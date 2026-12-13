@@ -65,6 +65,10 @@
     {% if project.supplies %}
     {% set hero_pick = project.supplies[0] %}
     <div class="top-pick-box reveal">
+      <div class="supply-thumb">
+        <img src="{{ root_prefix }}{{ hero_pick.image if hero_pick.image else project.hero_image }}" alt="{{ hero_pick.name }}" loading="lazy" />
+        <span class="supply-thumb-num">#1</span>
+      </div>
       <div>
         <span class="pill pill-ochre">&#9733; Most Essential Pick for This Project</span>
         <h3>{{ hero_pick.name }}</h3>
@@ -75,7 +79,6 @@
         <a class="btn-amazon" href="{{ hero_pick.resolved_url }}" target="_blank" rel="nofollow sponsored noopener">
           Check Price on Amazon &rarr;
         </a>
-        <span class="price-note">Prices vary on Amazon</span>
       </div>
     </div>
     {% endif %}
@@ -92,8 +95,12 @@
       <div class="supply-list">
         {% set badges = ['Essential Pick', 'Renter Favorite', 'Smart Upgrade', 'Pro Finish'] %}
         {% for item in project.supplies %}
+        {% set fallback_img = project.hero_image if (loop.index0 % 2 == 0) else (project.detail_image if project.detail_image else project.hero_image) %}
         <div class="supply-item">
-          <div class="supply-num">0{{ loop.index }}</div>
+          <div class="supply-thumb">
+            <img src="{{ root_prefix }}{{ item.image if item.image else fallback_img }}" alt="{{ item.name }}" loading="lazy" />
+            <span class="supply-thumb-num">0{{ loop.index }}</span>
+          </div>
           <div>
             <span class="pill {{ 'pill-ochre' if loop.first else 'pill-sage' }}" style="font-size:0.68rem; padding:3px 9px;">
               {{ badges[(loop.index0) % 4] }}
@@ -106,7 +113,6 @@
             <a class="btn-amazon" href="{{ item.resolved_url }}" target="_blank" rel="nofollow sponsored noopener">
               Check Price on Amazon &rarr;
             </a>
-            <span class="price-note">Verify current price</span>
           </div>
         </div>
         {% endfor %}

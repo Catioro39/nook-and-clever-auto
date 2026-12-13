@@ -10,6 +10,7 @@ Includes:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from datetime import datetime, timezone
@@ -104,6 +105,8 @@ def build_site() -> None:
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html", "xml"]),
     )
+    css_bytes = (ASSETS_DIR / "css" / "style.css").read_bytes()
+    env.globals["css_version"] = hashlib.md5(css_bytes).hexdigest()[:8]
 
     urls_for_sitemap: list[tuple[str, str]] = []
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
