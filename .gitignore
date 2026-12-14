@@ -1,4 +1,5 @@
 .netlify/
+.impeccable/
 .env
 output/videos/*.mp4
 __pycache__/

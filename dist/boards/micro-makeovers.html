@@ -21,12 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=7e9438b3" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=dc98224f" />
   
 </head>
 <body class="">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand-lockup" href="../index.html">
         <img class="brand-mark" src="../assets/brand/brand-logo.jpg" alt="Nook &amp; Clever logo" />
@@ -36,48 +37,46 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="../boards/laundry-organization.html">Laundry</a>
-        <a href="../boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-        <a href="../boards/micro-makeovers.html">Micro-Makeovers</a>
-        <a href="../boards/furniture-flips.html">Furniture Flips</a>
-        <a href="../boards/amazon-home-finds.html">Under $30 Finds</a>
+        <a href="../boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
+        <a href="../boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
+        <a href="../boards/micro-makeovers.html" class="active" aria-current="page">Micro-Makeovers</a>
+        <a href="../boards/furniture-flips.html" class="">Furniture Flips</a>
+        <a href="../boards/amazon-home-finds.html" class="">Under $30 Finds</a>
         <a class="nav-pill" href="../about.html">About</a>
       </nav>
-      <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" onclick="const d=document.getElementById('mobile-nav'); const o=d.classList.toggle('open'); this.setAttribute('aria-expanded', o);">
-        Menu &#9776;
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="menu-btn-label">Menu &#9776;</span>
       </button>
     </div>
     <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
-      <a href="../boards/laundry-organization.html">Laundry &amp; Utility</a>
-      <a href="../boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-      <a href="../boards/micro-makeovers.html">Micro-Makeovers</a>
-      <a href="../boards/furniture-flips.html">Furniture Flips</a>
-      <a href="../boards/entryway-closets.html">Entryway &amp; Closets</a>
-      <a href="../boards/amazon-home-finds.html">Under $30 Finds</a>
-      <a href="../about.html">About Nook &amp; Clever</a>
+      <a href="../boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
+      <a href="../boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
+      <a href="../boards/micro-makeovers.html" class="active" aria-current="page">Micro-Makeovers</a>
+      <a href="../boards/furniture-flips.html" class="">Furniture Flips</a>
+      <a href="../boards/amazon-home-finds.html" class="">Under $30 Finds</a>
+      <a href="../boards/entryway-closets.html" class="">Entryway &amp; Closets</a>
+      <a href="../boards/wall-art-decor.html" class="">Wall Art &amp; Crafts</a>
+      <a href="../boards/seasonal-resets.html" class="">Seasonal Resets</a>
+      <a href="../about.html" class="">About Nook &amp; Clever</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     
 <section class="section">
   <div class="container">
-    <div style="background:var(--surface); border:1px solid var(--stone); border-radius:20px; padding:34px; margin-bottom:34px;">
-      <span class="eyebrow">Pinterest Board Hub</span>
-      <h1 style="font-size:clamp(1.8rem, 3.2vw, 2.6rem); margin:10px 0 12px;">Weekend Micro Makeovers &amp; Cool Blue Sanctuaries</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Micro-Makeovers</span>
+    </nav>
+
+    <div class="category-hero-box">
+      <h1 style="font-size:clamp(1.8rem, 3.2vw, 2.6rem); margin:0 0 12px;">Weekend Micro Makeovers &amp; Cool Blue Sanctuaries</h1>
       <p style="color:var(--muted); max-width:64ch; margin:0 0 16px;">High-impact weekend micro-makeovers you can finish before Sunday dinner. Limewash accent walls, cool blue reading nooks, painted trim and doors, and small apartment resets under $50.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        
-        <span class="pill">weekend DIY room makeover</span>
-        
-        <span class="pill">cool blue bedroom decor</span>
-        
-        <span class="pill">DIY limewash wall tutorial</span>
-        
-        <span class="pill">small apartment reading nook</span>
-        
-        <span class="pill">budget micro makeover ideas</span>
-        
+      <div class="category-meta-row">
+        <span class="pill pill-sage">3 guides</span>
+        <span class="pill">Curated Renter Guides</span>
       </div>
     </div>
 
@@ -91,10 +90,10 @@
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Micro-Makeovers</span>
+            <span>Furniture Flips</span>
             <span>Freestanding Furniture</span>
           </div>
-          <h3><a href="../projects/ikea-cabinet-neo-deco-fluted-flip.html">Neo-Deco Fluted Cabinet Flip ($46)</a></h3>
+          <h2><a href="../projects/ikea-cabinet-neo-deco-fluted-flip.html">Neo-Deco Fluted Cabinet Flip ($46)</a></h2>
           <p>Turn a basic flat-pack IKEA cabinet or thrifted console into a designer Neo-Deco fluted oak sideboard using flexible pole wrap and brass half-moon pulls for $46.</p>
           <div class="card-footer">
             <span>4 supplies</span>
@@ -110,10 +109,10 @@
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Micro-Makeovers</span>
+            <span>Wall Art &amp; Crafts</span>
             <span>Hangs with Command Strips</span>
           </div>
-          <h3><a href="../projects/diy-textured-plaster-wall-art-under-25.html">DIY Plaster Wall Art ($22)</a></h3>
+          <h2><a href="../projects/diy-textured-plaster-wall-art-under-25.html">DIY Plaster Wall Art ($22)</a></h2>
           <p>Make minimalist organic textured plaster wall art using $7 joint compound, a notched trowel, and a thrifted canvas—complete supply list and frame hack under $25.</p>
           <div class="card-footer">
             <span>4 supplies</span>
@@ -132,7 +131,7 @@
             <span>Micro-Makeovers</span>
             <span>Easy 1-Coat Repaint</span>
           </div>
-          <h3><a href="../projects/cool-blue-limewash-reading-nook-makeover.html">Cool Blue Limewash Nook ($38)</a></h3>
+          <h2><a href="../projects/cool-blue-limewash-reading-nook-makeover.html">Cool Blue Limewash Nook ($38)</a></h2>
           <p>Tap into the 2026 Cool Blue sanctuary trend with a 2-hour DIY faux-limewash reading nook accent wall for $38—no specialty plaster tools needed.</p>
           <div class="card-footer">
             <span>4 supplies</span>
@@ -148,20 +147,18 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="brand-title" style="color:#FFF; margin-bottom:10px;">Nook &amp; Clever</div>
-          <p style="color:#CFC6B8; font-size:0.9rem; max-width:38ch; margin:0 0 14px;">
-            Smart weekend DIY, renter-friendly micro-makeovers &amp; small-space organization under $50. Step-by-step guides &amp; supply lists for real homes.
-          </p>
-          <p style="color:#9E9588; font-size:0.78rem; margin:0;">
-            This post contains affiliate links. As an Amazon Associate, Nook &amp; Clever earns from qualifying purchases at no extra cost to you.
+          <p class="footer-bio">Smart weekend DIY, renter-friendly micro-makeovers &amp; small-space organization under $50. Step-by-step guides &amp; supply lists for real homes.</p>
+          <p class="footer-disclosure">
+            Nook &amp; Clever participates in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
           </p>
         </div>
         <div>
-          <h4>Explore Guides</h4>
+          <p class="footer-heading">Explore Guides</p>
           <ul class="footer-links">
             
             <li><a href="../boards/laundry-organization.html">Laundry &amp; Utility</a></li>
@@ -174,10 +171,16 @@
             
             <li><a href="../boards/entryway-closets.html">Entryway &amp; Closets</a></li>
             
+            <li><a href="../boards/wall-art-decor.html">Wall Art &amp; Crafts</a></li>
+            
+            <li><a href="../boards/amazon-home-finds.html">Under $30 Finds</a></li>
+            
+            <li><a href="../boards/seasonal-resets.html">Seasonal Resets</a></li>
+            
           </ul>
         </div>
         <div>
-          <h4>Editorial &amp; Policies</h4>
+          <p class="footer-heading">Editorial &amp; Policies</p>
           <ul class="footer-links">
             <li><a href="../about.html">About Nook &amp; Clever</a></li>
             <li><a href="../disclosure.html">Affiliate Disclosure</a></li>
@@ -195,16 +198,33 @@
 
   <script>
     (function () {
-      var els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && els.length) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
-          });
-        }, { threshold: 0.08 });
-        els.forEach(function (el) { obs.observe(el); });
-      } else {
-        els.forEach(function (el) { el.classList.add('in-view'); });
+      var header = document.getElementById('site-header');
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav');
+      var label = menuBtn ? menuBtn.querySelector('.menu-btn-label') : null;
+
+      function setMenu(open) {
+        if (!menuBtn || !drawer) return;
+        drawer.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.innerHTML = open ? 'Close &#10005;' : 'Menu &#9776;';
+      }
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          setMenu(!drawer.classList.contains('open'));
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.classList.contains('open')) {
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
+            setMenu(false);
+          }
+        });
       }
 
       var bar = document.getElementById('read-progress');

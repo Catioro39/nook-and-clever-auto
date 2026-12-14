@@ -1,6 +1,6 @@
 {
   "agent": "Agent 4 — Site & Conversion Builder",
-  "generated_at_utc": "2026-12-14T19:24:54.894637+00:00",
+  "generated_at_utc": "2026-12-14T20:00:12.825648+00:00",
   "site_url": "https://nook-and-clever.netlify.app",
   "pins_rss_url": "https://nook-and-clever.netlify.app/pins-rss.xml",
   "projects_built": 8,
@@ -17,7 +17,7 @@
     {
       "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,
@@ -27,7 +27,7 @@
     {
       "slug": "cool-blue-limewash-reading-nook-makeover",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,
@@ -37,7 +37,7 @@
     {
       "slug": "diy-textured-plaster-wall-art-under-25",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,
@@ -47,7 +47,7 @@
     {
       "slug": "ikea-cabinet-neo-deco-fluted-flip",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,
@@ -57,7 +57,7 @@
     {
       "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,
@@ -67,7 +67,7 @@
     {
       "slug": "small-laundry-room-organization-under-35",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,
@@ -77,7 +77,7 @@
     {
       "slug": "tiny-entryway-drop-zone-weekend-diy",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,
@@ -87,7 +87,7 @@
     {
       "slug": "under-sink-bathroom-organization-hacks",
       "conversion_passed": true,
-      "amazon_cta_buttons": 5,
+      "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,
       "has_pinterest_rich_pin_meta": true,
       "has_howto_schema": true,

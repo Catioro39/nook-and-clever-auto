@@ -2,14 +2,18 @@
 {% block content %}
 <section class="section">
   <div class="container">
-    <div style="background:var(--surface); border:1px solid var(--stone); border-radius:20px; padding:34px; margin-bottom:34px;">
-      <span class="eyebrow">Pinterest Board Hub</span>
-      <h1 style="font-size:clamp(1.8rem, 3.2vw, 2.6rem); margin:10px 0 12px;">{{ board.name }}</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ root_prefix }}index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ board.short_label }}</span>
+    </nav>
+
+    <div class="category-hero-box">
+      <h1 style="font-size:clamp(1.8rem, 3.2vw, 2.6rem); margin:0 0 12px;">{{ board.name }}</h1>
       <p style="color:var(--muted); max-width:64ch; margin:0 0 16px;">{{ board.description }}</p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        {% for kw in board.primary_keywords %}
-        <span class="pill">{{ kw }}</span>
-        {% endfor %}
+      <div class="category-meta-row">
+        <span class="pill pill-sage">{{ board_projects|length }} {{ 'guide' if board_projects|length == 1 else 'guides' }}</span>
+        <span class="pill">Curated Renter Guides</span>
       </div>
     </div>
 
@@ -23,10 +27,10 @@
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>{{ board.short_label }}</span>
+            <span>{{ board_map[p.board_id].short_label }}</span>
             <span>{{ p.specs.renter_friendly }}</span>
           </div>
-          <h3><a href="{{ root_prefix }}projects/{{ p.slug }}.html">{{ p.short_title }}</a></h3>
+          <h2><a href="{{ root_prefix }}projects/{{ p.slug }}.html">{{ p.short_title }}</a></h2>
           <p>{{ p.meta_description }}</p>
           <div class="card-footer">
             <span>{{ p.supplies|length }} supplies</span>
@@ -37,9 +41,9 @@
       {% endfor %}
     </div>
     {% else %}
-    <div style="background:var(--linen); border:1px solid var(--stone); border-radius:16px; padding:32px; text-align:center;">
-      <h3 style="margin-bottom:8px;">New Guides Coming This Sunday</h3>
-      <p style="color:var(--muted); max-width:50ch; margin:0 auto 18px;">We publish fresh weekend tutorials to this collection weekly based on seasonal small-space trends.</p>
+    <div class="empty-filter-box">
+      <h2>New Guides Coming This Sunday</h2>
+      <p>We publish fresh weekend tutorials to this collection weekly based on seasonal small-space trends.</p>
       <a class="btn btn-primary" href="{{ root_prefix }}index.html">Explore All Published Guides</a>
     </div>
     {% endif %}

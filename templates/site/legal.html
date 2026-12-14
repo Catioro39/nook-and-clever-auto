@@ -2,9 +2,14 @@
 {% block content %}
 <section class="section">
   <div class="container narrow">
-    <div style="background:var(--surface); border:1px solid var(--stone); border-radius:20px; padding:38px;">
-      <span class="eyebrow">{{ eyebrow }}</span>
-      <h1 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem); margin:10px 0 20px;">{{ heading }}</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ root_prefix }}index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ heading }}</span>
+    </nav>
+
+    <div class="legal-box">
+      <h1 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem); margin:0 0 20px;">{{ heading }}</h1>
       {{ body_html | safe }}
     </div>
   </div>

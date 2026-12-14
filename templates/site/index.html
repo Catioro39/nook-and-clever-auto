@@ -6,9 +6,9 @@
       <div class="hero-copy hero-enter">
         <div class="hero-meta-line">
           <span>{{ board_map[featured.board_id].short_label }}</span>
-          <span>&bull;</span>
-          <span>{{ featured.specs.budget }} Est.</span>
-          <span>&bull;</span>
+          <span aria-hidden="true">&bull;</span>
+          <span>{{ featured.specs.budget }} Core Kit</span>
+          <span aria-hidden="true">&bull;</span>
           <span>{{ featured.specs.time }}</span>
         </div>
         <h1>{{ featured.title }}</h1>
@@ -29,34 +29,43 @@
   </div>
 </section>
 
-<section class="board-strip">
-  <div class="container">
-    <div class="board-chips">
-      <a class="board-chip active" href="#all-guides">All Guides ({{ projects|length }})</a>
-      {% for b in boards %}
-      <a class="board-chip" href="boards/{{ b.slug }}.html">{{ b.short_label }}</a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
 <section class="section" id="all-guides">
   <div class="container">
     <div class="section-head">
-      <h2>Weekend Projects Worth Your Saturday</h2>
-      <span class="pill pill-terra">Every guide under $50</span>
+      <div>
+        <h2 id="guides-heading">More Weekend Guides</h2>
+        <p class="section-sub" id="guides-count" aria-live="polite">Showing {{ projects|length - 1 }} guides below (plus featured guide above)</p>
+      </div>
+      <div class="guides-tools">
+        <label class="sr-only" for="guide-search">Search DIY guides</label>
+        <input id="guide-search" class="search-input" type="search" placeholder="Search guides (e.g., sink, laundry, IKEA)..." autocomplete="off" />
+        <span class="pill pill-terra">Every core kit under $50</span>
+      </div>
     </div>
 
-    <div class="card-grid">
+    <div class="board-chips-wrap">
+      <div class="board-chips" role="group" aria-label="Filter guides by category">
+        <button type="button" class="board-chip active" data-filter="all" aria-pressed="true">All Guides ({{ projects|length }})</button>
+        {% for b in boards %}
+        <button type="button" class="board-chip" data-filter="{{ b.id }}" aria-pressed="false">{{ b.short_label }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card-grid" id="guides-grid">
       {% for p in projects %}
-      <article class="project-card">
+      <article class="project-card{% if p.slug == featured.slug %} is-featured-dup{% endif %}"
+        data-board="{{ p.board_id }}"
+        data-secondary-board="{{ p.secondary_board_id | default('') }}"
+        data-featured="{{ 'true' if p.slug == featured.slug else 'false' }}"
+        data-search="{{ (p.title ~ ' ' ~ p.short_title ~ ' ' ~ p.meta_description ~ ' ' ~ board_map[p.board_id].short_label) | lower }}">
         <a class="card-media" href="projects/{{ p.slug }}.html">
           <img src="{{ p.hero_image }}" alt="{{ p.title }}" loading="lazy" />
           <span class="card-budget-tag">{{ p.specs.budget }} &bull; {{ p.specs.time }}</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>{{ board_map[p.board_id].short_label }}</span>
+            <a class="card-board-link" href="boards/{{ board_map[p.board_id].slug }}.html">{{ board_map[p.board_id].short_label }}</a>
             <span>{{ p.specs.renter_friendly }}</span>
           </div>
           <h3><a href="projects/{{ p.slug }}.html">{{ p.short_title }}</a></h3>
@@ -68,6 +77,12 @@
         </div>
       </article>
       {% endfor %}
+    </div>
+
+    <div id="guides-empty" class="empty-filter-box" hidden>
+      <h3>No guides match that filter yet</h3>
+      <p>Try clearing your search or switching back to all weekend guides.</p>
+      <button type="button" class="btn btn-outline" id="reset-filters-btn">Show All Guides</button>
     </div>
   </div>
 </section>
@@ -84,7 +99,7 @@
       <div class="manifesto-stats">
         <div class="stat-box">
           <strong>&lt; $50</strong>
-          <span>Budget cap on every weekend makeover</span>
+          <span>Core kit budget cap on every makeover</span>
         </div>
         <div class="stat-box">
           <strong>1–3 Hrs</strong>
@@ -102,4 +117,78 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block body_scripts %}
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.board-chip[data-filter]');
+    var cards = document.querySelectorAll('#guides-grid .project-card');
+    var search = document.getElementById('guide-search');
+    var countEl = document.getElementById('guides-count');
+    var emptyEl = document.getElementById('guides-empty');
+    var resetBtn = document.getElementById('reset-filters-btn');
+    var activeBoard = 'all';
+
+    function applyFilters() {
+      var q = (search ? search.value : '').trim().toLowerCase();
+      var isDefault = activeBoard === 'all' && !q;
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var isFeat = card.getAttribute('data-featured') === 'true';
+        var b1 = card.getAttribute('data-board') || '';
+        var b2 = card.getAttribute('data-secondary-board') || '';
+        var hay = card.getAttribute('data-search') || '';
+
+        var matchBoard = activeBoard === 'all' || b1 === activeBoard || b2 === activeBoard;
+        var matchQuery = !q || hay.indexOf(q) !== -1;
+        var visible = matchBoard && matchQuery && !(isDefault && isFeat);
+
+        card.hidden = !visible;
+        if (visible) shown++;
+      });
+
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      if (countEl) {
+        if (isDefault) {
+          countEl.textContent = 'Showing ' + shown + ' guides below (plus featured guide above)';
+        } else {
+          countEl.textContent = shown + (shown === 1 ? ' matching guide' : ' matching guides');
+        }
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        activeBoard = chip.getAttribute('data-filter') || 'all';
+        chips.forEach(function (c) {
+          var isOn = c === chip;
+          c.classList.toggle('active', isOn);
+          c.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    });
+
+    if (search) {
+      search.addEventListener('input', applyFilters);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        activeBoard = 'all';
+        if (search) search.value = '';
+        chips.forEach(function (c) {
+          var isAll = c.getAttribute('data-filter') === 'all';
+          c.classList.toggle('active', isAll);
+          c.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    }
+
+    applyFilters();
+  })();
+</script>
 {% endblock %}

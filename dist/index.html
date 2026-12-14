@@ -21,14 +21,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=7e9438b3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=dc98224f" />
   
 </head>
 <body class="">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand-lockup" href="index.html">
+      <a class="brand-lockup" href="index.html" aria-current="page">
         <img class="brand-mark" src="assets/brand/brand-logo.jpg" alt="Nook &amp; Clever logo" />
         <span>
           <span class="brand-title">Nook &amp; Clever</span>
@@ -36,29 +37,31 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="boards/laundry-organization.html">Laundry</a>
-        <a href="boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-        <a href="boards/micro-makeovers.html">Micro-Makeovers</a>
-        <a href="boards/furniture-flips.html">Furniture Flips</a>
-        <a href="boards/amazon-home-finds.html">Under $30 Finds</a>
+        <a href="boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
+        <a href="boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
+        <a href="boards/micro-makeovers.html" class="">Micro-Makeovers</a>
+        <a href="boards/furniture-flips.html" class="">Furniture Flips</a>
+        <a href="boards/amazon-home-finds.html" class="">Under $30 Finds</a>
         <a class="nav-pill" href="about.html">About</a>
       </nav>
-      <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" onclick="const d=document.getElementById('mobile-nav'); const o=d.classList.toggle('open'); this.setAttribute('aria-expanded', o);">
-        Menu &#9776;
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="menu-btn-label">Menu &#9776;</span>
       </button>
     </div>
     <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
-      <a href="boards/laundry-organization.html">Laundry &amp; Utility</a>
-      <a href="boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-      <a href="boards/micro-makeovers.html">Micro-Makeovers</a>
-      <a href="boards/furniture-flips.html">Furniture Flips</a>
-      <a href="boards/entryway-closets.html">Entryway &amp; Closets</a>
-      <a href="boards/amazon-home-finds.html">Under $30 Finds</a>
-      <a href="about.html">About Nook &amp; Clever</a>
+      <a href="boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
+      <a href="boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
+      <a href="boards/micro-makeovers.html" class="">Micro-Makeovers</a>
+      <a href="boards/furniture-flips.html" class="">Furniture Flips</a>
+      <a href="boards/amazon-home-finds.html" class="">Under $30 Finds</a>
+      <a href="boards/entryway-closets.html" class="">Entryway &amp; Closets</a>
+      <a href="boards/wall-art-decor.html" class="">Wall Art &amp; Crafts</a>
+      <a href="boards/seasonal-resets.html" class="">Seasonal Resets</a>
+      <a href="about.html" class="">About Nook &amp; Clever</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     
 <section class="hero">
   <div class="container">
@@ -66,50 +69,25 @@
       <div class="hero-copy hero-enter">
         <div class="hero-meta-line">
           <span>Under $30 Finds</span>
-          <span>&bull;</span>
-          <span>$35 Est.</span>
-          <span>&bull;</span>
+          <span aria-hidden="true">&bull;</span>
+          <span>$30 Core Kit</span>
+          <span aria-hidden="true">&bull;</span>
           <span>45 Minutes</span>
         </div>
-        <h1>15 Amazon Storage Deals for Small Spaces Under $35 (No-Drill)</h1>
-        <p>Shop 15 renter-safe Amazon storage deals under $35 to double your cabinet space in small apartments in just 45 minutes with zero tools or drilling.</p>
+        <h1>4 No-Drill Amazon Storage Deals Under $20 Each (Cabinet Reset)</h1>
+        <p>Double cramped apartment cabinet space in 45 minutes with 4 renter-safe Amazon storage deals—each under $20, with a $30 core kit and zero drilling.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">Read Guide &amp; Supplies &rarr;</a>
           <a class="btn btn-outline" href="#all-guides">Browse All Projects</a>
         </div>
       </div>
       <a class="hero-media hero-enter-delay" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">
-        <img src="assets/photos/amazon-storage-deals-hero.jpg" alt="15 Amazon Storage Deals for Small Spaces Under $35 (No-Drill)" />
+        <img src="assets/photos/amazon-storage-deals-hero.jpg" alt="4 No-Drill Amazon Storage Deals Under $20 Each (Cabinet Reset)" />
         <div class="hero-badge-float">
-          <span><strong>$35</strong> &bull; 45 Minutes</span>
-          <span class="pill pill-sage">100% No-Drill &amp; Move-Out Ready</span>
+          <span><strong>$30</strong> &bull; 45 Minutes</span>
+          <span class="pill pill-sage">100% No-Drill</span>
         </div>
       </a>
-    </div>
-  </div>
-</section>
-
-<section class="board-strip">
-  <div class="container">
-    <div class="board-chips">
-      <a class="board-chip active" href="#all-guides">All Guides (8)</a>
-      
-      <a class="board-chip" href="boards/laundry-organization.html">Laundry &amp; Utility</a>
-      
-      <a class="board-chip" href="boards/renter-kitchen-bath.html">Renter Upgrades</a>
-      
-      <a class="board-chip" href="boards/micro-makeovers.html">Micro-Makeovers</a>
-      
-      <a class="board-chip" href="boards/furniture-flips.html">Furniture Flips</a>
-      
-      <a class="board-chip" href="boards/entryway-closets.html">Entryway &amp; Closets</a>
-      
-      <a class="board-chip" href="boards/wall-art-decor.html">Wall Art &amp; Crafts</a>
-      
-      <a class="board-chip" href="boards/amazon-home-finds.html">Under $30 Finds</a>
-      
-      <a class="board-chip" href="boards/seasonal-resets.html">Seasonal Resets</a>
-      
     </div>
   </div>
 </section>
@@ -117,24 +95,58 @@
 <section class="section" id="all-guides">
   <div class="container">
     <div class="section-head">
-      <h2>Weekend Projects Worth Your Saturday</h2>
-      <span class="pill pill-terra">Every guide under $50</span>
+      <div>
+        <h2 id="guides-heading">More Weekend Guides</h2>
+        <p class="section-sub" id="guides-count" aria-live="polite">Showing 7 guides below (plus featured guide above)</p>
+      </div>
+      <div class="guides-tools">
+        <label class="sr-only" for="guide-search">Search DIY guides</label>
+        <input id="guide-search" class="search-input" type="search" placeholder="Search guides (e.g., sink, laundry, IKEA)..." autocomplete="off" />
+        <span class="pill pill-terra">Every core kit under $50</span>
+      </div>
     </div>
 
-    <div class="card-grid">
+    <div class="board-chips-wrap">
+      <div class="board-chips" role="group" aria-label="Filter guides by category">
+        <button type="button" class="board-chip active" data-filter="all" aria-pressed="true">All Guides (8)</button>
+        
+        <button type="button" class="board-chip" data-filter="small-laundry-organization" aria-pressed="false">Laundry &amp; Utility</button>
+        
+        <button type="button" class="board-chip" data-filter="renter-kitchen-bath" aria-pressed="false">Renter Upgrades</button>
+        
+        <button type="button" class="board-chip" data-filter="weekend-micro-makeovers" aria-pressed="false">Micro-Makeovers</button>
+        
+        <button type="button" class="board-chip" data-filter="ikea-thrift-flips" aria-pressed="false">Furniture Flips</button>
+        
+        <button type="button" class="board-chip" data-filter="entryway-closet-hacks" aria-pressed="false">Entryway &amp; Closets</button>
+        
+        <button type="button" class="board-chip" data-filter="budget-wall-art-decor" aria-pressed="false">Wall Art &amp; Crafts</button>
+        
+        <button type="button" class="board-chip" data-filter="under-30-amazon-finds" aria-pressed="false">Under $30 Finds</button>
+        
+        <button type="button" class="board-chip" data-filter="seasonal-home-resets" aria-pressed="false">Seasonal Resets</button>
+        
+      </div>
+    </div>
+
+    <div class="card-grid" id="guides-grid">
       
-      <article class="project-card">
+      <article class="project-card is-featured-dup"
+        data-board="under-30-amazon-finds"
+        data-secondary-board="renter-kitchen-bath"
+        data-featured="true"
+        data-search="4 no-drill amazon storage deals under $20 each (cabinet reset) 4 small-space storage deals under $20 double cramped apartment cabinet space in 45 minutes with 4 renter-safe amazon storage deals—each under $20, with a $30 core kit and zero drilling. under $30 finds">
         <a class="card-media" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">
-          <img src="assets/photos/amazon-storage-deals-hero.jpg" alt="15 Amazon Storage Deals for Small Spaces Under $35 (No-Drill)" loading="lazy" />
-          <span class="card-budget-tag">$35 &bull; 45 Minutes</span>
+          <img src="assets/photos/amazon-storage-deals-hero.jpg" alt="4 No-Drill Amazon Storage Deals Under $20 Each (Cabinet Reset)" loading="lazy" />
+          <span class="card-budget-tag">$30 &bull; 45 Minutes</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Under $30 Finds</span>
-            <span>100% No-Drill &amp; Move-Out Ready</span>
+            <a class="card-board-link" href="boards/amazon-home-finds.html">Under $30 Finds</a>
+            <span>100% No-Drill</span>
           </div>
-          <h3><a href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">15 Small-Space Deals Under $35</a></h3>
-          <p>Shop 15 renter-safe Amazon storage deals under $35 to double your cabinet space in small apartments in just 45 minutes with zero tools or drilling.</p>
+          <h3><a href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">4 Small-Space Storage Deals Under $20</a></h3>
+          <p>Double cramped apartment cabinet space in 45 minutes with 4 renter-safe Amazon storage deals—each under $20, with a $30 core kit and zero drilling.</p>
           <div class="card-footer">
             <span>4 supplies linked</span>
             <a class="card-cta" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">Open Guide &rarr;</a>
@@ -142,14 +154,18 @@
         </div>
       </article>
       
-      <article class="project-card">
+      <article class="project-card"
+        data-board="under-30-amazon-finds"
+        data-secondary-board="renter-kitchen-bath"
+        data-featured="false"
+        data-search="under-sink bathroom organization: 6 no-drill amazon finds under $29 under-sink bathroom hacks ($29) stop losing skincare bottles behind the bathroom p-trap pipe. organize a cramped under-sink vanity in 20 minutes with l-shaped pull-out drawers, door hooks, and mini turntables. under $30 finds">
         <a class="card-media" href="projects/under-sink-bathroom-organization-hacks.html">
           <img src="assets/photos/under-sink-bath-hero.jpg" alt="Under-Sink Bathroom Organization: 6 No-Drill Amazon Finds Under $29" loading="lazy" />
           <span class="card-budget-tag">$29 &bull; 20 Minutes</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Under $30 Finds</span>
+            <a class="card-board-link" href="boards/amazon-home-finds.html">Under $30 Finds</a>
             <span>100% No-Drill</span>
           </div>
           <h3><a href="projects/under-sink-bathroom-organization-hacks.html">Under-Sink Bathroom Hacks ($29)</a></h3>
@@ -161,14 +177,18 @@
         </div>
       </article>
       
-      <article class="project-card">
+      <article class="project-card"
+        data-board="entryway-closet-hacks"
+        data-secondary-board="renter-kitchen-bath"
+        data-featured="false"
+        data-search="no foyer? build a 10-inch-deep tiny entryway drop zone in 1 hour ($42) tiny entryway drop zone ($42) create an organized apartment entryway drop zone on a narrow blank wall with a slim peg rail, narrow shoe rack, and key ledge—takes only 10 inches of floor depth. entryway &amp; closets">
         <a class="card-media" href="projects/tiny-entryway-drop-zone-weekend-diy.html">
           <img src="assets/photos/entryway-hero.jpg" alt="No Foyer? Build a 10-Inch-Deep Tiny Entryway Drop Zone in 1 Hour ($42)" loading="lazy" />
           <span class="card-budget-tag">$42 &bull; 1 Hour</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Entryway &amp; Closets</span>
+            <a class="card-board-link" href="boards/entryway-closets.html">Entryway &amp; Closets</a>
             <span>2 Small Screws or Adhesive</span>
           </div>
           <h3><a href="projects/tiny-entryway-drop-zone-weekend-diy.html">Tiny Entryway Drop Zone ($42)</a></h3>
@@ -180,14 +200,18 @@
         </div>
       </article>
       
-      <article class="project-card">
+      <article class="project-card"
+        data-board="small-laundry-organization"
+        data-secondary-board="under-30-amazon-finds"
+        data-featured="false"
+        data-search="7 small laundry room organization hacks under $35 (renter-safe) small laundry room hacks under $35 turn a cramped laundry closet into a calm, functional utility nook in 45 minutes using narrow rolling carts, magnetic shelves, and labeled baskets under $35. laundry &amp; utility">
         <a class="card-media" href="projects/small-laundry-room-organization-under-35.html">
           <img src="assets/photos/laundry-hero.jpg" alt="7 Small Laundry Room Organization Hacks Under $35 (Renter-Safe)" loading="lazy" />
           <span class="card-budget-tag">$34 &bull; 45 Minutes</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Laundry &amp; Utility</span>
+            <a class="card-board-link" href="boards/laundry-organization.html">Laundry &amp; Utility</a>
             <span>100% No-Drill</span>
           </div>
           <h3><a href="projects/small-laundry-room-organization-under-35.html">Small Laundry Room Hacks Under $35</a></h3>
@@ -199,14 +223,18 @@
         </div>
       </article>
       
-      <article class="project-card">
+      <article class="project-card"
+        data-board="renter-kitchen-bath"
+        data-secondary-board="under-30-amazon-finds"
+        data-featured="false"
+        data-search="weekend renter kitchen upgrade: zellige peel-and-stick backsplash &amp; brass pulls ($48) renter kitchen upgrade under $50 upgrade a dated rental kitchen in one saturday without losing your security deposit. step-by-step peel-and-stick zellige tile, warm under-cabinet leds, and hardware swap. renter upgrades">
         <a class="card-media" href="projects/renter-friendly-peel-and-stick-kitchen-upgrade.html">
           <img src="assets/photos/kitchen-hero.jpg" alt="Weekend Renter Kitchen Upgrade: Zellige Peel-and-Stick Backsplash &amp; Brass Pulls ($48)" loading="lazy" />
           <span class="card-budget-tag">$48 &bull; 3 Hours</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Renter Upgrades</span>
+            <a class="card-board-link" href="boards/renter-kitchen-bath.html">Renter Upgrades</a>
             <span>100% Deposit-Safe</span>
           </div>
           <h3><a href="projects/renter-friendly-peel-and-stick-kitchen-upgrade.html">Renter Kitchen Upgrade Under $50</a></h3>
@@ -218,14 +246,18 @@
         </div>
       </article>
       
-      <article class="project-card">
+      <article class="project-card"
+        data-board="ikea-thrift-flips"
+        data-secondary-board="weekend-micro-makeovers"
+        data-featured="false"
+        data-search="ikea ivar to neo-deco fluted sideboard: the $46 pole-wrap weekend flip neo-deco fluted cabinet flip ($46) turn a basic flat-pack ikea cabinet or thrifted console into a designer neo-deco fluted oak sideboard using flexible pole wrap and brass half-moon pulls for $46. furniture flips">
         <a class="card-media" href="projects/ikea-cabinet-neo-deco-fluted-flip.html">
           <img src="assets/photos/fluted-cabinet-hero.jpg" alt="IKEA Ivar to Neo-Deco Fluted Sideboard: The $46 Pole-Wrap Weekend Flip" loading="lazy" />
           <span class="card-budget-tag">$46 &bull; 2.5 Hours</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Furniture Flips</span>
+            <a class="card-board-link" href="boards/furniture-flips.html">Furniture Flips</a>
             <span>Freestanding Furniture</span>
           </div>
           <h3><a href="projects/ikea-cabinet-neo-deco-fluted-flip.html">Neo-Deco Fluted Cabinet Flip ($46)</a></h3>
@@ -237,14 +269,18 @@
         </div>
       </article>
       
-      <article class="project-card">
+      <article class="project-card"
+        data-board="budget-wall-art-decor"
+        data-secondary-board="weekend-micro-makeovers"
+        data-featured="false"
+        data-search="diy textured plaster wall art for $22 (looks like a $280 gallery piece) diy plaster wall art ($22) make minimalist organic textured plaster wall art using $7 joint compound, a notched trowel, and a thrifted canvas—complete supply list and frame hack under $25. wall art &amp; crafts">
         <a class="card-media" href="projects/diy-textured-plaster-wall-art-under-25.html">
           <img src="assets/photos/plaster-art-hero.jpg" alt="DIY Textured Plaster Wall Art for $22 (Looks Like a $280 Gallery Piece)" loading="lazy" />
           <span class="card-budget-tag">$22 &bull; 1 Hour (+ Overnight Dry)</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Wall Art &amp; Crafts</span>
+            <a class="card-board-link" href="boards/wall-art-decor.html">Wall Art &amp; Crafts</a>
             <span>Hangs with Command Strips</span>
           </div>
           <h3><a href="projects/diy-textured-plaster-wall-art-under-25.html">DIY Plaster Wall Art ($22)</a></h3>
@@ -256,14 +292,18 @@
         </div>
       </article>
       
-      <article class="project-card">
+      <article class="project-card"
+        data-board="weekend-micro-makeovers"
+        data-secondary-board="budget-wall-art-decor"
+        data-featured="false"
+        data-search="cool blue limewash reading nook: the $38 micro-makeover trending everywhere cool blue limewash nook ($38) tap into the 2026 cool blue sanctuary trend with a 2-hour diy faux-limewash reading nook accent wall for $38—no specialty plaster tools needed. micro-makeovers">
         <a class="card-media" href="projects/cool-blue-limewash-reading-nook-makeover.html">
           <img src="assets/photos/cool-blue-nook-hero.jpg" alt="Cool Blue Limewash Reading Nook: The $38 Micro-Makeover Trending Everywhere" loading="lazy" />
           <span class="card-budget-tag">$38 &bull; 2 Hours</span>
         </a>
         <div class="card-body">
           <div class="card-meta">
-            <span>Micro-Makeovers</span>
+            <a class="card-board-link" href="boards/micro-makeovers.html">Micro-Makeovers</a>
             <span>Easy 1-Coat Repaint</span>
           </div>
           <h3><a href="projects/cool-blue-limewash-reading-nook-makeover.html">Cool Blue Limewash Nook ($38)</a></h3>
@@ -275,6 +315,12 @@
         </div>
       </article>
       
+    </div>
+
+    <div id="guides-empty" class="empty-filter-box" hidden>
+      <h3>No guides match that filter yet</h3>
+      <p>Try clearing your search or switching back to all weekend guides.</p>
+      <button type="button" class="btn btn-outline" id="reset-filters-btn">Show All Guides</button>
     </div>
   </div>
 </section>
@@ -291,7 +337,7 @@
       <div class="manifesto-stats">
         <div class="stat-box">
           <strong>&lt; $50</strong>
-          <span>Budget cap on every weekend makeover</span>
+          <span>Core kit budget cap on every makeover</span>
         </div>
         <div class="stat-box">
           <strong>1–3 Hrs</strong>
@@ -312,20 +358,18 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="brand-title" style="color:#FFF; margin-bottom:10px;">Nook &amp; Clever</div>
-          <p style="color:#CFC6B8; font-size:0.9rem; max-width:38ch; margin:0 0 14px;">
-            Smart weekend DIY, renter-friendly micro-makeovers &amp; small-space organization under $50. Step-by-step guides &amp; supply lists for real homes.
-          </p>
-          <p style="color:#9E9588; font-size:0.78rem; margin:0;">
-            This post contains affiliate links. As an Amazon Associate, Nook &amp; Clever earns from qualifying purchases at no extra cost to you.
+          <p class="footer-bio">Smart weekend DIY, renter-friendly micro-makeovers &amp; small-space organization under $50. Step-by-step guides &amp; supply lists for real homes.</p>
+          <p class="footer-disclosure">
+            Nook &amp; Clever participates in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
           </p>
         </div>
         <div>
-          <h4>Explore Guides</h4>
+          <p class="footer-heading">Explore Guides</p>
           <ul class="footer-links">
             
             <li><a href="boards/laundry-organization.html">Laundry &amp; Utility</a></li>
@@ -338,10 +382,16 @@
             
             <li><a href="boards/entryway-closets.html">Entryway &amp; Closets</a></li>
             
+            <li><a href="boards/wall-art-decor.html">Wall Art &amp; Crafts</a></li>
+            
+            <li><a href="boards/amazon-home-finds.html">Under $30 Finds</a></li>
+            
+            <li><a href="boards/seasonal-resets.html">Seasonal Resets</a></li>
+            
           </ul>
         </div>
         <div>
-          <h4>Editorial &amp; Policies</h4>
+          <p class="footer-heading">Editorial &amp; Policies</p>
           <ul class="footer-links">
             <li><a href="about.html">About Nook &amp; Clever</a></li>
             <li><a href="disclosure.html">Affiliate Disclosure</a></li>
@@ -359,16 +409,33 @@
 
   <script>
     (function () {
-      var els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && els.length) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
-          });
-        }, { threshold: 0.08 });
-        els.forEach(function (el) { obs.observe(el); });
-      } else {
-        els.forEach(function (el) { el.classList.add('in-view'); });
+      var header = document.getElementById('site-header');
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav');
+      var label = menuBtn ? menuBtn.querySelector('.menu-btn-label') : null;
+
+      function setMenu(open) {
+        if (!menuBtn || !drawer) return;
+        drawer.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.innerHTML = open ? 'Close &#10005;' : 'Menu &#9776;';
+      }
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          setMenu(!drawer.classList.contains('open'));
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.classList.contains('open')) {
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
+            setMenu(false);
+          }
+        });
       }
 
       var bar = document.getElementById('read-progress');
@@ -381,5 +448,77 @@
     })();
   </script>
   
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.board-chip[data-filter]');
+    var cards = document.querySelectorAll('#guides-grid .project-card');
+    var search = document.getElementById('guide-search');
+    var countEl = document.getElementById('guides-count');
+    var emptyEl = document.getElementById('guides-empty');
+    var resetBtn = document.getElementById('reset-filters-btn');
+    var activeBoard = 'all';
+
+    function applyFilters() {
+      var q = (search ? search.value : '').trim().toLowerCase();
+      var isDefault = activeBoard === 'all' && !q;
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var isFeat = card.getAttribute('data-featured') === 'true';
+        var b1 = card.getAttribute('data-board') || '';
+        var b2 = card.getAttribute('data-secondary-board') || '';
+        var hay = card.getAttribute('data-search') || '';
+
+        var matchBoard = activeBoard === 'all' || b1 === activeBoard || b2 === activeBoard;
+        var matchQuery = !q || hay.indexOf(q) !== -1;
+        var visible = matchBoard && matchQuery && !(isDefault && isFeat);
+
+        card.hidden = !visible;
+        if (visible) shown++;
+      });
+
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      if (countEl) {
+        if (isDefault) {
+          countEl.textContent = 'Showing ' + shown + ' guides below (plus featured guide above)';
+        } else {
+          countEl.textContent = shown + (shown === 1 ? ' matching guide' : ' matching guides');
+        }
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        activeBoard = chip.getAttribute('data-filter') || 'all';
+        chips.forEach(function (c) {
+          var isOn = c === chip;
+          c.classList.toggle('active', isOn);
+          c.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    });
+
+    if (search) {
+      search.addEventListener('input', applyFilters);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        activeBoard = 'all';
+        if (search) search.value = '';
+        chips.forEach(function (c) {
+          var isAll = c.getAttribute('data-filter') === 'all';
+          c.classList.toggle('active', isAll);
+          c.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    }
+
+    applyFilters();
+  })();
+</script>
+
 </body>
 </html>

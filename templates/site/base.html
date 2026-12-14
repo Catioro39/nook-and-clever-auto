@@ -25,10 +25,11 @@
   {% block head_extra %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   {% block top_extra %}{% endblock %}
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand-lockup" href="{{ root_prefix }}index.html">
+      <a class="brand-lockup" href="{{ root_prefix }}index.html"{% if active_nav == 'home' %} aria-current="page"{% endif %}>
         <img class="brand-mark" src="{{ root_prefix }}assets/brand/brand-logo.jpg" alt="{{ brand.brand_name }} logo" />
         <span>
           <span class="brand-title">{{ brand.brand_name }}</span>
@@ -36,54 +37,54 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="{{ root_prefix }}boards/laundry-organization.html">Laundry</a>
-        <a href="{{ root_prefix }}boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-        <a href="{{ root_prefix }}boards/micro-makeovers.html">Micro-Makeovers</a>
-        <a href="{{ root_prefix }}boards/furniture-flips.html">Furniture Flips</a>
-        <a href="{{ root_prefix }}boards/amazon-home-finds.html">Under $30 Finds</a>
-        <a class="nav-pill" href="{{ root_prefix }}about.html">About</a>
+        <a href="{{ root_prefix }}boards/laundry-organization.html" class="{% if active_nav == 'laundry-organization' %}active{% endif %}"{% if active_nav == 'laundry-organization' %} aria-current="page"{% endif %}>Laundry &amp; Utility</a>
+        <a href="{{ root_prefix }}boards/renter-kitchen-bath.html" class="{% if active_nav == 'renter-kitchen-bath' %}active{% endif %}"{% if active_nav == 'renter-kitchen-bath' %} aria-current="page"{% endif %}>Renter Upgrades</a>
+        <a href="{{ root_prefix }}boards/micro-makeovers.html" class="{% if active_nav == 'micro-makeovers' %}active{% endif %}"{% if active_nav == 'micro-makeovers' %} aria-current="page"{% endif %}>Micro-Makeovers</a>
+        <a href="{{ root_prefix }}boards/furniture-flips.html" class="{% if active_nav == 'furniture-flips' %}active{% endif %}"{% if active_nav == 'furniture-flips' %} aria-current="page"{% endif %}>Furniture Flips</a>
+        <a href="{{ root_prefix }}boards/amazon-home-finds.html" class="{% if active_nav == 'amazon-home-finds' %}active{% endif %}"{% if active_nav == 'amazon-home-finds' %} aria-current="page"{% endif %}>Under $30 Finds</a>
+        <a class="nav-pill{% if active_nav == 'about' %} active{% endif %}" href="{{ root_prefix }}about.html"{% if active_nav == 'about' %} aria-current="page"{% endif %}>About</a>
       </nav>
-      <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" onclick="const d=document.getElementById('mobile-nav'); const o=d.classList.toggle('open'); this.setAttribute('aria-expanded', o);">
-        Menu &#9776;
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="menu-btn-label">Menu &#9776;</span>
       </button>
     </div>
     <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
-      <a href="{{ root_prefix }}boards/laundry-organization.html">Laundry &amp; Utility</a>
-      <a href="{{ root_prefix }}boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-      <a href="{{ root_prefix }}boards/micro-makeovers.html">Micro-Makeovers</a>
-      <a href="{{ root_prefix }}boards/furniture-flips.html">Furniture Flips</a>
-      <a href="{{ root_prefix }}boards/entryway-closets.html">Entryway &amp; Closets</a>
-      <a href="{{ root_prefix }}boards/amazon-home-finds.html">Under $30 Finds</a>
-      <a href="{{ root_prefix }}about.html">About {{ brand.brand_name }}</a>
+      <a href="{{ root_prefix }}boards/laundry-organization.html" class="{% if active_nav == 'laundry-organization' %}active{% endif %}"{% if active_nav == 'laundry-organization' %} aria-current="page"{% endif %}>Laundry &amp; Utility</a>
+      <a href="{{ root_prefix }}boards/renter-kitchen-bath.html" class="{% if active_nav == 'renter-kitchen-bath' %}active{% endif %}"{% if active_nav == 'renter-kitchen-bath' %} aria-current="page"{% endif %}>Renter Upgrades</a>
+      <a href="{{ root_prefix }}boards/micro-makeovers.html" class="{% if active_nav == 'micro-makeovers' %}active{% endif %}"{% if active_nav == 'micro-makeovers' %} aria-current="page"{% endif %}>Micro-Makeovers</a>
+      <a href="{{ root_prefix }}boards/furniture-flips.html" class="{% if active_nav == 'furniture-flips' %}active{% endif %}"{% if active_nav == 'furniture-flips' %} aria-current="page"{% endif %}>Furniture Flips</a>
+      <a href="{{ root_prefix }}boards/amazon-home-finds.html" class="{% if active_nav == 'amazon-home-finds' %}active{% endif %}"{% if active_nav == 'amazon-home-finds' %} aria-current="page"{% endif %}>Under $30 Finds</a>
+      <a href="{{ root_prefix }}boards/entryway-closets.html" class="{% if active_nav == 'entryway-closets' %}active{% endif %}"{% if active_nav == 'entryway-closets' %} aria-current="page"{% endif %}>Entryway &amp; Closets</a>
+      <a href="{{ root_prefix }}boards/wall-art-decor.html" class="{% if active_nav == 'wall-art-decor' %}active{% endif %}"{% if active_nav == 'wall-art-decor' %} aria-current="page"{% endif %}>Wall Art &amp; Crafts</a>
+      <a href="{{ root_prefix }}boards/seasonal-resets.html" class="{% if active_nav == 'seasonal-resets' %}active{% endif %}"{% if active_nav == 'seasonal-resets' %} aria-current="page"{% endif %}>Seasonal Resets</a>
+      <a href="{{ root_prefix }}about.html" class="{% if active_nav == 'about' %}active{% endif %}"{% if active_nav == 'about' %} aria-current="page"{% endif %}>About {{ brand.brand_name }}</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="brand-title" style="color:#FFF; margin-bottom:10px;">{{ brand.brand_name }}</div>
-          <p style="color:#CFC6B8; font-size:0.9rem; max-width:38ch; margin:0 0 14px;">
-            {{ brand.short_bio }}
-          </p>
-          <p style="color:#9E9588; font-size:0.78rem; margin:0;">
-            {{ brand.monetization.affiliate_disclosure_short }}
+          <p class="footer-bio">{{ brand.short_bio }}</p>
+          <p class="footer-disclosure">
+            {{ brand.brand_name }} participates in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
           </p>
         </div>
         <div>
-          <h4>Explore Guides</h4>
+          <p class="footer-heading">Explore Guides</p>
           <ul class="footer-links">
-            {% for b in boards[:5] %}
+            {% for b in boards %}
             <li><a href="{{ root_prefix }}boards/{{ b.slug }}.html">{{ b.short_label }}</a></li>
             {% endfor %}
           </ul>
         </div>
         <div>
-          <h4>Editorial &amp; Policies</h4>
+          <p class="footer-heading">Editorial &amp; Policies</p>
           <ul class="footer-links">
             <li><a href="{{ root_prefix }}about.html">About {{ brand.brand_name }}</a></li>
             <li><a href="{{ root_prefix }}disclosure.html">Affiliate Disclosure</a></li>
@@ -101,16 +102,33 @@
 
   <script>
     (function () {
-      var els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && els.length) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
-          });
-        }, { threshold: 0.08 });
-        els.forEach(function (el) { obs.observe(el); });
-      } else {
-        els.forEach(function (el) { el.classList.add('in-view'); });
+      var header = document.getElementById('site-header');
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav');
+      var label = menuBtn ? menuBtn.querySelector('.menu-btn-label') : null;
+
+      function setMenu(open) {
+        if (!menuBtn || !drawer) return;
+        drawer.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.innerHTML = open ? 'Close &#10005;' : 'Menu &#9776;';
+      }
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          setMenu(!drawer.classList.contains('open'));
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.classList.contains('open')) {
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
+            setMenu(false);
+          }
+        });
       }
 
       var bar = document.getElementById('read-progress');

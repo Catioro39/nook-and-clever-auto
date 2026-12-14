@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,6 +39,44 @@ def resolve_amazon_url(supply: dict, tag: str) -> str:
         return direct
     query = quote_plus(supply.get("amazon_query") or supply.get("name", ""))
     return f"https://www.amazon.com/s?k={query}&tag={tag}"
+
+
+def parse_usd(value: str) -> int:
+    m = re.search(r"\d+(?:\.\d+)?", str(value or ""))
+    return int(round(float(m.group(0)))) if m else 0
+
+
+def enrich_supply_tiers(proj: dict) -> None:
+    supplies = proj.get("supplies", [])
+    budget_val = parse_usd(proj.get("specs", {}).get("budget", ""))
+    core: list[dict] = []
+    optional: list[dict] = []
+    running = 0
+
+    for idx, item in enumerate(supplies):
+        price_val = parse_usd(item.get("price", ""))
+        explicit_tier = (item.get("tier") or "").strip().lower()
+        if explicit_tier == "optional":
+            optional.append(item)
+        elif explicit_tier == "core":
+            core.append(item)
+            running += price_val
+        else:
+            if idx == 0 or (budget_val > 0 and running + price_val <= budget_val + 4):
+                core.append(item)
+                running += price_val
+            else:
+                optional.append(item)
+
+    full_total = sum(parse_usd(s.get("price", "")) for s in supplies)
+    core_total = sum(parse_usd(s.get("price", "")) for s in core)
+    proj["core_supplies"] = core
+    proj["optional_supplies"] = optional
+    proj["budget_breakdown"] = {
+        "core_total": f"${core_total}" if core_total else proj["specs"]["budget"],
+        "full_total": f"${full_total}" if full_total else proj["specs"]["budget"],
+        "has_optional": len(optional) > 0,
+    }
 
 
 def build_howto_json_ld(project: dict, brand: dict, canonical_url: str, og_image: str) -> str:
@@ -90,6 +129,7 @@ def build_site() -> None:
         proj = load_json(pfile)
         for item in proj.get("supplies", []):
             item["resolved_url"] = resolve_amazon_url(item, amazon_tag)
+        enrich_supply_tiers(proj)
         projects.append(proj)
 
     projects.sort(key=lambda p: (p.get("published_date", ""), p["slug"]), reverse=True)
@@ -120,6 +160,7 @@ def build_site() -> None:
         board_map=board_map,
         projects=projects,
         featured=featured,
+        active_nav="home",
         root_prefix="",
         page_title=f"{brand['brand_name']} — {brand['tagline']}",
         meta_description=brand["short_bio"],
@@ -146,6 +187,7 @@ def build_site() -> None:
             project=proj,
             related_projects=related,
             howto_json_ld=howto_ld,
+            active_nav=board["slug"],
             root_prefix="../",
             page_title=f"{proj['title']} | {brand['brand_name']}",
             meta_description=proj["meta_description"],
@@ -173,7 +215,9 @@ def build_site() -> None:
             brand=brand,
             boards=boards,
             board=b,
+            board_map=board_map,
             board_projects=b_projects,
+            active_nav=b["slug"],
             root_prefix="../",
             page_title=f"{b['name']} | {brand['brand_name']}",
             meta_description=b["description"],
@@ -200,7 +244,7 @@ def build_site() -> None:
               <li><strong>Security-deposit respect:</strong> Every wall, tile, and hardware hack includes clear move-out removal notes.</li>
               <li><strong>Honest trade-offs:</strong> Every article ends with common mistakes to avoid so you don't buy organizers that fail in real apartments.</li>
             </ul>
-            <p>Questions or collaboration inquiries? Reach out at <strong>{brand['contact_email']}</strong>.</p>
+            <p>Questions or collaboration inquiries? Reach out at <a class="text-link" href="mailto:{brand['contact_email']}">{brand['contact_email']}</a>.</p>
             """,
         ),
         (
@@ -220,12 +264,12 @@ def build_site() -> None:
             f"""
             <p><strong>Last updated:</strong> {today}</p>
             <p>{brand['brand_name']} respects your privacy. This website is a static editorial publication hosted via Netlify.</p>
-            <h3>Cookies, Analytics &amp; Advertising</h3>
+            <h2>Cookies, Analytics &amp; Advertising</h2>
             <p>We may use privacy-friendly analytics, Pinterest tags, and third-party advertising networks (such as Google AdSense or Mediavine) that place cookies to serve relevant ads and measure traffic performance.</p>
-            <h3>Affiliate Links</h3>
+            <h2>Affiliate Links</h2>
             <p>Clicking outbound links to retailers such as Amazon.com may set a standard 24-hour affiliate referral cookie governed by that retailer's privacy policy.</p>
-            <h3>Contact</h3>
-            <p>For privacy requests, contact <strong>{brand['contact_email']}</strong>.</p>
+            <h2>Contact</h2>
+            <p>For privacy requests, contact <a class="text-link" href="mailto:{brand['contact_email']}">{brand['contact_email']}</a>.</p>
             """,
         ),
     ]
@@ -234,6 +278,7 @@ def build_site() -> None:
         html = legal_tpl.render(
             brand=brand,
             boards=boards,
+            active_nav=filename.replace(".html", ""),
             root_prefix="",
             eyebrow=eyebrow,
             heading=heading,

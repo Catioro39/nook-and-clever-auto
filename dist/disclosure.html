@@ -21,12 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=7e9438b3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=dc98224f" />
   
 </head>
 <body class="">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand-lockup" href="index.html">
         <img class="brand-mark" src="assets/brand/brand-logo.jpg" alt="Nook &amp; Clever logo" />
@@ -36,35 +37,42 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="boards/laundry-organization.html">Laundry</a>
-        <a href="boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-        <a href="boards/micro-makeovers.html">Micro-Makeovers</a>
-        <a href="boards/furniture-flips.html">Furniture Flips</a>
-        <a href="boards/amazon-home-finds.html">Under $30 Finds</a>
+        <a href="boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
+        <a href="boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
+        <a href="boards/micro-makeovers.html" class="">Micro-Makeovers</a>
+        <a href="boards/furniture-flips.html" class="">Furniture Flips</a>
+        <a href="boards/amazon-home-finds.html" class="">Under $30 Finds</a>
         <a class="nav-pill" href="about.html">About</a>
       </nav>
-      <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" onclick="const d=document.getElementById('mobile-nav'); const o=d.classList.toggle('open'); this.setAttribute('aria-expanded', o);">
-        Menu &#9776;
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="menu-btn-label">Menu &#9776;</span>
       </button>
     </div>
     <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
-      <a href="boards/laundry-organization.html">Laundry &amp; Utility</a>
-      <a href="boards/renter-kitchen-bath.html">Renter Kitchen &amp; Bath</a>
-      <a href="boards/micro-makeovers.html">Micro-Makeovers</a>
-      <a href="boards/furniture-flips.html">Furniture Flips</a>
-      <a href="boards/entryway-closets.html">Entryway &amp; Closets</a>
-      <a href="boards/amazon-home-finds.html">Under $30 Finds</a>
-      <a href="about.html">About Nook &amp; Clever</a>
+      <a href="boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
+      <a href="boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
+      <a href="boards/micro-makeovers.html" class="">Micro-Makeovers</a>
+      <a href="boards/furniture-flips.html" class="">Furniture Flips</a>
+      <a href="boards/amazon-home-finds.html" class="">Under $30 Finds</a>
+      <a href="boards/entryway-closets.html" class="">Entryway &amp; Closets</a>
+      <a href="boards/wall-art-decor.html" class="">Wall Art &amp; Crafts</a>
+      <a href="boards/seasonal-resets.html" class="">Seasonal Resets</a>
+      <a href="about.html" class="">About Nook &amp; Clever</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     
 <section class="section">
   <div class="container narrow">
-    <div style="background:var(--surface); border:1px solid var(--stone); border-radius:20px; padding:38px;">
-      <span class="eyebrow">FTC &amp; Amazon Compliance</span>
-      <h1 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem); margin:10px 0 20px;">Affiliate Disclosure</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Affiliate Disclosure</span>
+    </nav>
+
+    <div class="legal-box">
+      <h1 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem); margin:0 0 20px;">Affiliate Disclosure</h1>
       
             <p><strong>Nook & Clever</strong> is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
             <p>When you click on product recommendations or supply lists in our tutorials and make a qualifying purchase, we may earn a small commission at <strong>zero extra cost to you</strong>. This helps keep our step-by-step guides and printable checklists completely free.</p>
@@ -76,20 +84,18 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="brand-title" style="color:#FFF; margin-bottom:10px;">Nook &amp; Clever</div>
-          <p style="color:#CFC6B8; font-size:0.9rem; max-width:38ch; margin:0 0 14px;">
-            Smart weekend DIY, renter-friendly micro-makeovers &amp; small-space organization under $50. Step-by-step guides &amp; supply lists for real homes.
-          </p>
-          <p style="color:#9E9588; font-size:0.78rem; margin:0;">
-            This post contains affiliate links. As an Amazon Associate, Nook &amp; Clever earns from qualifying purchases at no extra cost to you.
+          <p class="footer-bio">Smart weekend DIY, renter-friendly micro-makeovers &amp; small-space organization under $50. Step-by-step guides &amp; supply lists for real homes.</p>
+          <p class="footer-disclosure">
+            Nook &amp; Clever participates in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
           </p>
         </div>
         <div>
-          <h4>Explore Guides</h4>
+          <p class="footer-heading">Explore Guides</p>
           <ul class="footer-links">
             
             <li><a href="boards/laundry-organization.html">Laundry &amp; Utility</a></li>
@@ -102,10 +108,16 @@
             
             <li><a href="boards/entryway-closets.html">Entryway &amp; Closets</a></li>
             
+            <li><a href="boards/wall-art-decor.html">Wall Art &amp; Crafts</a></li>
+            
+            <li><a href="boards/amazon-home-finds.html">Under $30 Finds</a></li>
+            
+            <li><a href="boards/seasonal-resets.html">Seasonal Resets</a></li>
+            
           </ul>
         </div>
         <div>
-          <h4>Editorial &amp; Policies</h4>
+          <p class="footer-heading">Editorial &amp; Policies</p>
           <ul class="footer-links">
             <li><a href="about.html">About Nook &amp; Clever</a></li>
             <li><a href="disclosure.html">Affiliate Disclosure</a></li>
@@ -123,16 +135,33 @@
 
   <script>
     (function () {
-      var els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && els.length) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
-          });
-        }, { threshold: 0.08 });
-        els.forEach(function (el) { obs.observe(el); });
-      } else {
-        els.forEach(function (el) { el.classList.add('in-view'); });
+      var header = document.getElementById('site-header');
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav');
+      var label = menuBtn ? menuBtn.querySelector('.menu-btn-label') : null;
+
+      function setMenu(open) {
+        if (!menuBtn || !drawer) return;
+        drawer.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.innerHTML = open ? 'Close &#10005;' : 'Menu &#9776;';
+      }
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          setMenu(!drawer.classList.contains('open'));
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.classList.contains('open')) {
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
+            setMenu(false);
+          }
+        });
       }
 
       var bar = document.getElementById('read-progress');
