@@ -1,24 +1,24 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2026-12-13T06:14:07.677035+00:00",
+  "generated_at_utc": "2026-12-14T07:25:23.080595+00:00",
   "vision_enabled": true,
   "total_checked": 2,
-  "approved": 1,
+  "approved": 0,
   "auto_healed_photos": 0,
-  "quarantined": 1,
+  "quarantined": 2,
   "checks": [
     {
-      "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
+      "slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
       "deterministic_ok": true,
       "deterministic_issues": [],
       "vision_checked": true,
-      "verdict": "APPROVE",
-      "reason": "The clean under-sink photo fits the no-drill small-space storage theme despite minor item differences like a wooden turntable and freestanding basket.",
+      "verdict": "REJECT",
+      "reason": "Photo mismatched (The photo depicts a kitchen counter rather than a bathroom.) and regeneration unavailable.",
       "vision_model": "gemini-4-hydrogen",
       "vision_scores": {
-        "photo_matches_topic": 72,
-        "article_makes_sense": 68,
-        "visual_quality": 75,
+        "photo_matches_topic": 25,
+        "article_makes_sense": 65,
+        "visual_quality": 70,
         "has_artifacts": false
       }
     },
@@ -28,12 +28,12 @@
       "deterministic_issues": [],
       "vision_checked": true,
       "verdict": "REJECT",
-      "reason": "Photo mismatched (The photo shows pantry grain jars and baskets on a shelf instead of amber glass spray bottles and cleaning supplies.) and regeneration unavailable.",
+      "reason": "Photo mismatched (The photo depicts pantry oat jars and woven baskets instead of amber glass cleaning spray bottles.) and regeneration unavailable.",
       "vision_model": "gemini-4-hydrogen",
       "vision_scores": {
-        "photo_matches_topic": 25,
-        "article_makes_sense": 70,
-        "visual_quality": 70,
+        "photo_matches_topic": 30,
+        "article_makes_sense": 68,
+        "visual_quality": 72,
         "has_artifacts": false
       }
     }
