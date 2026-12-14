@@ -201,9 +201,13 @@ def run(only_slugs: list[str] | None = None, enable_vision: bool = True) -> dict
                         audit.get("corrected_photo_prompt")
                         or f"Vertical 2:3 natural daylight 35mm DSLR interior photo accurately showing {proj['title']}, warm realistic US apartment, zero text, zero watermarks."
                     )
-                    hero_abs = ROOT / proj["hero_image"]
-                    ok_regen, regen_model = generate_image_with_fallback(fix_prompt, hero_abs)
+                    # Always write regenerated photo to this guide's own dedicated path (never overwrite shared library photos!)
+                    dedicated_rel = f"assets/photos/{proj['slug']}-hero.jpg"
+                    hero_abs = ROOT / dedicated_rel
+                    ok_regen, regen_model = generate_image_with_fallback(fix_prompt, hero_abs, fast_retry=True)
                     if ok_regen:
+                        proj["hero_image"] = dedicated_rel
+                        pfile.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")
                         audit2, _ = run_vision_audit(proj)
                         entry["rechecked_after_photo_fix"] = audit2
                         if int(audit2.get("photo_matches_topic", 0)) >= 70 and not audit2.get("has_garbled_text_or_artifacts"):

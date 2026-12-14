@@ -19,14 +19,18 @@ import argparse
 import csv
 import json
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
 
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from agents.telegram_notifier import send_telegram
 
-ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 OUTPUT_DIR = ROOT / "output"
 DATA_DIR = ROOT / "data"

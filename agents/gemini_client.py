@@ -140,9 +140,10 @@ def generate_json_with_fallback(
         send_telegram(msg, level="ERROR")
         raise RuntimeError(msg)
 
-    models = _parse_model_list("GEMINI_TEXT_MODELS", DEFAULT_TEXT_MODELS)
     discovered_text, _ = discover_live_models(api_key)
-    for dm in discovered_text:
+    env_or_default = _parse_model_list("GEMINI_TEXT_MODELS", DEFAULT_TEXT_MODELS)
+    models: list[str] = []
+    for dm in discovered_text + env_or_default:
         if dm not in models:
             models.append(dm)
     primary_model = models[0]
@@ -209,27 +210,49 @@ def _parse_int_list(env_var: str, default: list[int]) -> list[int]:
     return vals or list(default)
 
 
+def _generate_via_pollinations_flux(prompt: str, output_path: Path) -> bool:
+    """Free zero-key Flux 2:3 vertical fallback when Gemini/Imagen free tier has 0 image quota."""
+    from urllib.parse import quote
+    clean_prompt = re.sub(r"\s+", " ", prompt).strip()[:420]
+    url = (
+        f"https://image.pollinations.ai/prompt/{quote(clean_prompt)}"
+        f"?width=1000&height=1500&model=flux&nologo=true&enhance=true"
+    )
+    for attempt in range(1, 3):
+        try:
+            resp = requests.get(url, timeout=90, headers={"User-Agent": "NookAndCleverCrew/2.0"})
+            resp.raise_for_status()
+            if len(resp.content) > 15_000 and resp.headers.get("Content-Type", "").startswith("image/"):
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                output_path.write_bytes(resp.content)
+                return True
+        except Exception as exc:
+            print(f"[PollinationsFlux] attempt {attempt} failed: {exc}")
+            time.sleep(4)
+    return False
+
+
 def generate_image_with_fallback(
     prompt: str,
     output_path: Path,
     retries_per_model: int = 2,
+    fast_retry: bool = False,
 ) -> tuple[bool, str]:
     """
     Generates a vertical 2:3 editorial photo prioritizing the newest live Nano Banana
     (`gemini-*-image*`) model first.
-    For the primary live model:
+    For the primary live model (when fast_retry=False):
       - Attempt 1: immediate
       - Attempt 2: immediate retry (5s)
       - Attempt 3: wait 15 minutes (900s)
       - Attempt 4: wait 30 minutes (1800s)
-    If it still fails after all 4 attempts (or returns 404), falls back cleanly to the
-    next available image model (older Nano Banana -> Imagen -> library fallback).
+    If Google returns a hard 0-quota/billing error, skips the 45-min wait immediately and
+    falls back to the next model -> free Pollinations Flux -> library fallback.
     """
     api_key = _get_api_key()
     if not api_key:
         return False, "missing_api_key"
 
-    # Put live-discovered newest Nano Banana models FIRST, followed by env/default fallbacks
     _, discovered_img = discover_live_models(api_key)
     env_or_default = _parse_model_list("GEMINI_IMAGE_MODELS", DEFAULT_IMAGE_MODELS)
     models: list[str] = []
@@ -237,7 +260,7 @@ def generate_image_with_fallback(
         if m not in models:
             models.append(m)
 
-    primary_delays = _parse_int_list("GEMINI_IMAGE_RETRY_DELAYS", DEFAULT_PRIMARY_IMAGE_RETRY_DELAYS)
+    primary_delays = [5] if fast_retry else _parse_int_list("GEMINI_IMAGE_RETRY_DELAYS", DEFAULT_PRIMARY_IMAGE_RETRY_DELAYS)
     errors: list[str] = []
     primary_tried_live = False
 
@@ -263,6 +286,9 @@ def generate_image_with_fallback(
                         errors.append(f"{model}: 404")
                         break
                     primary_tried_live = True
+                    if resp.status_code == 429 and ("limit: 0" in resp.text.lower() or "free_tier" in resp.text.lower()):
+                        errors.append(f"{model}: free-tier quota 0")
+                        break
                     resp.raise_for_status()
                     b64 = resp.json()["predictions"][0]["bytesBase64Encoded"]
                 else:
@@ -276,6 +302,9 @@ def generate_image_with_fallback(
                         errors.append(f"{model}: 404")
                         break
                     primary_tried_live = True
+                    if resp.status_code == 429 and ("limit: 0" in resp.text.lower() or "free_tier" in resp.text.lower()):
+                        errors.append(f"{model}: free-tier quota 0")
+                        break
                     resp.raise_for_status()
                     parts = resp.json()["candidates"][0]["content"]["parts"]
                     b64 = next(
@@ -308,9 +337,18 @@ def generate_image_with_fallback(
                     print(f"[GeminiImage] Waiting {wait_s}s before retry {attempt + 1}/{total_attempts} on {model}...")
                     time.sleep(wait_s)
 
+    # Free Flux fallback so weekly guides still get unique on-topic photography even on Gemini free tier
+    if _generate_via_pollinations_flux(prompt, output_path):
+        send_telegram(
+            f"Gemini/Nano Banana sem cota de imagem para `{output_path.name}`.\n"
+            f"Foto exclusiva gerada via fallback gratuito `pollinations-flux` (será auditada pelo Agente QA).",
+            level="WARN",
+        )
+        return True, "pollinations-flux"
+
     send_telegram(
-        f"Nenhum modelo de imagem Gemini/Imagen respondeu para `{output_path.name}`. "
-        f"Usando foto editorial reserva da biblioteca para não travar a semana.\nDetalhes: {errors[-1] if errors else 'n/a'}",
+        f"Nenhum modelo de imagem respondeu para `{output_path.name}`. "
+        f"Usando foto editorial reserva da biblioteca.\nDetalhes: {errors[-1] if errors else 'n/a'}",
         level="WARN",
     )
     return False, "fallback_library_photo"
@@ -334,9 +372,10 @@ def generate_vision_json_with_fallback(
     mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext}"
     img_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
 
-    models = _parse_model_list("GEMINI_TEXT_MODELS", DEFAULT_TEXT_MODELS)
     discovered_text, _ = discover_live_models(api_key)
-    for dm in discovered_text:
+    env_or_default = _parse_model_list("GEMINI_TEXT_MODELS", DEFAULT_TEXT_MODELS)
+    models: list[str] = []
+    for dm in discovered_text + env_or_default:
         if dm not in models:
             models.append(dm)
     errors: list[str] = []
