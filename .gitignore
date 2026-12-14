@@ -10,6 +10,7 @@ skills-lock.json
 .agents/skills/caveman/
 .agents/skills/caveman-*/
 .agents/skills/design-taste-frontend/
+.agents/skills/gstack/
 .agents/skills/impeccable/
 .agents/skills/investigate-first/
 .agents/skills/lean-build/
