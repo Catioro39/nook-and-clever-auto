@@ -36,8 +36,9 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install Python dependencies & Chromium
+      - name: Install Python dependencies, Chromium & FFmpeg
         run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install -r requirements.txt
           playwright install chromium --with-deps
 
@@ -45,6 +46,7 @@ jobs:
         run: |
           COUNT="${{ github.event.inputs.guides_count || '2' }}"
           python scripts/run_pipeline.py --produce-cloud "$COUNT" --notify-telegram
+          python scripts/generate_video_pins.py
 
       - name: Deploy dist/ to Netlify Production
         if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != ''

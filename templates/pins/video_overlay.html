@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    background: transparent;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  }
+  .top-bar {
+    position: absolute;
+    top: 72px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-pill {
+    background: rgba(250, 247, 242, 0.94);
+    color: #1F1D1A;
+    padding: 15px 30px;
+    border-radius: 999px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(20, 18, 15, 0.25);
+  }
+  .budget-pill {
+    background: #C45D3E;
+    color: #FFF;
+    padding: 15px 30px;
+    border-radius: 999px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 30px rgba(20, 18, 15, 0.28);
+  }
+  .bottom-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 920px;
+    background: linear-gradient(180deg, rgba(22, 20, 17, 0) 0%, rgba(22, 20, 17, 0.72) 48%, rgba(22, 20, 17, 0.94) 100%);
+  }
+  .card {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 110px;
+    color: #FAF7F2;
+  }
+  .hook-tag {
+    display: inline-block;
+    background: {{ accent_color }};
+    color: #FAF7F2;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #FAF7F2;
+    margin-bottom: 24px;
+  }
+  .sub {
+    font-size: 30px;
+    font-weight: 500;
+    color: #E2DACF;
+    line-height: 1.35;
+    margin-bottom: 34px;
+  }
+  .cta {
+    background: #FAF7F2;
+    color: #1F1D1A;
+    border-radius: 18px;
+    padding: 24px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 800;
+  }
+  .cta span.right {
+    color: #C45D3E;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 22px;
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="brand-pill">{{ brand.brand_name }}</div>
+    <div class="budget-pill">{{ project.specs.budget }} &bull; {{ project.specs.time }}</div>
+  </div>
+  <div class="bottom-scrim"></div>
+  <div class="card">
+    <div class="hook-tag">{{ variant.hook_badge }}</div>
+    <h1>{{ variant.headline }}</h1>
+    <div class="sub">{{ variant.subheadline }}</div>
+    <div class="cta">
+      <span>{{ brand.domain }}</span>
+      <span class="right">Full Supply List &amp; Guide &rarr;</span>
+    </div>
+  </div>
+</body>
+</html>
