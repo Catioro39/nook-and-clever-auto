@@ -35,6 +35,7 @@ VALID_TEMPLATES = {
     "magazine_cover",
     "checklist_teaser",
     "bold_lower_third",
+    "problem_solution_infographic",
 }
 
 FALLBACK_PHOTO_BY_BOARD = {
@@ -135,8 +136,9 @@ Return a single JSON object with EXACTLY these keys:
 Requirements:
 - Exactly 4 items in "supplies"
 - 5 to 6 items in "steps"
-- Exactly 3 items in "pin_variants" using templates {templates} (include "checklist_items" on any checklist_teaser variant)
-- Every pin_variant headline MUST include either a USD price ($) or a concrete number (e.g., 5, 7, 10-inch) for high CTR."""
+- Exactly 3 items in "pin_variants" using templates {templates} (include "checklist_items" on any checklist_teaser variant, and concise "problem_text"/"solution_text" under 95 chars on any problem_solution_infographic variant)
+- Every pin_variant headline MUST put the primary Pinterest search keyword right in the image text (for Pinterest OCR) AND include a USD price ($) or concrete number for high outbound CTR
+- Every pin_description (220-360 chars) MUST highlight 4 to 6 concrete reader benefits + an open curiosity hook (e.g. "Step #4 saves 12 inches") + natural US Pinterest search phrases."""
 
 
 def validate_project(proj: dict, valid_board_ids: set[str]) -> None:

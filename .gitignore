@@ -4,3 +4,17 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+skills-lock.json
+.agents/skills/cavecrew/
+.agents/skills/caveman/
+.agents/skills/caveman-*/
+.agents/skills/design-taste-frontend/
+.agents/skills/impeccable/
+.agents/skills/investigate-first/
+.agents/skills/lean-build/
+.agents/skills/megacave/
+.agents/skills/migration/
+.agents/skills/safe-refactor/
+.agents/skills/surgical-patch/
+.agents/skills/ultracave/
+.agents/skills/verify-and-stop/

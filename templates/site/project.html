@@ -12,10 +12,14 @@
 {% block content %}
 <article class="article-header">
   <div class="container narrow">
-    <span class="eyebrow">
-      <a href="{{ root_prefix }}boards/{{ board.slug }}.html">{{ board.short_label }}</a> &bull; Weekend DIY Guide
-    </span>
-    <h1>{{ project.title }}</h1>
+    <div class="hero-meta-line hero-enter" style="margin-bottom:10px;">
+      <a href="{{ root_prefix }}boards/{{ board.slug }}.html" style="text-decoration:underline;">{{ board.short_label }}</a>
+      <span>&bull;</span>
+      <span>{{ project.specs.budget }} Est.</span>
+      <span>&bull;</span>
+      <span>{{ project.specs.time }}</span>
+    </div>
+    <h1 class="hero-enter">{{ project.title }}</h1>
 
     <div class="byline">
       <span>By <strong>{{ brand.founder_persona.name }}</strong></span>
@@ -43,16 +47,15 @@
       <a href="#faq">FAQ</a>
     </div>
 
-    <div class="article-hero-wrap">
+    <div class="article-hero-wrap hero-enter-delay">
       <div class="article-hero-img">
         <img src="{{ root_prefix }}{{ project.hero_image }}" alt="{{ project.title }}" />
       </div>
       <div class="article-summary-card">
         <div>
-          <span class="eyebrow" style="margin-bottom:8px;">Why This Works</span>
-          <div class="why-box">{{ project.why_it_works }}</div>
+          <div class="why-box"><strong>Why this works:</strong> {{ project.why_it_works }}</div>
           {% for para in project.intro %}
-          <p style="font-size:0.94rem; color:var(--muted); margin:13px 0 0;">{{ para }}</p>
+          <p style="font-size:0.95rem; color:var(--muted); margin:14px 0 0;">{{ para }}</p>
           {% endfor %}
         </div>
         <div class="btn-row">
@@ -64,13 +67,9 @@
 
     {% if project.supplies %}
     {% set hero_pick = project.supplies[0] %}
-    <div class="top-pick-box reveal">
-      <div class="supply-thumb">
-        <img src="{{ root_prefix }}{{ hero_pick.image if hero_pick.image else project.hero_image }}" alt="{{ hero_pick.name }}" loading="lazy" />
-        <span class="supply-thumb-num">#1</span>
-      </div>
+    <div class="top-pick-box">
       <div>
-        <span class="pill pill-ochre">&#9733; Most Essential Pick for This Project</span>
+        <span class="pill pill-ochre">Most Essential Pick for This Project</span>
         <h3>{{ hero_pick.name }}</h3>
         <p>{{ hero_pick.why }}</p>
       </div>
@@ -83,24 +82,23 @@
     </div>
     {% endif %}
 
-    <section class="supply-section reveal" id="supply-list">
+    <section class="supply-section" id="supply-list">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div>
-          <span class="eyebrow">Shop This Project</span>
-          <h2 style="margin:5px 0 0; font-size:1.7rem;">Exact Supply List &amp; Measurements</h2>
-        </div>
+        <h2 style="margin:0; font-size:1.72rem;">Exact Supply List &amp; Measurements</h2>
         <span class="pill pill-terra">Total Est. {{ project.specs.budget }}</span>
       </div>
 
       <div class="supply-list">
         {% set badges = ['Essential Pick', 'Renter Favorite', 'Smart Upgrade', 'Pro Finish'] %}
         {% for item in project.supplies %}
-        {% set fallback_img = project.hero_image if (loop.index0 % 2 == 0) else (project.detail_image if project.detail_image else project.hero_image) %}
-        <div class="supply-item">
+        <div class="supply-item {{ 'has-photo' if item.image else '' }}">
+          {% if item.image %}
           <div class="supply-thumb">
-            <img src="{{ root_prefix }}{{ item.image if item.image else fallback_img }}" alt="{{ item.name }}" loading="lazy" />
-            <span class="supply-thumb-num">0{{ loop.index }}</span>
+            <img src="{{ root_prefix }}{{ item.image }}" alt="{{ item.name }}" loading="lazy" />
           </div>
+          {% else %}
+          <div class="supply-index">0{{ loop.index }}</div>
+          {% endif %}
           <div>
             <span class="pill {{ 'pill-ochre' if loop.first else 'pill-sage' }}" style="font-size:0.68rem; padding:3px 9px;">
               {{ badges[(loop.index0) % 4] }}
@@ -121,15 +119,12 @@
 
     <section id="steps" style="margin-top:34px;">
       <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
-        <div>
-          <span class="eyebrow">Weekend Tutorial</span>
-          <h2 style="font-size:1.8rem; margin:6px 0 0;">Step-by-Step Instructions</h2>
-        </div>
+        <h2 style="font-size:1.8rem; margin:0;">Step-by-Step Instructions</h2>
         <span class="pill no-print" id="step-counter">Check off steps as you go</span>
       </div>
 
       {% for step in project.steps %}
-      <div class="step-card reveal" data-step="{{ loop.index }}">
+      <div class="step-card" data-step="{{ loop.index }}">
         <input class="step-check no-print" type="checkbox" aria-label="Mark step {{ loop.index }} complete" />
         <div>
           <h3>{{ step.heading }}</h3>
@@ -139,9 +134,8 @@
       {% endfor %}
     </section>
 
-    <section id="mistakes" class="mistakes-box reveal">
-      <span class="eyebrow">Honest Trade-Offs</span>
-      <h2 style="font-size:1.45rem; margin:6px 0 0;">Common Mistakes to Avoid Before Buying</h2>
+    <section id="mistakes" class="mistakes-box">
+      <h2 style="font-size:1.45rem; margin:0;">Common Mistakes to Avoid Before Buying</h2>
       <ul>
         {% for m in project.mistakes_to_avoid %}
         <li>{{ m }}</li>
@@ -150,8 +144,7 @@
     </section>
 
     <section id="faq" style="margin:34px 0;">
-      <span class="eyebrow">Quick Answers</span>
-      <h2 style="font-size:1.6rem; margin:6px 0 12px;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.6rem; margin:0 0 12px;">Frequently Asked Questions</h2>
       {% for f in project.faqs %}
       <div class="faq-item">
         <h4>{{ f.q }}</h4>
@@ -161,11 +154,10 @@
     </section>
 
     <section style="margin-top:42px; padding-top:26px; border-top:1px solid var(--stone);">
-      <span class="eyebrow">Keep Exploring</span>
-      <h2 style="font-size:1.55rem; margin:6px 0 18px;">More Under-$50 Weekend Guides</h2>
+      <h2 style="font-size:1.55rem; margin:0 0 18px;">More Under-$50 Weekend Guides</h2>
       <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
         {% for rel in related_projects %}
-        <article class="project-card reveal">
+        <article class="project-card">
           <a class="card-media" href="{{ root_prefix }}projects/{{ rel.slug }}.html" style="aspect-ratio:4/3;">
             <img src="{{ root_prefix }}{{ rel.hero_image }}" alt="{{ rel.title }}" loading="lazy" />
             <span class="card-budget-tag">{{ rel.specs.budget }}</span>

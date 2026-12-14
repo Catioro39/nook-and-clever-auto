@@ -93,6 +93,12 @@ def generate_pins(tall: bool = False, only_slug: str | None = None) -> None:
             checklist = variant.get("checklist_items") or [
                 f"{s['name']} ({s['price']})" for s in proj.get("supplies", [])[:4]
             ]
+            problem_text = variant.get("problem_text") or (
+                proj.get("mistakes_to_avoid", ["Buying bulky organizers without measuring first."])[0][:105]
+            )
+            solution_text = variant.get("solution_text") or (
+                proj.get("why_it_works", "Use modular under-$50 renter-safe organizers built for small spaces.")[:105]
+            )
 
             html = tpl.render(
                 width=width,
@@ -105,6 +111,8 @@ def generate_pins(tall: bool = False, only_slug: str | None = None) -> None:
                 hero_uri=file_to_data_uri(hero_path),
                 detail_uri=file_to_data_uri(detail_path),
                 checklist_items=checklist[:4],
+                problem_text=problem_text,
+                solution_text=solution_text,
             )
 
             page.set_content(html, wait_until="networkidle")

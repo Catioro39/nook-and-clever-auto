@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: {{ width }}px;
+    height: {{ height }}px;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    background: #FAF7F2;
+    color: #1F1D1A;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-band {
+    padding: 46px 56px 34px;
+    background: #FAF7F2;
+    border-bottom: 3px solid #E2D7C6;
+  }
+  .top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .brand {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .pill {
+    background: {{ accent_color }};
+    color: #FAF7F2;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 9px 22px;
+    border-radius: 999px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.09;
+    letter-spacing: -0.02em;
+  }
+  .photo-mid {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-mid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .info-panel {
+    background: #FAF7F2;
+    padding: 34px 48px 36px;
+    border-top: 3px solid #1F1D1A;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .box {
+    border-radius: 16px;
+    padding: 22px 24px;
+    font-size: 22px;
+    line-height: 1.34;
+    font-weight: 600;
+  }
+  .box-bad {
+    background: #F6E6E1;
+    border: 2px solid #D99B89;
+    color: #4A1E12;
+  }
+  .box-good {
+    background: #E4EFE9;
+    border: 2px solid #7CA18E;
+    color: #163024;
+  }
+  .box-label {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .cta-bar {
+    background: #1F1D1A;
+    color: #FAF7F2;
+    border-radius: 14px;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 21px;
+    font-weight: 700;
+  }
+  .cta-bar span.hook {
+    color: #E8967B;
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+  <div class="top-band">
+    <div class="top-meta">
+      <div class="brand">{{ brand.brand_name }}</div>
+      <div class="pill">{{ variant.hook_badge }}</div>
+    </div>
+    <h1>{{ variant.headline }}</h1>
+  </div>
+  <div class="photo-mid">
+    <img src="{{ hero_uri }}" alt="" />
+  </div>
+  <div class="info-panel">
+    <div class="compare-grid">
+      <div class="box box-bad">
+        <span class="box-label">Skip This Mistake</span>
+        {{ problem_text }}
+      </div>
+      <div class="box box-good">
+        <span class="box-label">Do This Instead</span>
+        {{ solution_text }}
+      </div>
+    </div>
+    <div class="cta-bar">
+      <span>{{ brand.domain }}</span>
+      <span class="hook">{{ variant.subheadline }} &rarr;</span>
+    </div>
+  </div>
+</body>
+</html>

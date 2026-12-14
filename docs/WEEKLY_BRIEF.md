@@ -1,8 +1,8 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-14 04:19 UTC
+- **Generated:** 2026-12-14 19:07 UTC
 - **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
-- **Live Signals Scanned:** 50 across 4 active US feeds
+- **Live Signals Scanned:** 40 across 3 active US feeds
 - **Board Gaps (0 guides yet):** Seasonal Resets
 
 ## Blended Priority Queue (Live Trends + Proven Evergreen Winners)
@@ -42,7 +42,8 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Massive year-round US search volume; high conversion on bamboo shelves, woven baskets, and brass toilet-paper stands.
 
-### 8. [LIVE TREND • 55/100] I DIYed my apartment but wanted my deposit back. Here’s every renter-friendly thing I did - CNN
+### 8. [LIVE TREND • 54/100] A Couple Called Their Tiny Kitchen an “Eyesore” Until a Colorful Renovation
 - **Board:** Renter Friendly Kitchen & Bathroom Upgrades
-- **Source:** Google News: Small Space Organization
-- **Why / Signal:** I DIYed my apartment but wanted my deposit back. Here’s every renter-friendly thing I did &nbsp;&nbsp; CNN
+- **Source:** Apartment Therapy
+- **Why / Signal:** Choosing the paint color was one of the biggest challenges!
+  READ MORE...

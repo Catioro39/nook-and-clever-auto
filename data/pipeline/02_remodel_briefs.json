@@ -1,6 +1,6 @@
 {
   "agent": "Agent 2 — Remodel & Conversion Architect",
-  "generated_at_utc": "2026-12-14T04:19:43.080310+00:00",
+  "generated_at_utc": "2026-12-14T19:07:03.238413+00:00",
   "briefs_count": 4,
   "remodel_briefs": [
     {
@@ -45,7 +45,7 @@
       "pin_strategy_variants": [
         {
           "variant": 1,
-          "template": "split_collage",
+          "template": "problem_solution_infographic",
           "hook_type": "Budget + Curiosity / Result",
           "hook_badge": "RENTER-SAFE • UNDER $27",
           "suggested_headline": "5-Ingredient Natural DIY Cleaning Sprays & Amber Under $27",
@@ -120,7 +120,7 @@
         },
         {
           "variant": 2,
-          "template": "editorial_band",
+          "template": "split_collage",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
@@ -179,7 +179,7 @@
       "pin_strategy_variants": [
         {
           "variant": 1,
-          "template": "checklist_teaser",
+          "template": "split_collage",
           "hook_type": "Budget + Curiosity / Result",
           "hook_badge": "RENTER-SAFE • UNDER $29",
           "suggested_headline": "Rental Pantry Organization With Clear Turntables Under $29",
@@ -187,7 +187,7 @@
         },
         {
           "variant": 2,
-          "template": "split_collage",
+          "template": "problem_solution_infographic",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $29 Supply List for This Weekend Reset",
@@ -262,7 +262,7 @@
         },
         {
           "variant": 3,
-          "template": "split_collage",
+          "template": "checklist_teaser",
           "hook_type": "Mistake Prevention / Time Hook",
           "hook_badge": "60-MINUTE WEEKEND WIN",
           "suggested_headline": "Stop Wasting Space: Try This $32 Layout",

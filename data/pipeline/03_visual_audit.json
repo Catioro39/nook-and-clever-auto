@@ -1,6 +1,6 @@
 {
   "agent": "Agent 3 — Visual Retention & Hook Director",
-  "generated_at_utc": "2026-12-14T07:25:48.908260+00:00",
+  "generated_at_utc": "2026-12-14T19:07:27.283644+00:00",
   "total_pins_audited": 24,
   "avg_retention_ctr_score": 98.1,
   "template_distribution": {
@@ -8,9 +8,10 @@
     "editorial_band": 7,
     "bold_lower_third": 5,
     "checklist_teaser": 3,
-    "split_collage": 4
+    "split_collage": 3,
+    "problem_solution_infographic": 1
   },
-  "mirrored_to_dist_pins": 24,
+  "mirrored_to_dist_pins": 25,
   "project_audits": [
     {
       "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
@@ -309,19 +310,19 @@
           "exists_on_disk": true
         },
         {
-          "template": "split_collage",
-          "headline": "Tiny Laundry Closet? Try This $34 Layout",
+          "template": "problem_solution_infographic",
+          "headline": "Small Laundry Room Hacks: Stop Wasting That 6-Inch Gap",
           "retention_ctr_score": 100,
           "checks": {
             "has_number_or_price_anchor": true,
-            "ctr_hook_strength": 6,
+            "ctr_hook_strength": 4,
             "mobile_headline_length_ok": true,
             "unique_template_for_url": true,
             "seo_description_and_alt_ok": true
           },
           "recommendations": [],
           "variant_index": 2,
-          "pin_file": "output/pins/small-laundry-room-organization-under-35__v2_split_collage.png",
+          "pin_file": "output/pins/small-laundry-room-organization-under-35__v2_problem_solution_infographic.png",
           "exists_on_disk": true
         },
         {
