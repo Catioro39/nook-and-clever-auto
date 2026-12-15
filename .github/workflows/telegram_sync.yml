@@ -1,0 +1,36 @@
+name: Telegram Command Sync (Manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-telegram:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Process pending Telegram commands (/status, /pausar, /retomar)
+        run: python agents/telegram_control.py --sync
+
+      - name: Persist updated autopilot state
+        run: |
+          git config user.name "nook-and-clever-bot"
+          git config user.email "bot@nookandclever.local"
+          git add config/autopilot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot): sync Telegram pause/resume state"
+            git push
+          fi

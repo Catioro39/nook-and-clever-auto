@@ -36,24 +36,41 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      - name: Check Telegram autopilot commands
+        id: tg_gate
+        run: python agents/telegram_control.py --gate weekly
+
+      - name: Save Telegram autopilot state if updated
+        run: |
+          git config user.name "nook-and-clever-bot"
+          git config user.email "bot@nookandclever.local"
+          git add config/autopilot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot): sync Telegram pause/resume state"
+            git push
+          fi
+
       - name: Install Python dependencies, Chromium & FFmpeg
+        if: steps.tg_gate.outputs.should_run == 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install -r requirements.txt
           playwright install chromium --with-deps
 
       - name: Run 5-Agent Growth Crew + Gemini Content Producer
+        if: steps.tg_gate.outputs.should_run == 'true'
         run: |
           COUNT="${{ github.event.inputs.guides_count || '2' }}"
           python scripts/run_pipeline.py --produce-cloud "$COUNT" --notify-telegram
           python scripts/generate_video_pins.py
 
       - name: Deploy dist/ to Netlify Production
-        if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != ''
+        if: steps.tg_gate.outputs.should_run == 'true' && env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != ''
         run: |
           npx --yes netlify-cli@latest deploy --prod --dir=dist --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN"
 
       - name: Commit newly generated guides, photos, pins & reports
+        if: steps.tg_gate.outputs.should_run == 'true'
         run: |
           git config user.name "nook-and-clever-bot"
           git config user.email "bot@nookandclever.local"

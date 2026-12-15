@@ -34,15 +34,32 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      - name: Check Telegram autopilot commands
+        id: tg_gate
+        run: python agents/telegram_control.py --gate daily
+
+      - name: Save Telegram autopilot state if updated
+        run: |
+          git config user.name "nook-and-clever-bot"
+          git config user.email "bot@nookandclever.local"
+          git add config/autopilot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot): sync Telegram pause/resume state"
+            git push
+          fi
+
       - name: Install lightweight dependencies
+        if: steps.tg_gate.outputs.should_run == 'true'
         run: pip install requests
 
       - name: Publish 1 safe pin via Official Pinterest API v5
+        if: steps.tg_gate.outputs.should_run == 'true'
         run: |
           MAX_PINS="${{ github.event.inputs.max_pins || '1' }}"
           python agents/publisher_agent.py --mode api-publish --max-pins "$MAX_PINS"
 
       - name: Save updated anti-ban publish ledger
+        if: steps.tg_gate.outputs.should_run == 'true'
         run: |
           git config user.name "nook-and-clever-bot"
           git config user.email "bot@nookandclever.local"
