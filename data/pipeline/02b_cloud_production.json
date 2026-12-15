@@ -1,24 +1,24 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-14T05:52:04.881686+00:00",
+  "generated_at_utc": "2026-12-15T02:02:55.547655+00:00",
   "requested_count": 2,
   "produced_count": 2,
   "produced": [
     {
       "slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
-      "title": "5-Ingredient Natural DIY Cleaning Sprays in Amber Glass ($27)",
+      "title": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass ($27)",
       "board_id": "seasonal-home-resets",
       "text_model_used": "gemini-4-hydrogen",
-      "image_model_used": "fallback_library_photo",
-      "hero_image": "assets/photos/organization-detail.jpg"
+      "image_model_used": "pollinations-flux",
+      "hero_image": "assets/photos/5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil-hero.jpg"
     },
     {
       "slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
-      "title": "16 Brilliant Bathroom Storage Ideas to Steal Under $35 (Renter-Safe)",
+      "title": "16 Brilliant Bathroom Storage Ideas From Real Homes Under $35",
       "board_id": "renter-kitchen-bath",
       "text_model_used": "gemini-4-hydrogen",
-      "image_model_used": "fallback_library_photo",
-      "hero_image": "assets/photos/kitchen-hero.jpg"
+      "image_model_used": "pollinations-flux",
+      "hero_image": "assets/photos/16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom-hero.jpg"
     }
   ],
   "skipped": []

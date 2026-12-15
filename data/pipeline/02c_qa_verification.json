@@ -1,75 +1,50 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2026-12-14T19:24:26.503192+00:00",
-  "vision_enabled": false,
-  "total_checked": 8,
-  "approved": 8,
+  "generated_at_utc": "2026-12-15T02:07:29.027314+00:00",
+  "vision_enabled": true,
+  "total_checked": 2,
+  "approved": 0,
   "auto_healed_photos": 0,
-  "quarantined": 0,
+  "quarantined": 2,
   "checks": [
     {
-      "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
+      "slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
       "deterministic_ok": true,
       "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
+      "vision_checked": true,
+      "verdict": "REJECT",
+      "reason": "The photo has a pollinations.ai watermark and warped fixtures, while the guide contradicts its no-drill promise with screw-in hooks.",
+      "vision_model": "gemini-4-hydrogen",
+      "vision_scores": {
+        "photo_matches_topic": 58,
+        "article_makes_sense": 42,
+        "visual_quality": 32,
+        "has_artifacts": true
+      }
     },
     {
-      "slug": "cool-blue-limewash-reading-nook-makeover",
+      "slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
       "deterministic_ok": true,
       "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
-    },
-    {
-      "slug": "diy-textured-plaster-wall-art-under-25",
-      "deterministic_ok": true,
-      "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
-    },
-    {
-      "slug": "ikea-cabinet-neo-deco-fluted-flip",
-      "deterministic_ok": true,
-      "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
-    },
-    {
-      "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
-      "deterministic_ok": true,
-      "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
-    },
-    {
-      "slug": "small-laundry-room-organization-under-35",
-      "deterministic_ok": true,
-      "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
-    },
-    {
-      "slug": "tiny-entryway-drop-zone-weekend-diy",
-      "deterministic_ok": true,
-      "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
-    },
-    {
-      "slug": "under-sink-bathroom-organization-hacks",
-      "deterministic_ok": true,
-      "deterministic_issues": [],
-      "vision_checked": false,
-      "verdict": "APPROVE",
-      "reason": "Passed deterministic editorial & image integrity checks."
+      "vision_checked": true,
+      "verdict": "REJECT",
+      "reason": "Photo still mismatched after regeneration: The image displays two cosmetic mist bottles with blank wraps rather than the three trigger-spray cleaning bottles specified.",
+      "vision_model": "gemini-3.8-flash",
+      "vision_scores": {
+        "photo_matches_topic": 35,
+        "article_makes_sense": 68,
+        "visual_quality": 38,
+        "has_artifacts": true
+      },
+      "rechecked_after_photo_fix": {
+        "photo_matches_topic": 58,
+        "article_makes_sense": 67,
+        "visual_quality": 46,
+        "has_garbled_text_or_artifacts": false,
+        "verdict": "REGENERATE_PHOTO",
+        "reason": "The image displays two cosmetic mist bottles with blank wraps rather than the three trigger-spray cleaning bottles specified.",
+        "corrected_photo_prompt": "Eye-level 35mm photograph of three 16 oz amber glass spray bottles with black trigger sprayers neatly lined up on a neutral kitchen counter beside folded waffle cloths, natural bright daylight."
+      }
     }
   ]
 }
