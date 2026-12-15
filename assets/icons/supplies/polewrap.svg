@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 74" width="74" height="74" fill="none">
+  <rect width="74" height="74" rx="10" fill="#FAF7F2"/>
+  <g stroke="#1F1D1A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="17" y="15" width="40" height="36" rx="2"/><line x1="24" y1="15" x2="24" y2="51"/><line x1="31" y1="15" x2="31" y2="51" stroke="#A6472B"/><line x1="38" y1="15" x2="38" y2="51"/><line x1="45" y1="15" x2="45" y2="51" stroke="#A6472B"/><line x1="52" y1="15" x2="52" y2="51"/>
+  </g>
+  <text x="37" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#86361F" letter-spacing="0.4">FLUTED</text>
+</svg>

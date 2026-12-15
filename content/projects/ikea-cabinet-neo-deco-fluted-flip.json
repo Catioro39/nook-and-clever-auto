@@ -14,8 +14,8 @@
     "budget": "$46",
     "time": "2.5 Hours",
     "difficulty": "Beginner–Intermediate",
-    "renter_friendly": "Freestanding Furniture",
-    "space_needed": "Any 31–48 inch cabinet"
+    "renter_friendly": "Freestanding",
+    "space_needed": "31–48 in wide cabinet"
   },
   "intro": [
     "Custom fluted oak sideboards are selling for $900 to $1,800 right now as Neo-Deco craftsmanship replaces flat white laminate. The good news: you can get the exact architectural texture on a basic IKEA Ivar cabinet—or any flat-front thrift store console—for under $50 in supplies.",
@@ -32,7 +32,7 @@
     },
     {
       "name": "Brushed Brass Half-Moon Cabinet Pulls (Set of 2)",
-      "price": "$12",
+      "price": "$16",
       "why": "Creates a cohesive circular Neo-Deco medallion when mounted side-by-side across double doors.",
       "amazon_query": "brushed brass half moon cabinet pulls modern pair",
       "amazon_url": ""
@@ -115,7 +115,7 @@
       "subheadline": "Exact materials & costs to flip any flat-front cabinet",
       "checklist_items": [
         "Flexible oak pole wrap roll ($24)",
-        "Brushed brass half-moon pulls ($12)",
+        "Brushed brass half-moon pulls ($16)",
         "Heavy-duty grab adhesive ($6)",
         "Matte non-yellowing sealer ($9)"
       ],

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ root_prefix }}assets/css/style.css?v={{ css_version | default('2') }}" />
+  <link rel="stylesheet" href="{{ root_prefix }}assets/css/style.css?v={{ css_version | default('3') }}" />
   {% block head_extra %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -37,11 +37,21 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="{{ root_prefix }}boards/laundry-organization.html" class="{% if active_nav == 'laundry-organization' %}active{% endif %}"{% if active_nav == 'laundry-organization' %} aria-current="page"{% endif %}>Laundry &amp; Utility</a>
-        <a href="{{ root_prefix }}boards/renter-kitchen-bath.html" class="{% if active_nav == 'renter-kitchen-bath' %}active{% endif %}"{% if active_nav == 'renter-kitchen-bath' %} aria-current="page"{% endif %}>Renter Upgrades</a>
-        <a href="{{ root_prefix }}boards/micro-makeovers.html" class="{% if active_nav == 'micro-makeovers' %}active{% endif %}"{% if active_nav == 'micro-makeovers' %} aria-current="page"{% endif %}>Micro-Makeovers</a>
-        <a href="{{ root_prefix }}boards/furniture-flips.html" class="{% if active_nav == 'furniture-flips' %}active{% endif %}"{% if active_nav == 'furniture-flips' %} aria-current="page"{% endif %}>Furniture Flips</a>
+        <div class="nav-dropdown" id="guides-dropdown">
+          <button type="button" class="nav-dropdown-btn{% if active_nav in active_boards|map(attribute='slug')|list %} active{% endif %}" id="guides-menu-btn" aria-expanded="false" aria-controls="guides-menu-panel">
+            Guides <span aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-panel" id="guides-menu-panel" hidden>
+            {% for b in active_boards %}
+            <a href="{{ root_prefix }}boards/{{ b.slug }}.html" class="{% if active_nav == b.slug %}active{% endif %}"{% if active_nav == b.slug %} aria-current="page"{% endif %}>
+              <span>{{ b.short_label }}</span>
+              <span class="nav-count">{{ board_counts[b.id] }}</span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
         <a href="{{ root_prefix }}boards/amazon-home-finds.html" class="{% if active_nav == 'amazon-home-finds' %}active{% endif %}"{% if active_nav == 'amazon-home-finds' %} aria-current="page"{% endif %}>Under $30 Finds</a>
+        <a href="{{ root_prefix }}boards/renter-kitchen-bath.html" class="{% if active_nav == 'renter-kitchen-bath' %}active{% endif %}"{% if active_nav == 'renter-kitchen-bath' %} aria-current="page"{% endif %}>Renter Upgrades</a>
         <a class="nav-pill{% if active_nav == 'about' %} active{% endif %}" href="{{ root_prefix }}about.html"{% if active_nav == 'about' %} aria-current="page"{% endif %}>About</a>
       </nav>
       <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
@@ -49,14 +59,9 @@
       </button>
     </div>
     <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
-      <a href="{{ root_prefix }}boards/laundry-organization.html" class="{% if active_nav == 'laundry-organization' %}active{% endif %}"{% if active_nav == 'laundry-organization' %} aria-current="page"{% endif %}>Laundry &amp; Utility</a>
-      <a href="{{ root_prefix }}boards/renter-kitchen-bath.html" class="{% if active_nav == 'renter-kitchen-bath' %}active{% endif %}"{% if active_nav == 'renter-kitchen-bath' %} aria-current="page"{% endif %}>Renter Upgrades</a>
-      <a href="{{ root_prefix }}boards/micro-makeovers.html" class="{% if active_nav == 'micro-makeovers' %}active{% endif %}"{% if active_nav == 'micro-makeovers' %} aria-current="page"{% endif %}>Micro-Makeovers</a>
-      <a href="{{ root_prefix }}boards/furniture-flips.html" class="{% if active_nav == 'furniture-flips' %}active{% endif %}"{% if active_nav == 'furniture-flips' %} aria-current="page"{% endif %}>Furniture Flips</a>
-      <a href="{{ root_prefix }}boards/amazon-home-finds.html" class="{% if active_nav == 'amazon-home-finds' %}active{% endif %}"{% if active_nav == 'amazon-home-finds' %} aria-current="page"{% endif %}>Under $30 Finds</a>
-      <a href="{{ root_prefix }}boards/entryway-closets.html" class="{% if active_nav == 'entryway-closets' %}active{% endif %}"{% if active_nav == 'entryway-closets' %} aria-current="page"{% endif %}>Entryway &amp; Closets</a>
-      <a href="{{ root_prefix }}boards/wall-art-decor.html" class="{% if active_nav == 'wall-art-decor' %}active{% endif %}"{% if active_nav == 'wall-art-decor' %} aria-current="page"{% endif %}>Wall Art &amp; Crafts</a>
-      <a href="{{ root_prefix }}boards/seasonal-resets.html" class="{% if active_nav == 'seasonal-resets' %}active{% endif %}"{% if active_nav == 'seasonal-resets' %} aria-current="page"{% endif %}>Seasonal Resets</a>
+      {% for b in active_boards %}
+      <a href="{{ root_prefix }}boards/{{ b.slug }}.html" class="{% if active_nav == b.slug %}active{% endif %}"{% if active_nav == b.slug %} aria-current="page"{% endif %}>{{ b.short_label }}</a>
+      {% endfor %}
       <a href="{{ root_prefix }}about.html" class="{% if active_nav == 'about' %}active{% endif %}"{% if active_nav == 'about' %} aria-current="page"{% endif %}>About {{ brand.brand_name }}</a>
     </nav>
   </header>
@@ -78,7 +83,7 @@
         <div>
           <p class="footer-heading">Explore Guides</p>
           <ul class="footer-links">
-            {% for b in boards %}
+            {% for b in active_boards %}
             <li><a href="{{ root_prefix }}boards/{{ b.slug }}.html">{{ b.short_label }}</a></li>
             {% endfor %}
           </ul>
@@ -107,6 +112,9 @@
       var drawer = document.getElementById('mobile-nav');
       var label = menuBtn ? menuBtn.querySelector('.menu-btn-label') : null;
 
+      var guidesBtn = document.getElementById('guides-menu-btn');
+      var guidesPanel = document.getElementById('guides-menu-panel');
+
       function setMenu(open) {
         if (!menuBtn || !drawer) return;
         drawer.classList.toggle('open', open);
@@ -114,22 +122,46 @@
         if (label) label.innerHTML = open ? 'Close &#10005;' : 'Menu &#9776;';
       }
 
+      function setGuides(open) {
+        if (!guidesBtn || !guidesPanel) return;
+        guidesPanel.hidden = !open;
+        guidesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
       if (menuBtn && drawer) {
         menuBtn.addEventListener('click', function () {
           setMenu(!drawer.classList.contains('open'));
         });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && drawer.classList.contains('open')) {
-            setMenu(false);
-            menuBtn.focus();
-          }
-        });
-        document.addEventListener('click', function (e) {
-          if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
-            setMenu(false);
-          }
+      }
+
+      if (guidesBtn && guidesPanel) {
+        guidesBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setGuides(guidesPanel.hidden);
         });
       }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (drawer && drawer.classList.contains('open')) {
+            setMenu(false);
+            if (menuBtn) menuBtn.focus();
+          }
+          if (guidesPanel && !guidesPanel.hidden) {
+            setGuides(false);
+            if (guidesBtn) guidesBtn.focus();
+          }
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (drawer && drawer.classList.contains('open') && header && !header.contains(e.target)) {
+          setMenu(false);
+        }
+        if (guidesPanel && !guidesPanel.hidden && guidesBtn && !guidesPanel.contains(e.target) && !guidesBtn.contains(e.target)) {
+          setGuides(false);
+        }
+      });
 
       var bar = document.getElementById('read-progress');
       if (bar) {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 74" width="74" height="74" fill="none">
+  <rect width="74" height="74" rx="10" fill="#FAF7F2"/>
+  <g stroke="#1F1D1A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="21" y="30" width="32" height="20" rx="1.5"/><path d="M27 30 V19 C27 15 47 15 47 19 V30"/><line x1="26" y1="41" x2="26" y2="50" stroke="#A6472B"/><line x1="33" y1="41" x2="33" y2="50" stroke="#A6472B"/><line x1="41" y1="41" x2="41" y2="50" stroke="#A6472B"/><line x1="48" y1="41" x2="48" y2="50" stroke="#A6472B"/>
+  </g>
+  <text x="37" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#86361F" letter-spacing="0.4">4" BRUSH</text>
+</svg>

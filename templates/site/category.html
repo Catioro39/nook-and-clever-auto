@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_card.html" import project_card %}
 {% block content %}
 <section class="section">
   <div class="container">
@@ -12,39 +13,28 @@
       <h1 style="font-size:clamp(1.8rem, 3.2vw, 2.6rem); margin:0 0 12px;">{{ board.name }}</h1>
       <p style="color:var(--muted); max-width:64ch; margin:0 0 16px;">{{ board.description }}</p>
       <div class="category-meta-row">
+        <span class="pill" style="background:{{ board.accent_color }}; color:#FFF;">{{ board.short_label }}</span>
         <span class="pill pill-sage">{{ board_projects|length }} {{ 'guide' if board_projects|length == 1 else 'guides' }}</span>
-        <span class="pill">Curated Renter Guides</span>
+        <span class="pill">Under-$50 Renter Guides</span>
       </div>
     </div>
 
     {% if board_projects %}
     <div class="card-grid">
       {% for p in board_projects %}
-      <article class="project-card">
-        <a class="card-media" href="{{ root_prefix }}projects/{{ p.slug }}.html">
-          <img src="{{ root_prefix }}{{ p.hero_image }}" alt="{{ p.title }}" loading="lazy" />
-          <span class="card-budget-tag">{{ p.specs.budget }} &bull; {{ p.specs.time }}</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span>{{ board_map[p.board_id].short_label }}</span>
-            <span>{{ p.specs.renter_friendly }}</span>
-          </div>
-          <h2><a href="{{ root_prefix }}projects/{{ p.slug }}.html">{{ p.short_title }}</a></h2>
-          <p>{{ p.meta_description }}</p>
-          <div class="card-footer">
-            <span>{{ p.supplies|length }} supplies</span>
-            <a class="card-cta" href="{{ root_prefix }}projects/{{ p.slug }}.html">Open Guide &rarr;</a>
-          </div>
-        </div>
-      </article>
+      {{ project_card(p, board_map, root_prefix, 'h2') }}
       {% endfor %}
     </div>
     {% else %}
     <div class="empty-filter-box">
       <h2>New Guides Coming This Sunday</h2>
-      <p>We publish fresh weekend tutorials to this collection weekly based on seasonal small-space trends.</p>
-      <a class="btn btn-primary" href="{{ root_prefix }}index.html">Explore All Published Guides</a>
+      <p>We publish fresh weekend tutorials to this collection weekly. Meanwhile, explore our most popular active categories:</p>
+      <div class="btn-row" style="justify-content:center;">
+        {% for fb in fallback_boards %}
+        <a class="btn btn-outline" href="{{ root_prefix }}boards/{{ fb.slug }}.html">{{ fb.short_label }} ({{ board_counts[fb.id] }})</a>
+        {% endfor %}
+        <a class="btn btn-primary" href="{{ root_prefix }}index.html">Explore All Guides</a>
+      </div>
     </div>
     {% endif %}
   </div>

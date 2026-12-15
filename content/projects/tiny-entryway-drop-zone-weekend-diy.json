@@ -14,7 +14,7 @@
     "budget": "$42",
     "time": "1 Hour",
     "difficulty": "Beginner",
-    "renter_friendly": "2 Small Screws or Adhesive",
+    "renter_friendly": "2 Screws / Tape",
     "space_needed": "32 in wide × 10 in deep"
   },
   "intro": [
@@ -32,7 +32,7 @@
     },
     {
       "name": "Slim 10-Inch Narrow Slatted Wood Shoe Bench (28-Inch Wide)",
-      "price": "$29",
+      "price": "$25",
       "why": "Shallow enough not to block door swing while storing 6 pairs of daily shoes neatly off the floor.",
       "amazon_query": "narrow 10 inch deep bamboo wood entryway shoe bench",
       "amazon_url": ""

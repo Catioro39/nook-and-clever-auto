@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 74" width="74" height="74" fill="none">
+  <rect width="74" height="74" rx="10" fill="#FAF7F2"/>
+  <g stroke="#1F1D1A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 24 H58 L54 50 H20 Z"/><line x1="27" y1="24" x2="29" y2="50"/><line x1="37" y1="24" x2="37" y2="50"/><line x1="47" y1="24" x2="45" y2="50"/><rect x="30" y="31" width="14" height="8" rx="1.5" fill="#FAF7F2" stroke="#A6472B"/>
+  </g>
+  <text x="37" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#86361F" letter-spacing="0.4">WOVEN</text>
+</svg>

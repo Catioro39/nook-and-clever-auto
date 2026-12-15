@@ -1,13 +1,14 @@
 {% extends "base.html" %}
+{% from "_card.html" import project_card %}
 {% block content %}
 <section class="hero">
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy hero-enter">
         <div class="hero-meta-line">
-          <span>{{ board_map[featured.board_id].short_label }}</span>
+          <span>Featured Guide</span>
           <span aria-hidden="true">&bull;</span>
-          <span>{{ featured.specs.budget }} Core Kit</span>
+          <span>{{ featured.specs.budget }}</span>
           <span aria-hidden="true">&bull;</span>
           <span>{{ featured.specs.time }}</span>
         </div>
@@ -15,7 +16,7 @@
         <p>{{ featured.meta_description }}</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="projects/{{ featured.slug }}.html">Read Guide &amp; Supplies &rarr;</a>
-          <a class="btn btn-outline" href="#all-guides">Browse All Projects</a>
+          <a class="btn btn-outline" href="#all-guides">Browse All {{ projects|length }} Guides</a>
         </div>
       </div>
       <a class="hero-media hero-enter-delay" href="projects/{{ featured.slug }}.html">
@@ -33,66 +34,48 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <h2 id="guides-heading">More Weekend Guides</h2>
-        <p class="section-sub" id="guides-count" aria-live="polite">Showing {{ projects|length - 1 }} guides below (plus featured guide above)</p>
+        <h2 id="guides-heading">Weekend Projects Worth Your Saturday</h2>
+        <p class="section-sub" id="guides-count" aria-live="polite">Showing all {{ projects|length }} weekend guides</p>
       </div>
       <div class="guides-tools">
-        <label class="sr-only" for="guide-search">Search DIY guides</label>
-        <input id="guide-search" class="search-input" type="search" placeholder="Search guides (e.g., sink, laundry, IKEA)..." autocomplete="off" />
-        <span class="pill pill-terra">Every core kit under $50</span>
+        <div class="search-wrap">
+          <label class="sr-only" for="guide-search">Search DIY guides</label>
+          <input id="guide-search" class="search-input" type="search" placeholder="Search sink, laundry, IKEA..." autocomplete="off" />
+          <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <span class="pill pill-terra">Every guide under $50</span>
       </div>
     </div>
 
     <div class="board-chips-wrap">
       <div class="board-chips" role="group" aria-label="Filter guides by category">
         <button type="button" class="board-chip active" data-filter="all" aria-pressed="true">All Guides ({{ projects|length }})</button>
-        {% for b in boards %}
-        <button type="button" class="board-chip" data-filter="{{ b.id }}" aria-pressed="false">{{ b.short_label }}</button>
+        {% for b in active_boards %}
+        <button type="button" class="board-chip" data-filter="{{ b.id }}" aria-pressed="false">{{ b.short_label }} ({{ board_counts[b.id] }})</button>
         {% endfor %}
       </div>
     </div>
 
-    <div class="card-grid" id="guides-grid">
+    <div class="card-grid card-grid-4" id="guides-grid">
       {% for p in projects %}
-      <article class="project-card{% if p.slug == featured.slug %} is-featured-dup{% endif %}"
-        data-board="{{ p.board_id }}"
-        data-secondary-board="{{ p.secondary_board_id | default('') }}"
-        data-featured="{{ 'true' if p.slug == featured.slug else 'false' }}"
-        data-search="{{ (p.title ~ ' ' ~ p.short_title ~ ' ' ~ p.meta_description ~ ' ' ~ board_map[p.board_id].short_label) | lower }}">
-        <a class="card-media" href="projects/{{ p.slug }}.html">
-          <img src="{{ p.hero_image }}" alt="{{ p.title }}" loading="lazy" />
-          <span class="card-budget-tag">{{ p.specs.budget }} &bull; {{ p.specs.time }}</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <a class="card-board-link" href="boards/{{ board_map[p.board_id].slug }}.html">{{ board_map[p.board_id].short_label }}</a>
-            <span>{{ p.specs.renter_friendly }}</span>
-          </div>
-          <h3><a href="projects/{{ p.slug }}.html">{{ p.short_title }}</a></h3>
-          <p>{{ p.meta_description }}</p>
-          <div class="card-footer">
-            <span>{{ p.supplies|length }} supplies linked</span>
-            <a class="card-cta" href="projects/{{ p.slug }}.html">Open Guide &rarr;</a>
-          </div>
-        </div>
-      </article>
+      {{ project_card(p, board_map, '', 'h3', p.slug == featured.slug) }}
       {% endfor %}
     </div>
 
     <div id="guides-empty" class="empty-filter-box" hidden>
-      <h3>No guides match that filter yet</h3>
-      <p>Try clearing your search or switching back to all weekend guides.</p>
+      <h3 id="empty-title">No guides match that filter</h3>
+      <p id="empty-body">Try clearing your search or switching back to all weekend guides.</p>
       <button type="button" class="btn btn-outline" id="reset-filters-btn">Show All Guides</button>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="manifesto-band">
   <div class="container">
     <div class="manifesto">
       <div>
         <h2 style="font-size:clamp(1.6rem, 2.6vw, 2.2rem); margin:0 0 14px;">Real Measurements. Honest Budgets. Zero Deposit Regret.</h2>
-        <p style="color:var(--muted); margin:0; max-width:54ch;">
+        <p style="color:var(--muted); margin:0; max-width:56ch;">
           Too many home DIY tutorials skip the awkward details—like P-trap sink clearance, landlord drywall paint, or baseboard trim that blocks rolling carts. Every guide on {{ brand.brand_name }} gives you exact inches, honest mistakes to avoid, and direct links to supplies that fit small American homes.
         </p>
       </div>
@@ -125,34 +108,48 @@
     var chips = document.querySelectorAll('.board-chip[data-filter]');
     var cards = document.querySelectorAll('#guides-grid .project-card');
     var search = document.getElementById('guide-search');
+    var clearBtn = document.getElementById('search-clear');
     var countEl = document.getElementById('guides-count');
     var emptyEl = document.getElementById('guides-empty');
+    var emptyTitle = document.getElementById('empty-title');
+    var emptyBody = document.getElementById('empty-body');
     var resetBtn = document.getElementById('reset-filters-btn');
     var activeBoard = 'all';
 
     function applyFilters() {
-      var q = (search ? search.value : '').trim().toLowerCase();
-      var isDefault = activeBoard === 'all' && !q;
+      var rawQ = search ? search.value : '';
+      var q = rawQ.trim().toLowerCase();
+      if (clearBtn) clearBtn.hidden = rawQ.length === 0;
       var shown = 0;
 
       cards.forEach(function (card) {
-        var isFeat = card.getAttribute('data-featured') === 'true';
         var b1 = card.getAttribute('data-board') || '';
         var b2 = card.getAttribute('data-secondary-board') || '';
         var hay = card.getAttribute('data-search') || '';
 
         var matchBoard = activeBoard === 'all' || b1 === activeBoard || b2 === activeBoard;
         var matchQuery = !q || hay.indexOf(q) !== -1;
-        var visible = matchBoard && matchQuery && !(isDefault && isFeat);
+        var visible = matchBoard && matchQuery;
 
         card.hidden = !visible;
         if (visible) shown++;
       });
 
-      if (emptyEl) emptyEl.hidden = shown > 0;
+      if (emptyEl) {
+        emptyEl.hidden = shown > 0;
+        if (shown === 0 && emptyTitle && emptyBody) {
+          if (q) {
+            emptyTitle.textContent = 'No guides match "' + rawQ.trim() + '"';
+            emptyBody.textContent = 'Try a broader keyword like sink, laundry, IKEA, or plaster, or reset all filters.';
+          } else {
+            emptyTitle.textContent = 'No guides in this category yet';
+            emptyBody.textContent = 'Switch back to all weekend guides to browse every published makeover.';
+          }
+        }
+      }
       if (countEl) {
-        if (isDefault) {
-          countEl.textContent = 'Showing ' + shown + ' guides below (plus featured guide above)';
+        if (activeBoard === 'all' && !q) {
+          countEl.textContent = 'Showing all ' + shown + ' weekend guides';
         } else {
           countEl.textContent = shown + (shown === 1 ? ' matching guide' : ' matching guides');
         }
@@ -171,8 +168,12 @@
       });
     });
 
-    if (search) {
-      search.addEventListener('input', applyFilters);
+    if (search) search.addEventListener('input', applyFilters);
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (search) { search.value = ''; search.focus(); }
+        applyFilters();
+      });
     }
 
     if (resetBtn) {

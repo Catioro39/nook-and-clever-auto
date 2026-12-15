@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=dc98224f" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=cd8222f1" />
   
 </head>
 <body class="">
@@ -37,11 +37,51 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="../boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
-        <a href="../boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
-        <a href="../boards/micro-makeovers.html" class="">Micro-Makeovers</a>
-        <a href="../boards/furniture-flips.html" class="">Furniture Flips</a>
+        <div class="nav-dropdown" id="guides-dropdown">
+          <button type="button" class="nav-dropdown-btn active" id="guides-menu-btn" aria-expanded="false" aria-controls="guides-menu-panel">
+            Guides <span aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-panel" id="guides-menu-panel" hidden>
+            
+            <a href="../boards/laundry-organization.html" class="">
+              <span>Laundry &amp; Utility</span>
+              <span class="nav-count">1</span>
+            </a>
+            
+            <a href="../boards/renter-kitchen-bath.html" class="">
+              <span>Renter Upgrades</span>
+              <span class="nav-count">4</span>
+            </a>
+            
+            <a href="../boards/micro-makeovers.html" class="">
+              <span>Micro-Makeovers</span>
+              <span class="nav-count">3</span>
+            </a>
+            
+            <a href="../boards/furniture-flips.html" class="">
+              <span>Furniture Flips</span>
+              <span class="nav-count">1</span>
+            </a>
+            
+            <a href="../boards/entryway-closets.html" class="">
+              <span>Entryway &amp; Closets</span>
+              <span class="nav-count">1</span>
+            </a>
+            
+            <a href="../boards/wall-art-decor.html" class="active" aria-current="page">
+              <span>Wall Art &amp; Crafts</span>
+              <span class="nav-count">2</span>
+            </a>
+            
+            <a href="../boards/amazon-home-finds.html" class="">
+              <span>Under $30 Finds</span>
+              <span class="nav-count">4</span>
+            </a>
+            
+          </div>
+        </div>
         <a href="../boards/amazon-home-finds.html" class="">Under $30 Finds</a>
+        <a href="../boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
         <a class="nav-pill" href="../about.html">About</a>
       </nav>
       <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
@@ -49,14 +89,21 @@
       </button>
     </div>
     <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
+      
       <a href="../boards/laundry-organization.html" class="">Laundry &amp; Utility</a>
+      
       <a href="../boards/renter-kitchen-bath.html" class="">Renter Upgrades</a>
+      
       <a href="../boards/micro-makeovers.html" class="">Micro-Makeovers</a>
+      
       <a href="../boards/furniture-flips.html" class="">Furniture Flips</a>
-      <a href="../boards/amazon-home-finds.html" class="">Under $30 Finds</a>
+      
       <a href="../boards/entryway-closets.html" class="">Entryway &amp; Closets</a>
+      
       <a href="../boards/wall-art-decor.html" class="active" aria-current="page">Wall Art &amp; Crafts</a>
-      <a href="../boards/seasonal-resets.html" class="">Seasonal Resets</a>
+      
+      <a href="../boards/amazon-home-finds.html" class="">Under $30 Finds</a>
+      
       <a href="../about.html" class="">About Nook &amp; Clever</a>
     </nav>
   </header>
@@ -75,51 +122,64 @@
       <h1 style="font-size:clamp(1.8rem, 3.2vw, 2.6rem); margin:0 0 12px;">Budget DIY Wall Art, Plaster &amp; Upcycled Decor</h1>
       <p style="color:var(--muted); max-width:64ch; margin:0 0 16px;">Easy DIY textured plaster art, framed vintage ephemera, woven natural fiber wall hangings, and budget gallery wall tutorials that make blank rental walls look designer-curated.</p>
       <div class="category-meta-row">
+        <span class="pill" style="background:#A6472B; color:#FFF;">Wall Art &amp; Crafts</span>
         <span class="pill pill-sage">2 guides</span>
-        <span class="pill">Curated Renter Guides</span>
+        <span class="pill">Under-$50 Renter Guides</span>
       </div>
     </div>
 
     
     <div class="card-grid">
       
-      <article class="project-card">
-        <a class="card-media" href="../projects/diy-textured-plaster-wall-art-under-25.html">
-          <img src="../assets/photos/plaster-art-hero.jpg" alt="DIY Textured Plaster Wall Art for $22 (Looks Like a $280 Gallery Piece)" loading="lazy" />
-          <span class="card-budget-tag">$22 &bull; 1 Hour (+ Overnight Dry)</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span>Wall Art &amp; Crafts</span>
-            <span>Hangs with Command Strips</span>
-          </div>
-          <h2><a href="../projects/diy-textured-plaster-wall-art-under-25.html">DIY Plaster Wall Art ($22)</a></h2>
-          <p>Make minimalist organic textured plaster wall art using $7 joint compound, a notched trowel, and a thrifted canvas—complete supply list and frame hack under $25.</p>
-          <div class="card-footer">
-            <span>4 supplies</span>
-            <a class="card-cta" href="../projects/diy-textured-plaster-wall-art-under-25.html">Open Guide &rarr;</a>
-          </div>
-        </div>
-      </article>
       
-      <article class="project-card">
-        <a class="card-media" href="../projects/cool-blue-limewash-reading-nook-makeover.html">
-          <img src="../assets/photos/cool-blue-nook-hero.jpg" alt="Cool Blue Limewash Reading Nook: The $38 Micro-Makeover Trending Everywhere" loading="lazy" />
-          <span class="card-budget-tag">$38 &bull; 2 Hours</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span>Micro-Makeovers</span>
-            <span>Easy 1-Coat Repaint</span>
-          </div>
-          <h2><a href="../projects/cool-blue-limewash-reading-nook-makeover.html">Cool Blue Limewash Nook ($38)</a></h2>
-          <p>Tap into the 2026 Cool Blue sanctuary trend with a 2-hour DIY faux-limewash reading nook accent wall for $38—no specialty plaster tools needed.</p>
-          <div class="card-footer">
-            <span>4 supplies</span>
-            <a class="card-cta" href="../projects/cool-blue-limewash-reading-nook-makeover.html">Open Guide &rarr;</a>
-          </div>
-        </div>
-      </article>
+<article class="project-card"
+  data-board="budget-wall-art-decor"
+  data-secondary-board="weekend-micro-makeovers"
+  data-featured="false"
+  data-search="diy textured plaster wall art for $22 (looks like a $280 gallery piece) diy plaster wall art ($22) make minimalist organic textured plaster wall art using $7 joint compound, a notched trowel, and a thrifted canvas—complete supply list and frame hack under $25. wall art &amp; crafts">
+  <a class="card-media" href="../projects/diy-textured-plaster-wall-art-under-25.html">
+    <img src="../assets/photos/plaster-art-hero.jpg" alt="DIY Textured Plaster Wall Art for $22 (Looks Like a $280 Gallery Piece)" loading="lazy" />
+    <span class="card-budget-tag">$22 &bull; 1 Hour (+ Overnight Dry)</span>
+  </a>
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="card-board-link" href="../boards/wall-art-decor.html">Wall Art &amp; Crafts</a>
+      <span class="card-rf">Command Strips</span>
+    </div>
+    <h2><a class="card-title-link" href="../projects/diy-textured-plaster-wall-art-under-25.html">DIY Plaster Wall Art ($22)</a></h2>
+    <p>Make minimalist organic textured plaster wall art using $7 joint compound, a notched trowel, and a thrifted canvas—complete supply list and frame hack under $25.</p>
+    <div class="card-footer">
+      <span>4 supplies linked</span>
+      <a class="card-cta" href="../projects/diy-textured-plaster-wall-art-under-25.html">Open Guide &rarr;</a>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="project-card"
+  data-board="weekend-micro-makeovers"
+  data-secondary-board="budget-wall-art-decor"
+  data-featured="false"
+  data-search="cool blue limewash reading nook: the $38 micro-makeover trending everywhere cool blue limewash nook ($38) tap into the 2026 cool blue sanctuary trend with a 2-hour diy faux-limewash reading nook accent wall for $38—no specialty plaster tools needed. micro-makeovers">
+  <a class="card-media" href="../projects/cool-blue-limewash-reading-nook-makeover.html">
+    <img src="../assets/photos/cool-blue-nook-hero.jpg" alt="Cool Blue Limewash Reading Nook: The $38 Micro-Makeover Trending Everywhere" loading="lazy" />
+    <span class="card-budget-tag">$38 &bull; 2 Hours</span>
+  </a>
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="card-board-link" href="../boards/micro-makeovers.html">Micro-Makeovers</a>
+      <span class="card-rf">1-Coat Repaint</span>
+    </div>
+    <h2><a class="card-title-link" href="../projects/cool-blue-limewash-reading-nook-makeover.html">Cool Blue Limewash Nook ($38)</a></h2>
+    <p>Tap into the 2026 Cool Blue sanctuary trend with a 2-hour DIY faux-limewash reading nook accent wall for $38—no specialty plaster tools needed.</p>
+    <div class="card-footer">
+      <span>4 supplies linked</span>
+      <a class="card-cta" href="../projects/cool-blue-limewash-reading-nook-makeover.html">Open Guide &rarr;</a>
+    </div>
+  </div>
+</article>
+
       
     </div>
     
@@ -156,8 +216,6 @@
             
             <li><a href="../boards/amazon-home-finds.html">Under $30 Finds</a></li>
             
-            <li><a href="../boards/seasonal-resets.html">Seasonal Resets</a></li>
-            
           </ul>
         </div>
         <div>
@@ -184,6 +242,9 @@
       var drawer = document.getElementById('mobile-nav');
       var label = menuBtn ? menuBtn.querySelector('.menu-btn-label') : null;
 
+      var guidesBtn = document.getElementById('guides-menu-btn');
+      var guidesPanel = document.getElementById('guides-menu-panel');
+
       function setMenu(open) {
         if (!menuBtn || !drawer) return;
         drawer.classList.toggle('open', open);
@@ -191,22 +252,46 @@
         if (label) label.innerHTML = open ? 'Close &#10005;' : 'Menu &#9776;';
       }
 
+      function setGuides(open) {
+        if (!guidesBtn || !guidesPanel) return;
+        guidesPanel.hidden = !open;
+        guidesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
       if (menuBtn && drawer) {
         menuBtn.addEventListener('click', function () {
           setMenu(!drawer.classList.contains('open'));
         });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && drawer.classList.contains('open')) {
-            setMenu(false);
-            menuBtn.focus();
-          }
-        });
-        document.addEventListener('click', function (e) {
-          if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
-            setMenu(false);
-          }
+      }
+
+      if (guidesBtn && guidesPanel) {
+        guidesBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setGuides(guidesPanel.hidden);
         });
       }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (drawer && drawer.classList.contains('open')) {
+            setMenu(false);
+            if (menuBtn) menuBtn.focus();
+          }
+          if (guidesPanel && !guidesPanel.hidden) {
+            setGuides(false);
+            if (guidesBtn) guidesBtn.focus();
+          }
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (drawer && drawer.classList.contains('open') && header && !header.contains(e.target)) {
+          setMenu(false);
+        }
+        if (guidesPanel && !guidesPanel.hidden && guidesBtn && !guidesPanel.contains(e.target) && !guidesBtn.contains(e.target)) {
+          setGuides(false);
+        }
+      });
 
       var bar = document.getElementById('read-progress');
       if (bar) {

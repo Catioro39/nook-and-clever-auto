@@ -33,12 +33,50 @@ def load_json(path: Path):
         return json.load(f)
 
 
-def resolve_amazon_url(supply: dict, tag: str) -> str:
+def resolve_amazon_url(supply: dict, tag: str) -> tuple[str, bool]:
     direct = (supply.get("amazon_url") or "").strip()
     if direct:
-        return direct
+        is_direct = ("/s?" not in direct) and ("/s/" not in direct)
+        return direct, is_direct
     query = quote_plus(supply.get("amazon_query") or supply.get("name", ""))
-    return f"https://www.amazon.com/s?k={query}&tag={tag}"
+    return f"https://www.amazon.com/s?k={query}&tag={tag}", False
+
+
+def resolve_supply_icon(supply: dict) -> str:
+    explicit = (supply.get("image") or "").strip()
+    if explicit:
+        return explicit
+    name = (supply.get("name") or "").lower()
+    rules = [
+        ("cart", ("rolling", "cart")),
+        ("magnetic", ("magnetic", "lint bin")),
+        ("jar", ("jar", "dispenser")),
+        ("pullout", ("l-shaped", "pull-out", "sliding under-sink")),
+        ("turntable", ("turntable", "lazy susan")),
+        ("mat", ("drip mat", "drip liner", "cabinet mat")),
+        ("hooks", ("hook", "peg rail")),
+        ("bench", ("bench", "shoe rack")),
+        ("ledge", ("ledge", "floating")),
+        ("tile", ("tile", "backsplash", "peel-and-stick")),
+        ("led", ("led", "light bar")),
+        ("pulls", ("pull", "knob", "half-moon")),
+        ("tape", ("tape", "frogtape")),
+        ("brush", ("brush", "bristle")),
+        ("pillow", ("pillow", "cushion")),
+        ("lamp", ("lamp", "lighting")),
+        ("polewrap", ("pole wrap", "fluted", "tambour")),
+        ("adhesive", ("adhesive", "loctite", "glue")),
+        ("paint", ("paint", "polycrylic", "sealer", "stain")),
+        ("compound", ("compound", "plaster")),
+        ("trowel", ("trowel", "spreader")),
+        ("canvas", ("canvas", "frame")),
+        ("strips", ("hanging strips", "velcro", "command")),
+        ("basket", ("basket", "hyacinth", "seagrass", "wire storage")),
+    ]
+    for icon_name, keywords in rules:
+        if any(kw in name for kw in keywords):
+            return f"assets/icons/supplies/{icon_name}.svg"
+    return "assets/icons/supplies/basket.svg"
 
 
 def parse_usd(value: str) -> int:
@@ -48,6 +86,17 @@ def parse_usd(value: str) -> int:
 
 def enrich_supply_tiers(proj: dict) -> None:
     supplies = proj.get("supplies", [])
+    if proj.get("display_mode") == "roundup":
+        proj["core_supplies"] = list(supplies)
+        proj["optional_supplies"] = []
+        proj["budget_breakdown"] = {
+            "core_total": proj["specs"]["budget"],
+            "full_total": f"${sum(parse_usd(s.get('price', '')) for s in supplies)}",
+            "has_optional": False,
+            "is_roundup": True,
+        }
+        return
+
     budget_val = parse_usd(proj.get("specs", {}).get("budget", ""))
     core: list[dict] = []
     optional: list[dict] = []
@@ -76,6 +125,7 @@ def enrich_supply_tiers(proj: dict) -> None:
         "core_total": f"${core_total}" if core_total else proj["specs"]["budget"],
         "full_total": f"${full_total}" if full_total else proj["specs"]["budget"],
         "has_optional": len(optional) > 0,
+        "is_roundup": False,
     }
 
 
@@ -128,11 +178,23 @@ def build_site() -> None:
     for pfile in sorted(CONTENT_DIR.glob("*.json")):
         proj = load_json(pfile)
         for item in proj.get("supplies", []):
-            item["resolved_url"] = resolve_amazon_url(item, amazon_tag)
+            url, is_direct = resolve_amazon_url(item, amazon_tag)
+            item["resolved_url"] = url
+            item["is_direct_url"] = is_direct
+            item["image"] = resolve_supply_icon(item)
         enrich_supply_tiers(proj)
         projects.append(proj)
 
     projects.sort(key=lambda p: (p.get("published_date", ""), p["slug"]), reverse=True)
+
+    board_counts: dict[str, int] = {b["id"]: 0 for b in boards}
+    for proj in projects:
+        if proj["board_id"] in board_counts:
+            board_counts[proj["board_id"]] += 1
+        sec = proj.get("secondary_board_id")
+        if sec and sec in board_counts and sec != proj["board_id"]:
+            board_counts[sec] += 1
+    active_boards = [b for b in boards if board_counts.get(b["id"], 0) > 0]
 
     # Clean and prepare dist/
     if DIST_DIR.exists():
@@ -147,6 +209,8 @@ def build_site() -> None:
     )
     css_bytes = (ASSETS_DIR / "css" / "style.css").read_bytes()
     env.globals["css_version"] = hashlib.md5(css_bytes).hexdigest()[:8]
+    env.globals["active_boards"] = active_boards
+    env.globals["board_counts"] = board_counts
 
     urls_for_sitemap: list[tuple[str, str]] = []
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -217,6 +281,7 @@ def build_site() -> None:
             board=b,
             board_map=board_map,
             board_projects=b_projects,
+            fallback_boards=active_boards[:3],
             active_nav=b["slug"],
             root_prefix="../",
             page_title=f"{b['name']} | {brand['brand_name']}",
@@ -229,20 +294,35 @@ def build_site() -> None:
         urls_for_sitemap.append((canonical, today))
 
     # 4. Compliance & E-E-A-T pages (About, Affiliate Disclosure, Privacy Policy)
+    starter_links = "".join(
+        f'<li><a class="text-link" href="projects/{p["slug"]}.html">{p["short_title"]}</a> &mdash; {p["specs"]["budget"]} &bull; {p["specs"]["time"]}</li>'
+        for p in projects[:3]
+    )
     legal_tpl = env.get_template("legal.html")
     legal_pages = [
         (
             "about.html",
             "About Us",
             f"About {brand['brand_name']}",
+            f"Meet {brand['founder_persona']['name']} and see how {brand['brand_name']} tests renter-safe small-space DIY projects under $50.",
             f"""
-            <p>{brand['founder_persona']['bio']}</p>
-            <p>We publish measured, weekend-achievable DIY makeovers, small-space organization blueprints, and honest under-$50 Amazon finds built for renters and starter homes across the United States.</p>
-            <h2>What Makes Our Guides Different</h2>
+            <div class="author-card" id="clara">
+              <img class="author-avatar" src="assets/brand/brand-logo.jpg" alt="{brand['founder_persona']['name']}" />
+              <div>
+                <h2>{brand['founder_persona']['name']}</h2>
+                <p class="author-role">{brand['founder_persona']['role']}</p>
+                <p>{brand['founder_persona']['bio']}</p>
+              </div>
+            </div>
+            <h2>How Every Guide Is Vetted</h2>
             <ul>
-              <li><strong>Real measurements first:</strong> We call out narrow 5-inch washer gaps, P-trap pipe clearance, and standard US cabinet hardware spacing before you spend a dollar.</li>
+              <li><strong>Real measurements first:</strong> We call out narrow 5.5-inch washer gaps, P-trap pipe clearance, and standard US cabinet hardware spacing before you spend a dollar.</li>
               <li><strong>Security-deposit respect:</strong> Every wall, tile, and hardware hack includes clear move-out removal notes.</li>
-              <li><strong>Honest trade-offs:</strong> Every article ends with common mistakes to avoid so you don't buy organizers that fail in real apartments.</li>
+              <li><strong>Honest trade-offs:</strong> Every article calls out common mistakes to avoid before buying so you do not order organizers that jam or fail in real apartments.</li>
+            </ul>
+            <h2>Popular Starter Guides</h2>
+            <ul>
+              {starter_links}
             </ul>
             <p>Questions or collaboration inquiries? Reach out at <a class="text-link" href="mailto:{brand['contact_email']}">{brand['contact_email']}</a>.</p>
             """,
@@ -251,6 +331,7 @@ def build_site() -> None:
             "disclosure.html",
             "FTC & Amazon Compliance",
             "Affiliate Disclosure",
+            f"How {brand['brand_name']} earns Amazon Associates affiliate commissions and keeps DIY tutorials free.",
             f"""
             <p><strong>{brand['brand_name']}</strong> is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
             <p>When you click on product recommendations or supply lists in our tutorials and make a qualifying purchase, we may earn a small commission at <strong>zero extra cost to you</strong>. This helps keep our step-by-step guides and printable checklists completely free.</p>
@@ -261,6 +342,7 @@ def build_site() -> None:
             "privacy.html",
             "Legal",
             "Privacy Policy",
+            f"Privacy, cookie, analytics, and affiliate referral policy for {brand['brand_name']}.",
             f"""
             <p><strong>Last updated:</strong> {today}</p>
             <p>{brand['brand_name']} respects your privacy. This website is a static editorial publication hosted via Netlify.</p>
@@ -273,7 +355,7 @@ def build_site() -> None:
             """,
         ),
     ]
-    for filename, eyebrow, heading, body_html in legal_pages:
+    for filename, eyebrow, heading, page_desc, body_html in legal_pages:
         canonical = f"{site_url}/{filename}"
         html = legal_tpl.render(
             brand=brand,
@@ -284,7 +366,7 @@ def build_site() -> None:
             heading=heading,
             body_html=body_html,
             page_title=f"{heading} | {brand['brand_name']}",
-            meta_description=f"{heading} for {brand['brand_name']}.",
+            meta_description=page_desc,
             canonical_url=canonical,
             og_type="website",
             og_image=f"{site_url}/assets/brand/pinterest-banner.jpg",

@@ -1,0 +1,24 @@
+{% macro project_card(p, board_map, root_prefix, heading_tag='h3', is_featured=false) %}
+<article class="project-card"
+  data-board="{{ p.board_id }}"
+  data-secondary-board="{{ p.secondary_board_id | default('') }}"
+  data-featured="{{ 'true' if is_featured else 'false' }}"
+  data-search="{{ (p.title ~ ' ' ~ p.short_title ~ ' ' ~ p.meta_description ~ ' ' ~ board_map[p.board_id].short_label) | lower }}">
+  <a class="card-media" href="{{ root_prefix }}projects/{{ p.slug }}.html">
+    <img src="{{ root_prefix }}{{ p.hero_image }}" alt="{{ p.title }}" loading="lazy" />
+    <span class="card-budget-tag">{{ p.specs.budget }} &bull; {{ p.specs.time }}</span>
+  </a>
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="card-board-link" href="{{ root_prefix }}boards/{{ board_map[p.board_id].slug }}.html">{{ board_map[p.board_id].short_label }}</a>
+      <span class="card-rf">{{ p.specs.renter_friendly }}</span>
+    </div>
+    <{{ heading_tag }}><a class="card-title-link" href="{{ root_prefix }}projects/{{ p.slug }}.html">{{ p.short_title }}</a></{{ heading_tag }}>
+    <p>{{ p.meta_description }}</p>
+    <div class="card-footer">
+      <span>{{ p.supplies|length }} supplies linked</span>
+      <a class="card-cta" href="{{ root_prefix }}projects/{{ p.slug }}.html">Open Guide &rarr;</a>
+    </div>
+  </div>
+</article>
+{% endmacro %}

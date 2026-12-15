@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 74" width="74" height="74" fill="none">
+  <rect width="74" height="74" rx="10" fill="#FAF7F2"/>
+  <g stroke="#1F1D1A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 36 H60 V42 H14 Z"/><path d="M14 28 V36" stroke="#A6472B"/><rect x="24" y="18" width="16" height="18" rx="1"/>
+  </g>
+  <text x="37" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#86361F" letter-spacing="0.4">LEDGE</text>
+</svg>

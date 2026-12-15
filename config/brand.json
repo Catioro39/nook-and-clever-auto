@@ -36,11 +36,11 @@
     "warm_stone": "#E2D7C6",
     "espresso": "#1F1D1A",
     "muted_ink": "#5A534A",
-    "terracotta": "#C45D3E",
-    "terracotta_dark": "#9E452A",
-    "sage": "#486557",
-    "cool_blue": "#547387",
-    "ochre": "#C6923A"
+    "terracotta": "#A6472B",
+    "terracotta_dark": "#86361F",
+    "sage": "#3F5B4D",
+    "cool_blue": "#466376",
+    "ochre": "#8A5D14"
   },
   "typography": {
     "display": "Fraunces",

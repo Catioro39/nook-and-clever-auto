@@ -13,7 +13,7 @@
       "budget laundry room makeover",
       "renter friendly laundry storage"
     ],
-    "accent_color": "#486557"
+    "accent_color": "#3F5B4D"
   },
   {
     "id": "renter-kitchen-bath",
@@ -29,7 +29,7 @@
       "no drill bathroom storage",
       "apartment kitchen hacks"
     ],
-    "accent_color": "#C45D3E"
+    "accent_color": "#A6472B"
   },
   {
     "id": "weekend-micro-makeovers",
@@ -45,7 +45,7 @@
       "small apartment reading nook",
       "budget micro makeover ideas"
     ],
-    "accent_color": "#547387"
+    "accent_color": "#466376"
   },
   {
     "id": "ikea-thrift-flips",
@@ -61,7 +61,7 @@
       "budget sideboard makeover",
       "DIY pole wrap dresser"
     ],
-    "accent_color": "#C6923A"
+    "accent_color": "#8A5D14"
   },
   {
     "id": "entryway-closet-hacks",
@@ -77,7 +77,7 @@
       "renter friendly mudroom DIY",
       "narrow hallway storage ideas"
     ],
-    "accent_color": "#486557"
+    "accent_color": "#3F5B4D"
   },
   {
     "id": "budget-wall-art-decor",
@@ -93,7 +93,7 @@
       "air dry clay home decor",
       "renter friendly wall art hacks"
     ],
-    "accent_color": "#C45D3E"
+    "accent_color": "#A6472B"
   },
   {
     "id": "under-30-amazon-finds",
@@ -109,7 +109,7 @@
       "renter friendly Amazon upgrades",
       "best budget home organizers"
     ],
-    "accent_color": "#C6923A"
+    "accent_color": "#8A5D14"
   },
   {
     "id": "seasonal-home-resets",
@@ -125,6 +125,6 @@
       "natural DIY cleaning recipes",
       "small space holiday hosting tips"
     ],
-    "accent_color": "#547387"
+    "accent_color": "#466376"
   }
 ]

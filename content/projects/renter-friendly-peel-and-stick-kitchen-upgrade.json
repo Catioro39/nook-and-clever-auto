@@ -14,8 +14,8 @@
     "budget": "$48",
     "time": "3 Hours",
     "difficulty": "Beginner",
-    "renter_friendly": "100% Deposit-Safe",
-    "space_needed": "10 sq ft standard backsplash"
+    "renter_friendly": "Deposit-Safe",
+    "space_needed": "10 sq ft backsplash"
   },
   "intro": [
     "Standard apartment kitchens usually have the same three mood-killers: harsh overhead fluorescent lighting, yellowed drywall behind the counter, and builder-grade silver knobs.",
@@ -32,7 +32,7 @@
     },
     {
       "name": "USB-C Rechargeable Warm 2700K Under-Cabinet LED Bars (2-Pack)",
-      "price": "$16",
+      "price": "$15",
       "why": "Magnetic mounting strips snap on with zero wiring and instantly add designer counter glow.",
       "amazon_query": "rechargeable under cabinet led lighting warm white 2700k magnetic",
       "amazon_url": ""

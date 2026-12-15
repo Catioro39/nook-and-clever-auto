@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 74" width="74" height="74" fill="none">
+  <rect width="74" height="74" rx="10" fill="#FAF7F2"/>
+  <g stroke="#1F1D1A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="21" y="14" width="20" height="14" rx="2"/><rect x="17" y="34" width="40" height="17" rx="2"/><line x1="21" y1="28" x2="21" y2="34"/><line x1="41" y1="28" x2="41" y2="34"/><path d="M47 21 H54 M51 18 L54 21 L51 24" stroke="#A6472B"/>
+  </g>
+  <text x="37" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="#86361F" letter-spacing="0.4">L-SHAPE</text>
+</svg>
