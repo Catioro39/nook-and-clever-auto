@@ -1,0 +1,25 @@
+name: Deploy Static Site to Netlify
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "dist/**"
+  workflow_dispatch:
+
+jobs:
+  deploy-netlify:
+    if: "!contains(github.event.head_commit.message, 'chore(crew)')"
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy dist/ to Netlify Production
+        if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != ''
+        run: |
+          npx --yes netlify-cli@latest deploy --prod --dir=dist --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN"

@@ -41,10 +41,20 @@ def load_json(path: Path):
         return json.load(f)
 
 
+def _stable_pubdate(proj: dict) -> str:
+    """Derive an immutable RFC-2822 pubDate from published_date so rebuilds never re-trigger RSS Auto-Publish."""
+    raw = (proj.get("published_date") or "").strip()
+    try:
+        dt = datetime.strptime(raw, "%Y-%m-%d").replace(hour=13, minute=0, second=0, tzinfo=timezone.utc)
+    except ValueError:
+        dt = datetime(2026, 12, 11, 13, 0, 0, tzinfo=timezone.utc)
+    return format_datetime(dt)
+
+
 def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
     """
     Generate dist/pins-rss.xml where each item exposes our custom-rendered 1000x1500
-    editorial PNG pin (not just raw photos), ready for Pinterest Business RSS Auto-Publish.
+    editorial JPG pin (not just raw photos), ready for Pinterest Business RSS Auto-Publish.
     """
     site_url = brand["site_url"].rstrip("/")
     dist_pins = DIST_DIR / "pins"
@@ -57,11 +67,11 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
             with Image.open(png) as im:
                 im.convert("RGB").save(jpg_out, format="JPEG", quality=90, optimize=True)
 
-    now = datetime.now(timezone.utc)
+    ordered = sorted(projects, key=lambda p: (p.get("published_date", ""), p["slug"]), reverse=True)
     items_xml = []
     # Include the #1 highest-converting primary pin variant per project in the RSS feed
-    # so Pinterest Auto-Publish never duplicates the same URL!
-    for proj in projects:
+    # with a stable pubDate so Pinterest Auto-Publish never duplicates the same URL on rebuild!
+    for proj in ordered:
         variants = proj.get("pin_variants", [])
         if not variants:
             continue
@@ -73,7 +83,7 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
             else f"{site_url}/{proj['hero_image']}"
         )
         dest_url = f"{site_url}/projects/{proj['slug']}.html"
-        pub_dt = format_datetime(now)
+        pub_dt = _stable_pubdate(proj)
         items_xml.append(
             f"""    <item>
       <title>{html.escape(v1['pin_title'])}</title>
