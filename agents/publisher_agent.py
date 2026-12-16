@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import sys
@@ -45,6 +46,16 @@ def load_json(path: Path, default=None):
         return default
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def pin_image_sha256(pin_image_file: str) -> str:
+    """Compute SHA-256 of the rendered pin image to permanently block visual duplicates."""
+    p = ROOT / pin_image_file
+    if not p.exists():
+        p = OUTPUT_DIR / "pins" / Path(pin_image_file).name
+    if not p.exists() or not p.is_file():
+        return ""
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def load_env_token() -> str | None:
@@ -122,6 +133,7 @@ def run(mode: str = "plan", max_pins: int = 3) -> dict:
     today_str = now.strftime("%Y-%m-%d")
     published_today = sum(1 for e in published_entries if e.get("published_at_utc", "").startswith(today_str))
     published_files = {e["pin_image_file"] for e in published_entries}
+    published_hashes = {e["image_sha256"] for e in published_entries if e.get("image_sha256")}
 
     # Map destination URL -> most recent published datetime
     last_url_pub: dict[str, datetime] = {}
@@ -137,6 +149,7 @@ def run(mode: str = "plan", max_pins: int = 3) -> dict:
     eligible_batch = []
     skipped_reasons = []
     chosen_urls_this_batch = set()
+    chosen_hashes_this_batch = set()
 
     remaining_today = max(0, hard_cap - published_today)
 
@@ -145,7 +158,11 @@ def run(mode: str = "plan", max_pins: int = 3) -> dict:
             break
         pfile = row["pin_image_file"]
         dest = row["destination_url"]
+        img_hash = pin_image_sha256(pfile)
         if pfile in published_files:
+            continue
+        if img_hash and (img_hash in published_hashes or img_hash in chosen_hashes_this_batch):
+            skipped_reasons.append({"pin": pfile, "reason": "Duplicate image SHA-256 permanently blocked"})
             continue
         if dest in chosen_urls_this_batch:
             skipped_reasons.append({"pin": pfile, "reason": "Same URL already in today's safe batch"})
@@ -154,8 +171,11 @@ def run(mode: str = "plan", max_pins: int = 3) -> dict:
             days_left = cooldown_days - (now - last_url_pub[dest]).days
             skipped_reasons.append({"pin": pfile, "reason": f"URL cooldown active ({days_left}d remaining)"})
             continue
+        row["image_sha256"] = img_hash
         eligible_batch.append(row)
         chosen_urls_this_batch.add(dest)
+        if img_hash:
+            chosen_hashes_this_batch.add(img_hash)
 
     api_results = []
     api_status = "not_requested"
@@ -185,6 +205,7 @@ def run(mode: str = "plan", max_pins: int = 3) -> dict:
                     res = publish_pin_via_api(token, b_id, row, site_url)
                     entry = {
                         "pin_image_file": row["pin_image_file"],
+                        "image_sha256": row.get("image_sha256") or pin_image_sha256(row["pin_image_file"]),
                         "destination_url": row["destination_url"],
                         "board_name": row["board_name"],
                         "pinterest_pin_id": res.get("id"),

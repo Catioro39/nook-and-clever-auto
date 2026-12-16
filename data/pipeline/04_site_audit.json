@@ -1,10 +1,12 @@
 {
   "agent": "Agent 4 — Site & Conversion Builder",
-  "generated_at_utc": "2026-12-16T17:20:16.403798+00:00",
+  "generated_at_utc": "2026-12-16T17:25:46.439382+00:00",
   "site_url": "https://nook-and-clever.netlify.app",
   "pins_rss_url": "https://nook-and-clever.netlify.app/pins-rss.xml",
   "projects_built": 8,
   "all_conversion_checks_passed": true,
+  "unique_hero_images_passed": true,
+  "duplicate_hero_images": [],
   "compliance_files": {
     "about.html": true,
     "disclosure.html": true,

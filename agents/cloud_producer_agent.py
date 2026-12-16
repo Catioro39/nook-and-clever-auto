@@ -12,6 +12,7 @@ Runs unattended in GitHub Actions (or locally with GEMINI_API_KEY):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -26,8 +27,37 @@ from agents.telegram_notifier import send_telegram
 
 CONFIG_DIR = ROOT / "config"
 CONTENT_DIR = ROOT / "content" / "projects"
+QUARANTINE_DIR = ROOT / "content" / "quarantine"
 PHOTOS_DIR = ROOT / "assets" / "photos"
 PIPELINE_DIR = ROOT / "data" / "pipeline"
+
+
+def _file_sha256(path: Path) -> str:
+    if not path.exists() or not path.is_file():
+        return ""
+    h = hashlib.sha256()
+    h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def _existing_hero_registry() -> tuple[set[str], set[str]]:
+    """Return (used_relative_paths, used_sha256_hashes) across all live projects."""
+    used_paths: set[str] = set()
+    used_hashes: set[str] = set()
+    if not CONTENT_DIR.exists():
+        return used_paths, used_hashes
+    for pfile in CONTENT_DIR.glob("*.json"):
+        try:
+            data = load_json(pfile)
+        except Exception:
+            continue
+        rel = (data.get("hero_image") or "").strip()
+        if rel:
+            used_paths.add(rel)
+            digest = _file_sha256(ROOT / rel)
+            if digest:
+                used_hashes.add(digest)
+    return used_paths, used_hashes
 
 VALID_TEMPLATES = {
     "editorial_band",
@@ -174,6 +204,8 @@ def run(count: int = 2) -> dict:
     produced = []
     skipped = []
 
+    used_hero_paths, used_hero_hashes = _existing_hero_registry()
+
     for brief in briefs_data.get("remodel_briefs", []):
         if len(produced) >= count:
             break
@@ -196,16 +228,35 @@ def run(count: int = 2) -> dict:
         )
         validate_project(proj, valid_board_ids)
 
-        # Generate unique editorial hero photo via Imagen / Gemini Image
+        # Generate unique editorial hero photo via Nano Banana / Imagen / Flux
+        # HARD GUARDRAIL: Never reuse an existing guide's photo or duplicate SHA-256 hash.
         hero_rel = f"assets/photos/{slug}-hero.jpg"
         hero_abs = ROOT / hero_rel
         img_ok, img_model = generate_image_with_fallback(brief["photo_direction"], hero_abs)
-        if img_ok:
-            proj["hero_image"] = hero_rel
-        else:
-            proj["hero_image"] = FALLBACK_PHOTO_BY_BOARD.get(
-                brief["target_board_id"], "assets/photos/organization-detail.jpg"
+        img_hash = _file_sha256(hero_abs) if img_ok else ""
+
+        if not img_ok or hero_rel in used_hero_paths or not img_hash or img_hash in used_hero_hashes:
+            reason = (
+                "image_generation_unavailable_no_duplicate_fallback"
+                if not img_ok
+                else "duplicate_image_hash_blocked"
             )
+            proj["hero_image"] = hero_rel
+            QUARANTINE_DIR.mkdir(parents=True, exist_ok=True)
+            q_file = QUARANTINE_DIR / f"{slug}.json"
+            q_file.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")
+            skipped.append({"slug": slug, "reason": reason, "quarantined_to": str(q_file.relative_to(ROOT))})
+            print(f"[Agent 2.5: CloudProducer] BLOCKED '{slug}' ({reason}) -> {q_file.name}")
+            send_telegram(
+                f"Trava anti-duplicata segurou o guia `{slug}` em quarentena.\n"
+                f"Motivo: `{reason}` (nenhuma foto repetida foi usada).",
+                level="WARN",
+            )
+            continue
+
+        proj["hero_image"] = hero_rel
+        used_hero_paths.add(hero_rel)
+        used_hero_hashes.add(img_hash)
 
         CONTENT_DIR.mkdir(parents=True, exist_ok=True)
         target_file.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -13,6 +13,7 @@ Writes handoff -> data/pipeline/04_site_audit.json
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import shutil
@@ -39,6 +40,12 @@ PIPELINE_DIR = ROOT / "data" / "pipeline"
 def load_json(path: Path):
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def _file_sha256(path: Path) -> str:
+    if not path.exists() or not path.is_file():
+        return ""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _stable_pubdate(proj: dict) -> str:
@@ -69,20 +76,35 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
 
     ordered = sorted(projects, key=lambda p: (p.get("published_date", ""), p["slug"]), reverse=True)
     items_xml = []
+    seen_links: set[str] = set()
+    seen_pin_urls: set[str] = set()
+    seen_pin_hashes: set[str] = set()
     # Include the #1 highest-converting primary pin variant per project in the RSS feed
-    # with a stable pubDate so Pinterest Auto-Publish never duplicates the same URL on rebuild!
+    # with a stable pubDate and SHA-256 deduplication so no image or URL ever repeats!
     for proj in ordered:
         variants = proj.get("pin_variants", [])
         if not variants:
             continue
         v1 = variants[0]
         pin_jpg = f"{proj['slug']}__v1_{v1['template']}.jpg"
+        local_pin_path = (dist_pins / pin_jpg) if (dist_pins / pin_jpg).exists() else (ROOT / proj["hero_image"])
         pin_url = (
             f"{site_url}/pins/{pin_jpg}"
             if (dist_pins / pin_jpg).exists()
             else f"{site_url}/{proj['hero_image']}"
         )
         dest_url = f"{site_url}/projects/{proj['slug']}.html"
+        pin_hash = _file_sha256(local_pin_path)
+
+        if dest_url in seen_links or pin_url in seen_pin_urls or (pin_hash and pin_hash in seen_pin_hashes):
+            print(f"[Agent 4: SiteConversion] Skipped duplicate RSS item for {proj['slug']} (anti-duplicate lock)")
+            continue
+
+        seen_links.add(dest_url)
+        seen_pin_urls.add(pin_url)
+        if pin_hash:
+            seen_pin_hashes.add(pin_hash)
+
         pub_dt = _stable_pubdate(proj)
         items_xml.append(
             f"""    <item>
@@ -142,7 +164,18 @@ def run() -> dict:
 
     rss_path = build_pin_optimized_rss(brand, projects)
     audits = [audit_project_html(p["slug"]) for p in projects]
-    all_passed = all(a["conversion_passed"] for a in audits)
+
+    # Verify zero duplicate hero_image paths or SHA-256 hashes across live projects
+    hero_hashes: dict[str, str] = {}
+    duplicate_heroes: list[str] = []
+    for p in projects:
+        h = _file_sha256(ROOT / p["hero_image"])
+        if h and h in hero_hashes:
+            duplicate_heroes.append(f"{p['slug']} duplicates {hero_hashes[h]}")
+        elif h:
+            hero_hashes[h] = p["slug"]
+
+    all_passed = all(a["conversion_passed"] for a in audits) and len(duplicate_heroes) == 0
 
     compliance_pages = {
         page: (DIST_DIR / page).exists()
@@ -156,6 +189,8 @@ def run() -> dict:
         "pins_rss_url": f"{brand['site_url'].rstrip('/')}/pins-rss.xml",
         "projects_built": len(projects),
         "all_conversion_checks_passed": all_passed,
+        "unique_hero_images_passed": len(duplicate_heroes) == 0,
+        "duplicate_hero_images": duplicate_heroes,
         "compliance_files": compliance_pages,
         "project_conversion_audits": audits,
     }
