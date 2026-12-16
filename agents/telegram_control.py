@@ -101,6 +101,8 @@ def send_reply(token: str, chat_id: str, text: str) -> bool:
 
 def _format_status(state: dict) -> str:
     guides_count = len(list(CONTENT_DIR.glob("*.json"))) if CONTENT_DIR.exists() else 0
+    reserve_dir = ROOT / "content" / "reserve"
+    reserve_count = len(list(reserve_dir.glob("*.json"))) if reserve_dir.exists() else 0
     g_status = "⏸️ PAUSADO" if state.get("paused") else "▶️ ATIVO"
     w_status = "⏸️ PAUSADO" if (state.get("paused") or state.get("pause_weekly")) else "▶️ ATIVO"
     d_status = "⏸️ PAUSADO" if (state.get("paused") or state.get("pause_daily_publish")) else "▶️ ATIVO"
@@ -112,6 +114,7 @@ def _format_status(state: dict) -> str:
         f"• Fábrica Semanal (Guias): {w_status}\n"
         f"• Publicador Diário (API): {d_status}\n"
         f"• Guias publicados no site: {guides_count}\n"
+        f"• Guias no Cofre Reserva: {reserve_count}\n"
         f"• Último comando: {last_cmd} ({updated})\n\n"
         "Obs.: O RSS Auto-Publish dentro do Pinterest precisa ser pausado lá nas configurações da sua conta Pinterest."
     )

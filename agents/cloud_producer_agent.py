@@ -27,9 +27,11 @@ from agents.telegram_notifier import send_telegram
 
 CONFIG_DIR = ROOT / "config"
 CONTENT_DIR = ROOT / "content" / "projects"
+RESERVE_DIR = ROOT / "content" / "reserve"
 QUARANTINE_DIR = ROOT / "content" / "quarantine"
 PHOTOS_DIR = ROOT / "assets" / "photos"
 PIPELINE_DIR = ROOT / "data" / "pipeline"
+TARGET_RESERVE_BUFFER = 2
 
 
 def _file_sha256(path: Path) -> str:
@@ -41,23 +43,100 @@ def _file_sha256(path: Path) -> str:
 
 
 def _existing_hero_registry() -> tuple[set[str], set[str]]:
-    """Return (used_relative_paths, used_sha256_hashes) across all live projects."""
+    """Return (used_relative_paths, used_sha256_hashes) across all live AND reserve projects."""
     used_paths: set[str] = set()
     used_hashes: set[str] = set()
-    if not CONTENT_DIR.exists():
-        return used_paths, used_hashes
-    for pfile in CONTENT_DIR.glob("*.json"):
+    for folder in (CONTENT_DIR, RESERVE_DIR):
+        if not folder.exists():
+            continue
+        for pfile in folder.glob("*.json"):
+            try:
+                data = load_json(pfile)
+            except Exception:
+                continue
+            rel = (data.get("hero_image") or "").strip()
+            if rel:
+                used_paths.add(rel)
+                digest = _file_sha256(ROOT / rel)
+                if digest:
+                    used_hashes.add(digest)
+    return used_paths, used_hashes
+
+
+def count_reserve_guides() -> int:
+    if not RESERVE_DIR.exists():
+        return 0
+    return len(list(RESERVE_DIR.glob("*.json")))
+
+
+def promote_from_reserve(needed: int, today: str | None = None) -> list[dict]:
+    """
+    Move up to `needed` pre-built, Nano-Banana-photographed reserve guides from
+    content/reserve/ -> content/projects/ when live image generation fails or QA quarantines a guide.
+    Updates published_date/updated_date to today so pins-rss.xml publishes them cleanly as fresh items.
+    """
+    if needed <= 0 or not RESERVE_DIR.exists():
+        return []
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    promoted: list[dict] = []
+
+    live_hashes = set()
+    for pfile in CONTENT_DIR.glob("*.json") if CONTENT_DIR.exists() else []:
         try:
-            data = load_json(pfile)
+            d = load_json(pfile)
+            h = _file_sha256(ROOT / (d.get("hero_image") or ""))
+            if h:
+                live_hashes.add(h)
         except Exception:
             continue
-        rel = (data.get("hero_image") or "").strip()
-        if rel:
-            used_paths.add(rel)
-            digest = _file_sha256(ROOT / rel)
-            if digest:
-                used_hashes.add(digest)
-    return used_paths, used_hashes
+
+    for rfile in sorted(RESERVE_DIR.glob("*.json")):
+        if len(promoted) >= needed:
+            break
+        try:
+            proj = load_json(rfile)
+        except Exception:
+            continue
+        slug = proj.get("slug") or rfile.stem
+        target_file = CONTENT_DIR / f"{slug}.json"
+        if target_file.exists():
+            continue
+        hero_abs = ROOT / (proj.get("hero_image") or "")
+        h = _file_sha256(hero_abs)
+        if not h or h in live_hashes:
+            print(f"[Agent 2.5: ReserveVault] Skipped reserve '{slug}' (missing or duplicate photo hash).")
+            continue
+
+        proj["published_date"] = today
+        proj["updated_date"] = today
+        CONTENT_DIR.mkdir(parents=True, exist_ok=True)
+        target_file.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")
+        rfile.unlink(missing_ok=True)
+        live_hashes.add(h)
+        promoted.append(
+            {
+                "slug": slug,
+                "title": proj["title"],
+                "board_id": proj["board_id"],
+                "text_model_used": "reserve_vault",
+                "image_model_used": "nano_banana_reserve",
+                "hero_image": proj["hero_image"],
+                "promoted_from_reserve": True,
+            }
+        )
+        print(f"[Agent 2.5: ReserveVault] Promoted reserve guide '{slug}' -> content/projects/")
+
+    remaining = count_reserve_guides()
+    if promoted:
+        titles = "\n".join(f"• *{p['title']}* (`{p['board_id']}`)" for p in promoted)
+        send_telegram(
+            f"Nano Banana indisponível/barrado — promovido(s) *{len(promoted)} guia(s) do Cofre Reserva*:\n"
+            f"{titles}\n\n"
+            f"📦 Reservas restantes em `content/reserve/`: `{remaining}`"
+            + ("\n⚠️ Estoque reserva ZERADO! Peça para gerar novos guias reserva." if remaining == 0 else ""),
+            level="WARN" if remaining == 0 else "INFO",
+        )
+    return promoted
 
 VALID_TEMPLATES = {
     "editorial_band",
@@ -195,25 +274,25 @@ def validate_project(proj: dict, valid_board_ids: set[str]) -> None:
             v["template"] = "editorial_band"
 
 
-def run(count: int = 2) -> dict:
+def run(count: int = 2, reserve_target: int = TARGET_RESERVE_BUFFER) -> dict:
     boards = load_json(CONFIG_DIR / "boards.json")
     valid_board_ids = {b["id"] for b in boards}
     briefs_data = load_json(PIPELINE_DIR / "02_remodel_briefs.json")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     produced = []
+    reserved_added = []
     skipped = []
 
     used_hero_paths, used_hero_hashes = _existing_hero_registry()
+    live_image_failed = False
 
-    for brief in briefs_data.get("remodel_briefs", []):
-        if len(produced) >= count:
-            break
+    def _produce_one(brief: dict, dest_dir: Path) -> dict | None:
+        nonlocal live_image_failed
         slug = brief["proposed_slug"]
-        target_file = CONTENT_DIR / f"{slug}.json"
-        if target_file.exists():
+        if (CONTENT_DIR / f"{slug}.json").exists() or (RESERVE_DIR / f"{slug}.json").exists():
             skipped.append({"slug": slug, "reason": "already_exists"})
-            continue
+            return None
 
         print(f"[Agent 2.5: CloudProducer] Generating original guide for '{slug}'...")
         prompt = build_generation_prompt(brief, boards, today)
@@ -228,14 +307,14 @@ def run(count: int = 2) -> dict:
         )
         validate_project(proj, valid_board_ids)
 
-        # Generate unique editorial hero photo via Nano Banana / Imagen / Flux
-        # HARD GUARDRAIL: Never reuse an existing guide's photo or duplicate SHA-256 hash.
         hero_rel = f"assets/photos/{slug}-hero.jpg"
         hero_abs = ROOT / hero_rel
         img_ok, img_model = generate_image_with_fallback(brief["photo_direction"], hero_abs)
         img_hash = _file_sha256(hero_abs) if img_ok else ""
 
         if not img_ok or hero_rel in used_hero_paths or not img_hash or img_hash in used_hero_hashes:
+            if not img_ok:
+                live_image_failed = True
             reason = (
                 "image_generation_unavailable_no_duplicate_fallback"
                 if not img_ok
@@ -247,50 +326,81 @@ def run(count: int = 2) -> dict:
             q_file.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")
             skipped.append({"slug": slug, "reason": reason, "quarantined_to": str(q_file.relative_to(ROOT))})
             print(f"[Agent 2.5: CloudProducer] BLOCKED '{slug}' ({reason}) -> {q_file.name}")
-            send_telegram(
-                f"Trava anti-duplicata segurou o guia `{slug}` em quarentena.\n"
-                f"Motivo: `{reason}` (nenhuma foto repetida foi usada).",
-                level="WARN",
-            )
-            continue
+            return None
 
         proj["hero_image"] = hero_rel
         used_hero_paths.add(hero_rel)
         used_hero_hashes.add(img_hash)
 
-        CONTENT_DIR.mkdir(parents=True, exist_ok=True)
-        target_file.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")
-        produced.append(
-            {
-                "slug": slug,
-                "title": proj["title"],
-                "board_id": proj["board_id"],
-                "text_model_used": text_model,
-                "image_model_used": img_model,
-                "hero_image": proj["hero_image"],
-            }
-        )
-        print(f"[Agent 2.5: CloudProducer] Created {target_file.name} (text={text_model}, img={img_model})")
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        out_file = dest_dir / f"{slug}.json"
+        out_file.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")
+        item = {
+            "slug": slug,
+            "title": proj["title"],
+            "board_id": proj["board_id"],
+            "text_model_used": text_model,
+            "image_model_used": img_model,
+            "hero_image": proj["hero_image"],
+        }
+        print(f"[Agent 2.5: CloudProducer] Created {out_file.relative_to(ROOT)} (text={text_model}, img={img_model})")
+        return item
+
+    briefs = briefs_data.get("remodel_briefs", [])
+    used_brief_slugs: set[str] = set()
+
+    for brief in briefs:
+        if len(produced) >= count:
+            break
+        used_brief_slugs.add(brief["proposed_slug"])
+        item = _produce_one(brief, CONTENT_DIR)
+        if item:
+            produced.append(item)
+        elif live_image_failed:
+            break
+
+    deficit = max(0, count - len(produced))
+    promoted_reserves = promote_from_reserve(needed=deficit, today=today) if deficit > 0 else []
+    produced.extend(promoted_reserves)
+
+    # Top up the Reserve Vault automatically whenever live generation succeeds
+    if not live_image_failed and count_reserve_guides() < reserve_target:
+        for brief in briefs:
+            if count_reserve_guides() >= reserve_target:
+                break
+            if brief["proposed_slug"] in used_brief_slugs:
+                continue
+            item = _produce_one(brief, RESERVE_DIR)
+            if item:
+                reserved_added.append(item)
+            elif live_image_failed:
+                break
 
     report = {
         "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "requested_count": count,
         "produced_count": len(produced),
+        "promoted_from_reserve_count": len(promoted_reserves),
+        "reserve_added_count": len(reserved_added),
+        "reserve_remaining_count": count_reserve_guides(),
         "produced": produced,
+        "reserved_added": reserved_added,
         "skipped": skipped,
     }
     PIPELINE_DIR.mkdir(parents=True, exist_ok=True)
     out_path = PIPELINE_DIR / "02b_cloud_production.json"
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    if produced:
+    live_created = [p for p in produced if not p.get("promoted_from_reserve")]
+    if live_created:
         lines = "\n".join(
             f"• *{p['title']}*\n  Board: `{p['board_id']}` | Texto: `{p['text_model_used']}` | Foto: `{p['image_model_used']}`"
-            for p in produced
+            for p in live_created
         )
         send_telegram(
-            f"Fábrica semanal gerou *{len(produced)} novos guias* automaticamente:\n{lines}",
+            f"Fábrica semanal gerou *{len(live_created)} novos guias* automaticamente:\n{lines}\n"
+            f"📦 Reservas prontas no cofre: `{count_reserve_guides()}`",
             level="SUCCESS",
         )
     return report

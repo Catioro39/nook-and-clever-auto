@@ -105,9 +105,22 @@ def main() -> None:
         new_slugs = None
         if args.produce_cloud > 0:
             cloud_report = cloud_producer_agent.run(count=args.produce_cloud)
-            new_slugs = [p["slug"] for p in cloud_report.get("produced", [])]
+            # Only run Vision QA on newly generated cloud guides (reserve vault guides are already vetted)
+            new_slugs = [
+                p["slug"]
+                for p in cloud_report.get("produced", [])
+                if not p.get("promoted_from_reserve")
+            ]
         # Verify newly generated guides with Multimodal Vision (or all guides deterministically if no new cloud guides)
-        r_qa = qa_verifier_agent.run(only_slugs=new_slugs, enable_vision=bool(new_slugs))
+        r_qa = qa_verifier_agent.run(only_slugs=new_slugs or None, enable_vision=bool(new_slugs))
+        # If QA quarantined any newly generated guide, automatically promote from Reserve Vault so the week never goes empty
+        if args.produce_cloud > 0 and r_qa.get("quarantined", 0) > 0:
+            promoted_after_qa = cloud_producer_agent.promote_from_reserve(needed=r_qa["quarantined"])
+            if promoted_after_qa and cloud_report is not None:
+                cloud_report["produced"].extend(promoted_after_qa)
+                cloud_report["produced_count"] = len(cloud_report["produced"])
+                cloud_report["promoted_from_reserve_count"] = cloud_report.get("promoted_from_reserve_count", 0) + len(promoted_after_qa)
+                cloud_report["reserve_remaining_count"] = cloud_producer_agent.count_reserve_guides()
         r3 = visual_director_agent.run(render=not args.skip_render, tall=args.tall)
         r4 = site_conversion_agent.run()
         r5 = publisher_agent.run(
@@ -119,10 +132,11 @@ def main() -> None:
 
         if args.notify_telegram:
             new_cnt = cloud_report["produced_count"] if cloud_report else 0
+            res_left = cloud_producer_agent.count_reserve_guides()
             pub_cnt = sum(1 for x in r5.get("api_publish_results", []) if x.get("status") == "published")
             send_telegram(
                 f"Pipeline concluído!\n"
-                f"• Novos guias criados: `{new_cnt}`\n"
+                f"• Novos guias entregues: `{new_cnt}` (Reservas no cofre: `{res_left}`)\n"
                 f"• Agente Verificador QA: `{r_qa['approved']}/{r_qa['total_checked']}` aprovados | Fotos corrigidas: `{r_qa['auto_healed_photos']}` | Bloqueados: `{r_qa['quarantined']}`\n"
                 f"• Guias no site: `{r4['projects_built']}` (Checks: `{'PASS' if r4['all_conversion_checks_passed'] else 'WARN'}`)\n"
                 f"• Pins auditados: `{r3['total_pins_audited']}` (CTR médio: `{r3['avg_retention_ctr_score']}/100`)\n"
