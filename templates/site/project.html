@@ -127,7 +127,11 @@
             <a class="btn-amazon" href="{{ item.resolved_url }}" target="_blank" rel="nofollow sponsored noopener">
               {{ 'Check Price on Amazon' if item.is_direct_url else 'Browse Amazon Picks' }} &#8599;<span class="sr-only"> (opens Amazon in a new tab)</span>
             </a>
-            {% if not item.is_direct_url %}
+            {% if item.is_direct_url %}
+            <a class="btn-amazon-more" href="{{ item.search_url }}" target="_blank" rel="nofollow sponsored noopener">
+              More options on Amazon &#8599;<span class="sr-only"> (search similar items on Amazon)</span>
+            </a>
+            {% else %}
             <span class="price-verify-note">Verify exact dimensions</span>
             {% endif %}
           </div>
@@ -155,7 +159,11 @@
             <a class="btn-amazon" href="{{ item.resolved_url }}" target="_blank" rel="nofollow sponsored noopener">
               {{ 'Check Price on Amazon' if item.is_direct_url else 'Browse Amazon Picks' }} &#8599;<span class="sr-only"> (opens Amazon in a new tab)</span>
             </a>
-            {% if not item.is_direct_url %}
+            {% if item.is_direct_url %}
+            <a class="btn-amazon-more" href="{{ item.search_url }}" target="_blank" rel="nofollow sponsored noopener">
+              More options on Amazon &#8599;<span class="sr-only"> (search similar items on Amazon)</span>
+            </a>
+            {% else %}
             <span class="price-verify-note">Verify exact dimensions</span>
             {% endif %}
           </div>
@@ -163,6 +171,13 @@
         {% endfor %}
       </div>
       {% endif %}
+
+      <div class="supply-more-bar no-print">
+        <span>Need a different size, color, or finish?</span>
+        <a class="supply-more-link" href="{{ project.browse_more_url }}" target="_blank" rel="nofollow sponsored noopener">
+          Search more on Amazon &#8599;<span class="sr-only"> (opens Amazon search in a new tab)</span>
+        </a>
+      </div>
     </section>
 
     <section id="steps" style="margin-top:34px;">

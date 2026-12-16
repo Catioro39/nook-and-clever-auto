@@ -912,6 +912,40 @@ h1, h2, h3, .serif {
   transition: background 0.18s ease, transform 0.15s ease;
 }
 .btn-amazon:hover { background: var(--terracotta-dark); transform: translateY(-1px); }
+.btn-amazon-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.btn-amazon-more:hover { color: var(--terracotta); }
+.supply-more-bar {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linen);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.supply-more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.supply-more-link:hover { color: var(--terracotta-dark); }
 
 /* Interactive Step Cards */
 .steps-head {
@@ -1091,6 +1125,7 @@ h1, h2, h3, .serif {
     padding-top: 10px;
     border-top: 1px solid var(--linen);
   }
+  .btn-amazon-more { min-height: 44px; }
   .board-chips { flex-wrap: wrap; }
   .category-hero-box, .legal-box { padding: 22px 20px; }
   .author-card { flex-direction: column; align-items: flex-start; }

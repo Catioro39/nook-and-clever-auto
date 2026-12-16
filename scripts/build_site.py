@@ -33,13 +33,37 @@ def load_json(path: Path):
         return json.load(f)
 
 
-def resolve_amazon_url(supply: dict, tag: str) -> tuple[str, bool]:
+def load_direct_amazon_overrides() -> dict[str, str]:
+    path = CONFIG_DIR / "amazon_links.json"
+    if not path.exists():
+        return {}
+    raw = load_json(path)
+    return {
+        k.strip(): v.strip()
+        for k, v in raw.items()
+        if not k.startswith("_") and isinstance(v, str) and v.strip()
+    }
+
+
+def resolve_amazon_url(
+    supply: dict,
+    tag: str,
+    direct_overrides: dict[str, str] | None = None,
+) -> tuple[str, str, bool]:
+    query_text = (supply.get("amazon_query") or supply.get("name", "")).strip()
+    search_url = f"https://www.amazon.com/s?k={quote_plus(query_text)}&tag={tag}"
+
     direct = (supply.get("amazon_url") or "").strip()
-    if direct:
-        is_direct = ("/s?" not in direct) and ("/s/" not in direct)
-        return direct, is_direct
-    query = quote_plus(supply.get("amazon_query") or supply.get("name", ""))
-    return f"https://www.amazon.com/s?k={query}&tag={tag}", False
+    if not direct or "/s?" in direct or "/s/" in direct:
+        direct = (direct_overrides or {}).get(query_text, "").strip()
+
+    if direct and "/s?" not in direct and "/s/" not in direct:
+        if "amazon.com" in direct and "tag=" not in direct:
+            sep = "&" if "?" in direct else "?"
+            direct = f"{direct}{sep}tag={tag}"
+        return direct, search_url, True
+
+    return search_url, search_url, False
 
 
 def resolve_supply_icon(supply: dict) -> str:
@@ -173,15 +197,20 @@ def build_site() -> None:
     board_map = {b["id"]: b for b in boards}
     site_url = brand["site_url"].rstrip("/")
     amazon_tag = brand["monetization"]["amazon_associates_tag"]
+    direct_overrides = load_direct_amazon_overrides()
 
     projects = []
     for pfile in sorted(CONTENT_DIR.glob("*.json")):
         proj = load_json(pfile)
         for item in proj.get("supplies", []):
-            url, is_direct = resolve_amazon_url(item, amazon_tag)
+            url, search_url, is_direct = resolve_amazon_url(item, amazon_tag, direct_overrides)
             item["resolved_url"] = url
+            item["search_url"] = search_url
             item["is_direct_url"] = is_direct
             item["image"] = resolve_supply_icon(item)
+        proj["browse_more_url"] = (
+            f"https://www.amazon.com/s?k={quote_plus(proj['short_title'] + ' renter organizer')}&tag={amazon_tag}"
+        )
         enrich_supply_tiers(proj)
         projects.append(proj)
 
