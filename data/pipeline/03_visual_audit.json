@@ -1,6 +1,6 @@
 {
   "agent": "Agent 3 — Visual Retention & Hook Director",
-  "generated_at_utc": "2026-12-16T17:20:13.734239+00:00",
+  "generated_at_utc": "2026-12-16T17:38:14.883740+00:00",
   "total_pins_audited": 24,
   "avg_retention_ctr_score": 98.1,
   "template_distribution": {
@@ -20,7 +20,7 @@
       "variants": [
         {
           "template": "magazine_cover",
-          "headline": "15 Amazon Storage Deals That Double Cabinet Space",
+          "headline": "4 Amazon Storage Deals That Double Cabinet Space",
           "retention_ctr_score": 100,
           "checks": {
             "has_number_or_price_anchor": true,
@@ -36,7 +36,7 @@
         },
         {
           "template": "editorial_band",
-          "headline": "Organize Any Tiny Cabinet in 45 Minutes for Under $35",
+          "headline": "Organize Any Tiny Cabinet in 45 Minutes Under $30",
           "retention_ctr_score": 100,
           "checks": {
             "has_number_or_price_anchor": true,
