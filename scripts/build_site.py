@@ -295,7 +295,7 @@ def build_site() -> None:
 
     # 4. Compliance & E-E-A-T pages (About, Affiliate Disclosure, Privacy Policy)
     starter_links = "".join(
-        f'<li><a class="text-link" href="projects/{p["slug"]}.html">{p["short_title"]}</a> &mdash; {p["specs"]["budget"]} &bull; {p["specs"]["time"]}</li>'
+        f'<li><a class="text-link" href="projects/{p["slug"]}.html">{p["short_title"]}</a> ({p["specs"]["budget"]} &bull; {p["specs"]["time"]})</li>'
         for p in projects[:3]
     )
     legal_tpl = env.get_template("legal.html")

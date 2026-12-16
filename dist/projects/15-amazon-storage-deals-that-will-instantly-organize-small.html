@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=cd8222f1" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=a992282e" />
   
 <script type="application/ld+json">
 {
@@ -718,9 +718,16 @@
     function updateCounter() {
       var done = document.querySelectorAll('.step-card.done').length;
       if (counter) {
-        counter.textContent = done === 0
-          ? '0 / ' + cards.length + ' done \u2014 tap any step'
-          : done + ' / ' + cards.length + ' steps completed';
+        if (done === 0) {
+          counter.textContent = '0 / ' + cards.length + ' done \u2014 tap any step';
+          counter.classList.remove('pill-sage');
+        } else if (done === cards.length && cards.length > 0) {
+          counter.textContent = 'All ' + cards.length + ' steps done \u2014 project complete!';
+          counter.classList.add('pill-sage');
+        } else {
+          counter.textContent = done + ' / ' + cards.length + ' steps completed';
+          counter.classList.remove('pill-sage');
+        }
       }
       if (resetBtn) resetBtn.hidden = done === 0;
     }

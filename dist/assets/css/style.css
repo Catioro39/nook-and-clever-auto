@@ -529,8 +529,8 @@ h1, h2, h3, .serif {
 }
 .project-card[hidden] { display: none; }
 .project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
 .card-media {
   position: relative;
@@ -544,7 +544,7 @@ h1, h2, h3, .serif {
   object-fit: cover;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.project-card:hover .card-media img { transform: scale(1.04); }
+.project-card:hover .card-media img { transform: scale(1.025); }
 .card-budget-tag {
   position: absolute;
   top: 12px;
@@ -643,7 +643,8 @@ h1, h2, h3, .serif {
 .author-avatar {
   width: 72px;
   height: 72px;
-  border-radius: 50%;
+  border-radius: 14px;
+  border: 1px solid var(--stone);
   object-fit: cover;
   flex-shrink: 0;
 }
