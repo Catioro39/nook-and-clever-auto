@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -23,17 +23,17 @@
   .scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(31,29,26,0.18) 0%, rgba(31,29,26,0.28) 42%, rgba(31,29,26,0.68) 100%);
+    background: linear-gradient(180deg, rgba(24,21,18,0.12) 0%, rgba(24,21,18,0.0) 48%, rgba(24,21,18,0.68) 100%);
   }
   .top-pill {
     position: absolute;
     top: 44px;
-    left: 52px;
-    background: #C45D3E;
+    left: 50px;
+    background: #A6472B;
     color: #FFF;
     padding: 13px 28px;
     border-radius: 999px;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -41,62 +41,57 @@
   }
   .sheet {
     position: absolute;
-    left: 48px;
-    right: 48px;
-    bottom: 48px;
-    background: rgba(250, 247, 242, 0.97);
-    border: 2px solid #E2D7C6;
-    border-radius: 26px;
-    padding: 46px 50px 42px;
-    box-shadow: 0 28px 70px rgba(15, 13, 11, 0.45);
+    left: 46px;
+    right: 46px;
+    bottom: 44px;
+    background: rgba(250, 247, 242, 0.96);
+    border-radius: 24px;
+    padding: 36px 42px 34px;
+    box-shadow: 0 24px 60px rgba(15, 13, 11, 0.42);
   }
   h1 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 56px;
+    font-size: 58px;
     font-weight: 700;
-    line-height: 1.12;
+    line-height: 1.09;
+    letter-spacing: -0.02em;
     color: #1F1D1A;
-    margin-bottom: 14px;
+    margin-bottom: 22px;
   }
-  .sub {
-    font-size: 24px;
-    color: #5A534A;
-    margin-bottom: 26px;
-  }
-  .checklist {
-    list-style: none;
-    display: grid;
-    gap: 14px;
-    margin-bottom: 30px;
-  }
-  .checklist li {
+  .teaser-pills {
     display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .teaser-item {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
     background: #EFE8DD;
-    border-radius: 14px;
-    padding: 16px 22px;
-    font-size: 25px;
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-size: 22px;
     font-weight: 700;
     color: #1F1D1A;
   }
   .check-dot {
-    width: 34px;
-    height: 34px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    background: #486557;
+    background: #3F5B4D;
     color: #FFF;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 16px;
     flex-shrink: 0;
   }
   .footer-bar {
     background: #1F1D1A;
     color: #FAF7F2;
-    border-radius: 14px;
-    padding: 20px 28px;
+    border-radius: 999px;
+    padding: 18px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -104,10 +99,11 @@
     font-weight: 700;
   }
   .footer-bar span.cta {
-    color: #E8967B;
+    color: #F2B59C;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-size: 20px;
+    font-weight: 800;
   }
 </style>
 </head>
@@ -117,15 +113,14 @@
   <div class="top-pill">{{ variant.hook_badge }}</div>
   <div class="sheet">
     <h1>{{ variant.headline }}</h1>
-    <div class="sub">{{ variant.subheadline }}</div>
-    <ul class="checklist">
-      {% for item in checklist_items %}
-      <li><span class="check-dot">&#10003;</span><span>{{ item }}</span></li>
+    <div class="teaser-pills">
+      {% for item in checklist_items[:2] %}
+      <span class="teaser-item"><span class="check-dot">&#10003;</span><span>{{ item }}</span></span>
       {% endfor %}
-    </ul>
+    </div>
     <div class="footer-bar">
-      <span>{{ brand.domain }}</span>
-      <span class="cta">Full Tutorial &amp; Links &rarr;</span>
+      <span>{{ brand.brand_name }}</span>
+      <span class="cta">See Full List &amp; Exact Sizes &rarr;</span>
     </div>
   </div>
 </body>

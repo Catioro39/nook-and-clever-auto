@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -16,45 +16,38 @@
   }
   .header-block {
     background: #FAF7F2;
-    padding: 54px 62px 44px;
+    padding: 46px 58px 36px;
     border-bottom: 4px solid #1F1D1A;
   }
   .top-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
   .brand-name {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 700;
-    color: #1F1D1A;
+    color: #5A534A;
   }
   .pill {
     background: {{ accent_color }};
     color: #FAF7F2;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    padding: 10px 22px;
+    padding: 10px 24px;
     border-radius: 999px;
   }
   h1 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 64px;
+    font-size: 70px;
     font-weight: 700;
-    line-height: 1.09;
-    letter-spacing: -0.02em;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
     color: #1F1D1A;
-    margin-bottom: 18px;
-  }
-  .sub {
-    font-size: 26px;
-    font-weight: 500;
-    color: #5A534A;
-    line-height: 1.35;
   }
   .photo-wrap {
     flex: 1;
@@ -68,25 +61,17 @@
   }
   .cta-float {
     position: absolute;
-    bottom: 42px;
-    left: 52px;
-    right: 52px;
-    background: rgba(31, 29, 26, 0.9);
+    bottom: 40px;
+    right: 44px;
+    background: rgba(31, 29, 26, 0.90);
     color: #FAF7F2;
     border-radius: 999px;
-    padding: 20px 34px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-  }
-  .cta-float span.arrow {
-    color: #E8967B;
+    padding: 18px 32px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 20px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.30);
   }
 </style>
 </head>
@@ -97,14 +82,10 @@
       <div class="pill">{{ variant.hook_badge }}</div>
     </div>
     <h1>{{ variant.headline }}</h1>
-    <div class="sub">{{ variant.subheadline }}</div>
   </div>
   <div class="photo-wrap">
     <img src="{{ hero_uri }}" alt="" />
-    <div class="cta-float">
-      <span>{{ brand.domain }}</span>
-      <span class="arrow">Read Full Tutorial &rarr;</span>
-    </div>
+    <div class="cta-float">Full Tutorial &amp; Links &rarr;</div>
   </div>
 </body>
 </html>

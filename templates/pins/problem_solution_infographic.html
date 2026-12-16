@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -16,7 +16,7 @@
     flex-direction: column;
   }
   .top-band {
-    padding: 46px 56px 34px;
+    padding: 40px 54px 28px;
     background: #FAF7F2;
     border-bottom: 3px solid #E2D7C6;
   }
@@ -24,12 +24,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .brand {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
+    color: #5A534A;
   }
   .pill {
     background: {{ accent_color }};
@@ -43,9 +44,9 @@
   }
   h1 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 58px;
+    font-size: 62px;
     font-weight: 700;
-    line-height: 1.09;
+    line-height: 1.07;
     letter-spacing: -0.02em;
   }
   .photo-mid {
@@ -60,30 +61,28 @@
   }
   .info-panel {
     background: #FAF7F2;
-    padding: 34px 48px 36px;
+    padding: 28px 46px 32px;
     border-top: 3px solid #1F1D1A;
   }
   .compare-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
+    gap: 18px;
+    margin-bottom: 20px;
   }
   .box {
     border-radius: 16px;
-    padding: 22px 24px;
+    padding: 20px 22px;
     font-size: 22px;
-    line-height: 1.34;
+    line-height: 1.32;
     font-weight: 600;
   }
   .box-bad {
     background: #F6E6E1;
-    border: 2px solid #D99B89;
     color: #4A1E12;
   }
   .box-good {
     background: #E4EFE9;
-    border: 2px solid #7CA18E;
     color: #163024;
   }
   .box-label {
@@ -91,13 +90,13 @@
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     display: block;
   }
   .cta-bar {
     background: #1F1D1A;
     color: #FAF7F2;
-    border-radius: 14px;
+    border-radius: 999px;
     padding: 18px 28px;
     display: flex;
     justify-content: space-between;
@@ -106,10 +105,11 @@
     font-weight: 700;
   }
   .cta-bar span.hook {
-    color: #E8967B;
-    font-size: 19px;
+    color: #F2B59C;
+    font-size: 20px;
     text-transform: uppercase;
     letter-spacing: 0.1em;
+    font-weight: 800;
   }
 </style>
 </head>
@@ -136,7 +136,7 @@
       </div>
     </div>
     <div class="cta-bar">
-      <span>{{ brand.domain }}</span>
+      <span>{{ brand.brand_name }}</span>
       <span class="hook">{{ variant.subheadline }} &rarr;</span>
     </div>
   </div>

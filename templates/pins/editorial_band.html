@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -20,92 +20,81 @@
     height: 100%;
     object-fit: cover;
   }
-  .vignette {
+  .top-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(31,29,26,0.12) 0%, rgba(31,29,26,0.22) 50%, rgba(31,29,26,0.38) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(24, 21, 18, 0.86) 0%,
+      rgba(24, 21, 18, 0.52) 26%,
+      rgba(24, 21, 18, 0.0) 46%,
+      rgba(24, 21, 18, 0.0) 78%,
+      rgba(24, 21, 18, 0.65) 100%
+    );
   }
-  .center-band {
+  .top-copy {
     position: absolute;
-    top: 50%;
-    left: 56px;
-    right: 56px;
-    transform: translateY(-50%);
-    background: rgba(250, 247, 242, 0.95);
-    border: 2px solid rgba(226, 215, 198, 0.95);
-    border-radius: 22px;
-    padding: 52px 54px 46px;
-    text-align: center;
-    box-shadow: 0 28px 70px rgba(18, 16, 14, 0.34);
+    top: 52px;
+    left: 58px;
+    right: 58px;
   }
   .hook-pill {
     display: inline-block;
     background: {{ accent_color }};
     color: #FAF7F2;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 11px 24px;
+    padding: 12px 26px;
     border-radius: 999px;
-    margin-bottom: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   }
   h1 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 64px;
+    font-size: 74px;
     font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: #1F1D1A;
-    margin-bottom: 22px;
-  }
-  .sub {
-    font-size: 28px;
-    font-weight: 500;
-    line-height: 1.4;
-    color: #5A534A;
-    margin-bottom: 30px;
-  }
-  .divider {
-    width: 96px;
-    height: 4px;
-    background: #C45D3E;
-    margin: 0 auto 24px;
-    border-radius: 2px;
-  }
-  .domain {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #1F1D1A;
-  }
-  .top-brand {
-    position: absolute;
-    top: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(31, 29, 26, 0.78);
+    line-height: 1.07;
+    letter-spacing: -0.022em;
     color: #FAF7F2;
-    padding: 12px 28px;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.42);
+  }
+  .bottom-pill {
+    position: absolute;
+    bottom: 44px;
+    left: 58px;
+    right: 58px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250, 247, 242, 0.94);
+    color: #1F1D1A;
+    padding: 18px 30px;
     border-radius: 999px;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.30);
+  }
+  .bottom-pill span.cta {
+    color: #A6472B;
     text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 21px;
   }
 </style>
 </head>
 <body>
   <img class="bg-photo" src="{{ hero_uri }}" alt="" />
-  <div class="vignette"></div>
-  <div class="top-brand">{{ brand.brand_name }}</div>
-  <div class="center-band">
+  <div class="top-scrim"></div>
+  <div class="top-copy">
     <div class="hook-pill">{{ variant.hook_badge }}</div>
     <h1>{{ variant.headline }}</h1>
-    <div class="sub">{{ variant.subheadline }}</div>
-    <div class="divider"></div>
-    <div class="domain">{{ brand.domain }}</div>
+  </div>
+  <div class="bottom-pill">
+    <span>{{ brand.brand_name }}</span>
+    <span class="cta">Exact Sizes &amp; Supplies &rarr;</span>
   </div>
 </body>
 </html>

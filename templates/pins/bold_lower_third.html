@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -23,98 +23,73 @@
   .gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(22,20,17,0.16) 0%, rgba(22,20,17,0.08) 38%, rgba(22,20,17,0.78) 66%, rgba(22,20,17,0.96) 100%);
+    background: linear-gradient(180deg, rgba(22,20,17,0.0) 0%, rgba(22,20,17,0.0) 52%, rgba(22,20,17,0.78) 76%, rgba(22,20,17,0.95) 100%);
   }
-  .brand-top {
+  .top-tag {
     position: absolute;
-    top: 46px;
-    left: 56px;
-    right: 56px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .brand-chip {
-    background: rgba(250, 247, 242, 0.92);
+    top: 44px;
+    left: 52px;
+    background: rgba(250, 247, 242, 0.94);
     color: #1F1D1A;
     padding: 12px 26px;
     border-radius: 999px;
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 26px;
-    font-weight: 700;
-  }
-  .specs-chip {
-    background: rgba(31, 29, 26, 0.8);
-    color: #FAF7F2;
-    padding: 12px 24px;
-    border-radius: 999px;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
   }
   .bottom-content {
     position: absolute;
-    left: 60px;
-    right: 60px;
-    bottom: 62px;
+    left: 58px;
+    right: 58px;
+    bottom: 54px;
     color: #FAF7F2;
   }
   .pill {
     display: inline-block;
-    background: #C45D3E;
+    background: #A6472B;
     color: #FFF;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 12px 26px;
+    padding: 11px 24px;
     border-radius: 999px;
-    margin-bottom: 26px;
+    margin-bottom: 20px;
   }
   h1 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 68px;
+    font-size: 74px;
     font-weight: 700;
-    line-height: 1.09;
-    letter-spacing: -0.02em;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
     color: #FAF7F2;
-    margin-bottom: 22px;
-  }
-  .sub {
-    font-size: 28px;
-    font-weight: 500;
-    color: #DFD7CB;
-    line-height: 1.38;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
   }
   .footer-rule {
     border-top: 2px solid rgba(250, 247, 242, 0.28);
-    padding-top: 22px;
+    padding-top: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 22px;
     font-weight: 800;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #E8C58E;
+    color: #F2C992;
   }
 </style>
 </head>
 <body>
   <img class="bg" src="{{ hero_uri }}" alt="" />
   <div class="gradient"></div>
-  <div class="brand-top">
-    <div class="brand-chip">{{ brand.brand_name }}</div>
-    <div class="specs-chip">{{ project.specs.budget }} &bull; {{ project.specs.time }}</div>
-  </div>
+  <div class="top-tag">{{ project.specs.budget }} &bull; {{ project.specs.time }}</div>
   <div class="bottom-content">
     <div class="pill">{{ variant.hook_badge }}</div>
     <h1>{{ variant.headline }}</h1>
-    <div class="sub">{{ variant.subheadline }}</div>
     <div class="footer-rule">
-      <span>{{ brand.domain }}</span>
+      <span>{{ brand.brand_name }}</span>
       <span>Step-by-Step Guide &rarr;</span>
     </div>
   </div>
