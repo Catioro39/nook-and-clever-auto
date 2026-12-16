@@ -108,8 +108,8 @@
       <div class="supply-list">
         {% for item in project.core_supplies %}
         <div class="supply-item {{ 'is-featured' if loop.first else '' }} has-photo">
-          <div class="supply-thumb">
-            <img src="{{ root_prefix }}{{ item.image }}" alt="{{ item.name }} blueprint diagram" loading="lazy" />
+          <div class="supply-thumb {{ 'is-photo' if item.is_product_photo else '' }}">
+            <img src="{{ root_prefix }}{{ item.image }}" alt="{{ item.name if item.is_product_photo else item.name ~ ' blueprint diagram' }}" loading="lazy" />
           </div>
           <div>
             <span class="pill {{ 'pill-ochre' if loop.first else 'pill-sage' }}">
@@ -146,8 +146,8 @@
       <div class="supply-list">
         {% for item in project.optional_supplies %}
         <div class="supply-item has-photo">
-          <div class="supply-thumb">
-            <img src="{{ root_prefix }}{{ item.image }}" alt="{{ item.name }} blueprint diagram" loading="lazy" />
+          <div class="supply-thumb {{ 'is-photo' if item.is_product_photo else '' }}">
+            <img src="{{ root_prefix }}{{ item.image }}" alt="{{ item.name if item.is_product_photo else item.name ~ ' blueprint diagram' }}" loading="lazy" />
           </div>
           <div>
             <span class="pill">Optional Upgrade</span>

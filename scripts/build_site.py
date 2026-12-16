@@ -66,10 +66,16 @@ def resolve_amazon_url(
     return search_url, search_url, False
 
 
-def resolve_supply_icon(supply: dict) -> str:
+def resolve_supply_icon(supply: dict, resolved_url: str = "") -> tuple[str, bool]:
     explicit = (supply.get("image") or "").strip()
     if explicit:
-        return explicit
+        return explicit, not explicit.lower().endswith(".svg")
+    match = re.search(r"/dp/([A-Z0-9]{10})", resolved_url or "")
+    if match:
+        asin = match.group(1)
+        rel_photo = f"assets/images/supplies/{asin}.jpg"
+        if (ASSETS_DIR / "images" / "supplies" / f"{asin}.jpg").exists():
+            return rel_photo, True
     name = (supply.get("name") or "").lower()
     rules = [
         ("cart", ("rolling", "cart")),
@@ -99,8 +105,8 @@ def resolve_supply_icon(supply: dict) -> str:
     ]
     for icon_name, keywords in rules:
         if any(kw in name for kw in keywords):
-            return f"assets/icons/supplies/{icon_name}.svg"
-    return "assets/icons/supplies/basket.svg"
+            return f"assets/icons/supplies/{icon_name}.svg", False
+    return "assets/icons/supplies/basket.svg", False
 
 
 def parse_usd(value: str) -> int:
@@ -207,7 +213,9 @@ def build_site() -> None:
             item["resolved_url"] = url
             item["search_url"] = search_url
             item["is_direct_url"] = is_direct
-            item["image"] = resolve_supply_icon(item)
+            img_path, is_photo = resolve_supply_icon(item, url)
+            item["image"] = img_path
+            item["is_product_photo"] = is_photo
         proj["browse_more_url"] = (
             f"https://www.amazon.com/s?k={quote_plus(proj['short_title'] + ' renter organizer')}&tag={amazon_tag}"
         )
