@@ -1137,6 +1137,7 @@ h1, h2, h3, .serif {
 
 @media (max-width: 480px) {
   .brand-sub { display: none; }
+  .breadcrumb-sep-last, .breadcrumb-current { display: none; }
 }
 
 @media print {

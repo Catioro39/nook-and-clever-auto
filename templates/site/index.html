@@ -40,7 +40,7 @@
       <div class="guides-tools">
         <div class="search-wrap">
           <label class="sr-only" for="guide-search">Search DIY guides</label>
-          <input id="guide-search" class="search-input" type="search" placeholder="Search sink, laundry, IKEA..." autocomplete="off" />
+          <input id="guide-search" class="search-input" type="search" placeholder="Search sink, laundry, IKEA... ( / )" autocomplete="off" />
           <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
         </div>
         <span class="pill pill-terra">Every guide under $50</span>
@@ -168,7 +168,20 @@
       });
     });
 
-    if (search) search.addEventListener('input', applyFilters);
+    if (search) {
+      search.addEventListener('input', applyFilters);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var active = document.activeElement;
+          var tag = (active && active.tagName || '').toLowerCase();
+          if (tag !== 'input' && tag !== 'textarea' && (!active || !active.isContentEditable)) {
+            e.preventDefault();
+            search.focus();
+            search.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+    }
     if (clearBtn) {
       clearBtn.addEventListener('click', function () {
         if (search) { search.value = ''; search.focus(); }

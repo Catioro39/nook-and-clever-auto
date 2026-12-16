@@ -17,8 +17,8 @@
       <a href="{{ root_prefix }}index.html">Home</a>
       <span aria-hidden="true">/</span>
       <a href="{{ root_prefix }}boards/{{ board.slug }}.html">{{ board.short_label }}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{{ project.short_title }}</span>
+      <span class="breadcrumb-sep-last" aria-hidden="true">/</span>
+      <span class="breadcrumb-current" aria-current="page">{{ project.short_title }}</span>
     </nav>
 
     <div class="article-top-stack">

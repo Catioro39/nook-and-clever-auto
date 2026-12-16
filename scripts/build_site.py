@@ -307,7 +307,7 @@ def build_site() -> None:
             f"Meet {brand['founder_persona']['name']} and see how {brand['brand_name']} tests renter-safe small-space DIY projects under $50.",
             f"""
             <div class="author-card" id="clara">
-              <img class="author-avatar" src="assets/brand/brand-logo.jpg" alt="{brand['founder_persona']['name']}" />
+              <img class="author-avatar" src="assets/brand/clara-bennett.jpg" alt="{brand['founder_persona']['name']}" />
               <div>
                 <h2>{brand['founder_persona']['name']}</h2>
                 <p class="author-role">{brand['founder_persona']['role']}</p>
@@ -373,6 +373,32 @@ def build_site() -> None:
         )
         (DIST_DIR / filename).write_text(html, encoding="utf-8")
         urls_for_sitemap.append((canonical, today))
+
+    # 4b. Branded 404.html for Netlify
+    not_found_html = legal_tpl.render(
+        brand=brand,
+        boards=boards,
+        active_nav="",
+        root_prefix="/",
+        eyebrow="404",
+        heading="Page Not Found",
+        body_html=f"""
+        <p>We could not find that guide or page. It may have moved, or the URL may have a typo.</p>
+        <h2>Popular Under-$50 Guides</h2>
+        <ul>
+          {starter_links.replace('href="projects/', 'href="/projects/')}
+        </ul>
+        <div class="btn-row" style="margin-top:24px;">
+          <a class="btn btn-primary" href="/index.html">Explore All {len(projects)} Guides &rarr;</a>
+        </div>
+        """,
+        page_title=f"Page Not Found | {brand['brand_name']}",
+        meta_description=f"Page not found on {brand['brand_name']}. Browse our small-space DIY and renter makeover guides.",
+        canonical_url=f"{site_url}/404.html",
+        og_type="website",
+        og_image=f"{site_url}/assets/brand/pinterest-banner.jpg",
+    )
+    (DIST_DIR / "404.html").write_text(not_found_html, encoding="utf-8")
 
     # 5. sitemap.xml
     sitemap_entries = "\n".join(

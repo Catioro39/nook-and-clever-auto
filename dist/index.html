@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=a992282e" />
+  <link rel="stylesheet" href="assets/css/style.css?v=71b64cee" />
   
 </head>
 <body class="">
@@ -122,7 +122,7 @@
           <span>45 Minutes</span>
         </div>
         <h1>4 No-Drill Amazon Storage Deals Under $20 Each (Cabinet Reset)</h1>
-        <p>Double cramped apartment cabinet space in 45 minutes with 4 renter-safe Amazon storage deals—each under $20, with a $30 core kit and zero drilling.</p>
+        <p>Double cramped apartment cabinet space in 45 minutes with 4 renter-safe Amazon storage deals, each under $20, with zero drilling.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">Read Guide &amp; Supplies &rarr;</a>
           <a class="btn btn-outline" href="#all-guides">Browse All 8 Guides</a>
@@ -149,7 +149,7 @@
       <div class="guides-tools">
         <div class="search-wrap">
           <label class="sr-only" for="guide-search">Search DIY guides</label>
-          <input id="guide-search" class="search-input" type="search" placeholder="Search sink, laundry, IKEA..." autocomplete="off" />
+          <input id="guide-search" class="search-input" type="search" placeholder="Search sink, laundry, IKEA... ( / )" autocomplete="off" />
           <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
         </div>
         <span class="pill pill-terra">Every guide under $50</span>
@@ -184,7 +184,7 @@
   data-board="under-30-amazon-finds"
   data-secondary-board="renter-kitchen-bath"
   data-featured="true"
-  data-search="4 no-drill amazon storage deals under $20 each (cabinet reset) 4 small-space storage deals under $20 double cramped apartment cabinet space in 45 minutes with 4 renter-safe amazon storage deals—each under $20, with a $30 core kit and zero drilling. under $30 finds">
+  data-search="4 no-drill amazon storage deals under $20 each (cabinet reset) 4 small-space storage deals under $20 double cramped apartment cabinet space in 45 minutes with 4 renter-safe amazon storage deals, each under $20, with zero drilling. under $30 finds">
   <a class="card-media" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">
     <img src="assets/photos/amazon-storage-deals-hero.jpg" alt="4 No-Drill Amazon Storage Deals Under $20 Each (Cabinet Reset)" loading="lazy" />
     <span class="card-budget-tag">Under $20/ea &bull; 45 Minutes</span>
@@ -195,7 +195,7 @@
       <span class="card-rf">100% No-Drill</span>
     </div>
     <h3><a class="card-title-link" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">4 Small-Space Storage Deals Under $20</a></h3>
-    <p>Double cramped apartment cabinet space in 45 minutes with 4 renter-safe Amazon storage deals—each under $20, with a $30 core kit and zero drilling.</p>
+    <p>Double cramped apartment cabinet space in 45 minutes with 4 renter-safe Amazon storage deals, each under $20, with zero drilling.</p>
     <div class="card-footer">
       <span>4 supplies linked</span>
       <a class="card-cta" href="projects/15-amazon-storage-deals-that-will-instantly-organize-small.html">Open Guide &rarr;</a>
@@ -602,7 +602,20 @@
       });
     });
 
-    if (search) search.addEventListener('input', applyFilters);
+    if (search) {
+      search.addEventListener('input', applyFilters);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var active = document.activeElement;
+          var tag = (active && active.tagName || '').toLowerCase();
+          if (tag !== 'input' && tag !== 'textarea' && (!active || !active.isContentEditable)) {
+            e.preventDefault();
+            search.focus();
+            search.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+    }
     if (clearBtn) {
       clearBtn.addEventListener('click', function () {
         if (search) { search.value = ''; search.focus(); }
