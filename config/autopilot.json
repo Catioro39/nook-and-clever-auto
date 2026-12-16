@@ -1,8 +1,8 @@
 {
-  "paused": false,
+  "paused": true,
   "pause_weekly": false,
   "pause_daily_publish": false,
-  "last_update_id": 0,
-  "updated_at_utc": "",
-  "updated_by_command": ""
+  "last_update_id": 575695715,
+  "updated_at_utc": "2026-12-16 06:44 UTC",
+  "updated_by_command": "/stop"
 }
