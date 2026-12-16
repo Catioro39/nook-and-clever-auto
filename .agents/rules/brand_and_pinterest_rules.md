@@ -17,3 +17,5 @@ When creating or updating articles, pins, copy, or templates in this workspace:
    - Never generate identical pins for the same URL. Each article should rotate across distinct templates (`editorial_band`, `split_collage`, `magazine_cover`, `checklist_teaser`, `bold_lower_third`).
    - Keep recommended posting cadence at **3–5 fresh pins/day** max, spaced at least **7 days** apart for the same destination URL.
    - Always include click-driving curiosity/value hooks on pins (budget, number of hacks, time, or "Full Supply List & Tutorial") rather than plain unlabeled aesthetic photos.
+5. **Product-First Workflow for New Guides:**
+   - Before generating the hero photo for any new guide, first select 2–4 real, in-stock US Amazon products with verified `/dp/<ASIN>` URLs (stored in `config/amazon_links.json` or `amazon_url`), then prompt Nano Banana to stage the editorial interior photograph faithfully depicting those exact products (matching color, material, and form factor) so clicks land on the exact pictured item.
