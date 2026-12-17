@@ -32,7 +32,11 @@ LIVE_FEEDS = [
     ("Young House Love (DIY)", "https://www.younghouselove.com/feed/"),
     ("A Beautiful Mess (DIY)", "https://abeautifulmess.com/feed"),
     ("Google News: Small Space Organization", "https://news.google.com/rss/search?q=small+space+organization+renter+friendly+budget+amazon&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News: Viral Renter & Small-Space Hacks (7d)", "https://news.google.com/rss/search?q=(%22renter+friendly%22+OR+%22small+space%22+OR+%22amazon+home+finds%22+OR+%22ikea+hack%22)+when:7d&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News: Trending Home Organization (7d)", "https://news.google.com/rss/search?q=(%22home+organization%22+OR+%22pantry+organization%22+OR+%22closet+organization%22+OR+%22under+sink%22)+when:7d&hl=en-US&gl=US&ceid=US:en"),
 ]
+
+OFF_TOPIC_TERMS = ("congress", "digital signage", "band", "album", "concert", "tour dates", "election", "stock market")
 
 # Proven EVERGREEN high-CTR, high-Amazon-conversion Pinterest DIY clusters in our exact niche
 EVERGREEN_NICHE_WINNERS = [
@@ -207,9 +211,13 @@ def run() -> dict:
                 if not title:
                     continue
                 blob = f"{title} {summary}".lower()
+                if any(bad in blob for bad in OFF_TOPIC_TERMS):
+                    continue
                 board = map_board(blob, boards)
                 buyer_hits = sum(1 for k in BUYER_TERMS if k in blob)
                 trend_hits = sum(1 for k in TREND_2026_TERMS if k in blob)
+                if buyer_hits == 0 and trend_hits == 0:
+                    continue
                 overlap = calc_novelty_overlap(title, existing_sets)
                 seasonal_pts = 14 if board["id"] in season_boost_boards else 0
                 gap_pts = 10 if board_counts.get(board["id"], 0) == 0 else 0
