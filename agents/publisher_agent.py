@@ -30,7 +30,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agents.telegram_control import check_and_alert_low_inventory
+from agents.telegram_control import (
+    can_send_throttled_alert,
+    check_and_alert_low_inventory,
+    mark_throttled_alert_sent,
+)
 from agents.telegram_notifier import send_telegram
 
 CONFIG_DIR = ROOT / "config"
@@ -185,9 +189,14 @@ def run(mode: str = "plan", max_pins: int = 3) -> dict:
         token = load_env_token()
         if not token:
             api_status = "missing_token_set_PINTEREST_ACCESS_TOKEN_in_env"
-            msg = "Publicação automática ignorada: PINTEREST_ACCESS_TOKEN não configurado nos Secrets/env."
+            msg = (
+                "Publicação automática ignorada: `PINTEREST_ACCESS_TOKEN` não configurado nos Secrets/env.\n"
+                "Se estiver usando só o RSS Auto-Publish do Pinterest, envie /pausar_pins para desativar este aviso."
+            )
             print(f"[Agent 5: Publisher] {msg}")
-            send_telegram(msg, level="WARN")
+            if can_send_throttled_alert("last_missing_token_alert_utc", cooldown_hours=24):
+                if send_telegram(msg, level="WARN"):
+                    mark_throttled_alert_sent("last_missing_token_alert_utc")
         else:
             api_status = "executed"
             try:

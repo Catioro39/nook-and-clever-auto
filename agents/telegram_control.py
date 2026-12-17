@@ -46,6 +46,7 @@ DEFAULT_STATE = {
     "updated_at_utc": "",
     "updated_by_command": "",
     "last_low_stock_alert_utc": "",
+    "last_missing_token_alert_utc": "",
 }
 
 
@@ -245,6 +246,29 @@ def _parse_utc_stamp(raw: str) -> datetime | None:
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except ValueError:
         return None
+
+
+def can_send_throttled_alert(
+    key: str,
+    state_path: Path = AUTOPILOT_PATH,
+    cooldown_hours: int = 24,
+) -> bool:
+    """Return True if at least cooldown_hours have elapsed since state[key]."""
+    state = load_state(state_path)
+    last_dt = _parse_utc_stamp(state.get(key, ""))
+    if not last_dt:
+        return True
+    return (datetime.now(timezone.utc) - last_dt) >= timedelta(hours=cooldown_hours)
+
+
+def mark_throttled_alert_sent(
+    key: str,
+    state_path: Path = AUTOPILOT_PATH,
+) -> None:
+    """Persist current UTC timestamp under state[key] so alert cooldown survives across runs."""
+    state = load_state(state_path)
+    state[key] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    save_state(state, state_path)
 
 
 def check_and_alert_low_inventory(

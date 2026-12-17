@@ -63,10 +63,12 @@ jobs:
         run: |
           git config user.name "nook-and-clever-bot"
           git config user.email "bot@nookandclever.local"
-          git add data/publish_ledger.json data/pipeline/05_publish_queue.json config/autopilot.json
+          for f in data/publish_ledger.json data/pipeline/05_publish_queue.json config/autopilot.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(publisher): record published pin in anti-ban ledger"
-            git push
+            git push || (git pull --rebase && git push)
           fi
 
       - name: Notify Telegram on failure
