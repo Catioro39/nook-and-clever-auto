@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "nook-and-clever-bot"
           git config user.email "bot@nookandclever.local"
-          git add data/publish_ledger.json data/pipeline/05_publish_queue.json
+          git add data/publish_ledger.json data/pipeline/05_publish_queue.json config/autopilot.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(publisher): record published pin in anti-ban ledger"
             git push

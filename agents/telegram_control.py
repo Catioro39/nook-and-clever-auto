@@ -11,24 +11,32 @@ Supported commands (from the authorized chat only):
   /pausar_semanal  - Pauses only the weekly guide/pin factory
   /pausar_pins     - Pauses only the daily Pinterest API publisher
   /retomar         - Resumes all paused automations
-  /status          - Reports current autopilot state and published guide count
+  /status          - Reports current autopilot state and inventory counts
+  /estoque         - Reports pins queue, reserve guides, direct ASIN links & photos
   /ajuda           - Shows available commands
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUTOPILOT_PATH = ROOT / "config" / "autopilot.json"
 CONTENT_DIR = ROOT / "content" / "projects"
+RESERVE_DIR = ROOT / "content" / "reserve"
+SCHEDULE_CSV = ROOT / "output" / "pinterest_schedule.csv"
+LEDGER_PATH = ROOT / "data" / "publish_ledger.json"
+AMAZON_LINKS_PATH = ROOT / "config" / "amazon_links.json"
+SUPPLIES_IMG_DIR = ROOT / "assets" / "images" / "supplies"
 
 DEFAULT_STATE = {
     "paused": False,
@@ -37,6 +45,7 @@ DEFAULT_STATE = {
     "last_update_id": 0,
     "updated_at_utc": "",
     "updated_by_command": "",
+    "last_low_stock_alert_utc": "",
 }
 
 
@@ -99,10 +108,174 @@ def send_reply(token: str, chat_id: str, text: str) -> bool:
     return bool(res and res.get("ok"))
 
 
+def collect_inventory_metrics() -> dict:
+    """Compute live counts for pins queue, reserve guides, direct Amazon links, and 512x512 product photos."""
+    guides_files = sorted(CONTENT_DIR.glob("*.json")) if CONTENT_DIR.exists() else []
+    reserve_files = sorted(RESERVE_DIR.glob("*.json")) if RESERVE_DIR.exists() else []
+    guides_count = len(guides_files)
+    reserve_count = len(reserve_files)
+
+    published_files: set[str] = set()
+    if LEDGER_PATH.exists():
+        try:
+            ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+            for row in ledger.get("published", []):
+                pfile = (row.get("pin_image_file") or "").strip()
+                if pfile:
+                    published_files.add(pfile)
+        except Exception:
+            pass
+
+    scheduled_rows: list[dict] = []
+    if SCHEDULE_CSV.exists():
+        try:
+            with SCHEDULE_CSV.open("r", encoding="utf-8", newline="") as fh:
+                scheduled_rows = list(csv.DictReader(fh))
+        except Exception:
+            scheduled_rows = []
+
+    total_pins_scheduled = len(scheduled_rows)
+    unpublished_pins = sum(
+        1
+        for r in scheduled_rows
+        if (r.get("pin_image_file") or "").strip() not in published_files
+    )
+    days_of_pins_left = round(unpublished_pins / 3.0, 1)
+
+    overrides: dict[str, str] = {}
+    if AMAZON_LINKS_PATH.exists():
+        try:
+            raw_ov = json.loads(AMAZON_LINKS_PATH.read_text(encoding="utf-8"))
+            if isinstance(raw_ov, dict):
+                overrides = {k: str(v).strip() for k, v in raw_ov.items() if not str(k).startswith("_")}
+        except Exception:
+            pass
+
+    asin_re = re.compile(r"/dp/([A-Z0-9]{10})")
+    unique_asins: set[str] = set()
+    for url in overrides.values():
+        m = asin_re.search(url)
+        if m:
+            unique_asins.add(m.group(1))
+
+    total_supplies = 0
+    direct_linked_supplies = 0
+    for gf in guides_files:
+        try:
+            proj = json.loads(gf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for item in proj.get("supplies", []):
+            total_supplies += 1
+            query = (item.get("amazon_query") or item.get("name") or "").strip()
+            candidate = (item.get("amazon_url") or "").strip()
+            if not candidate or "/s?" in candidate or "/s/" in candidate:
+                candidate = overrides.get(query, "").strip()
+            m = asin_re.search(candidate)
+            if m:
+                direct_linked_supplies += 1
+                unique_asins.add(m.group(1))
+
+    unlinked_supplies = max(0, total_supplies - direct_linked_supplies)
+    photos_ready = sum(1 for asin in unique_asins if (SUPPLIES_IMG_DIR / f"{asin}.jpg").exists())
+    missing_photos = max(0, len(unique_asins) - photos_ready)
+
+    reasons: list[str] = []
+    if unpublished_pins <= 6:
+        reasons.append(f"Fila de pins baixa ({unpublished_pins} inéditos restantes ≈ {days_of_pins_left} dias a 3/dia)")
+    if reserve_count == 0:
+        reasons.append("Cofre Reserva zerado (0 guias de backup)")
+    if unlinked_supplies > 0:
+        reasons.append(f"{unlinked_supplies} produto(s) sem link direto /dp/ASIN")
+    if missing_photos > 0:
+        reasons.append(f"{missing_photos} produto(s) sem foto 512×512 de estúdio")
+
+    return {
+        "guides_count": guides_count,
+        "reserve_count": reserve_count,
+        "total_pins_scheduled": total_pins_scheduled,
+        "unpublished_pins": unpublished_pins,
+        "days_of_pins_left": days_of_pins_left,
+        "total_supplies": total_supplies,
+        "direct_linked_supplies": direct_linked_supplies,
+        "unlinked_supplies": unlinked_supplies,
+        "unique_asins": len(unique_asins),
+        "photos_ready": photos_ready,
+        "missing_photos": missing_photos,
+        "needs_restock": bool(reasons),
+        "reasons": reasons,
+    }
+
+
+def format_inventory_report(metrics: dict, header: str = "📦 Nook & Clever — Estoque & Abastecimento") -> str:
+    lines = [
+        header,
+        "",
+        f"• Guias publicados no site: {metrics['guides_count']}",
+        f"• Guias no Cofre Reserva: {metrics['reserve_count']}",
+        f"• Pins inéditos na fila: {metrics['unpublished_pins']}/{metrics['total_pins_scheduled']} (~{metrics['days_of_pins_left']} dias a 3/dia)",
+        f"• Produtos com link direto Amazon: {metrics['direct_linked_supplies']}/{metrics['total_supplies']}",
+        f"• Fotos de produto (512×512): {metrics['photos_ready']}/{metrics['unique_asins']}",
+    ]
+    if metrics["needs_restock"]:
+        lines.append("")
+        lines.append("Motivos para abastecer:")
+        for r in metrics["reasons"]:
+            lines.append(f"- {r}")
+        lines.append("")
+        lines.append("Volte ao Antigravity para abastecer novos produtos/links, fotos 512×512 ou guias reserva.")
+    else:
+        lines.append("")
+        lines.append("Estoque saudável — tudo abastecido para as próximas postagens.")
+    return "\n".join(lines)
+
+
+def _parse_utc_stamp(raw: str) -> datetime | None:
+    txt = (raw or "").strip()
+    if not txt:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M UTC", "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ"):
+        try:
+            dt = datetime.strptime(txt, fmt)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    try:
+        dt = datetime.fromisoformat(txt.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def check_and_alert_low_inventory(
+    state_path: Path = AUTOPILOT_PATH,
+    cooldown_hours: int = 24,
+    force: bool = False,
+) -> dict:
+    """Alert Telegram at most once per cooldown_hours when inventory needs restock."""
+    metrics = collect_inventory_metrics()
+    if not metrics["needs_restock"] and not force:
+        return {"alerted": False, "metrics": metrics}
+
+    state = load_state(state_path)
+    now = datetime.now(timezone.utc)
+    if not force:
+        last_dt = _parse_utc_stamp(state.get("last_low_stock_alert_utc", ""))
+        if last_dt and (now - last_dt) < timedelta(hours=cooldown_hours):
+            return {"alerted": False, "skipped_cooldown": True, "metrics": metrics}
+
+    token = _get_env("TELEGRAM_BOT_TOKEN")
+    chat_id = _get_env("TELEGRAM_CHAT_ID")
+    header = "⚠️ Estoque baixo — hora de abastecer o Nook & Clever!" if metrics["needs_restock"] else "📦 Nook & Clever — Estoque atual"
+    sent = send_reply(token, chat_id, format_inventory_report(metrics, header=header))
+    if sent:
+        state["last_low_stock_alert_utc"] = now.strftime("%Y-%m-%d %H:%M UTC")
+        save_state(state, state_path)
+    return {"alerted": sent, "metrics": metrics}
+
+
 def _format_status(state: dict) -> str:
-    guides_count = len(list(CONTENT_DIR.glob("*.json"))) if CONTENT_DIR.exists() else 0
-    reserve_dir = ROOT / "content" / "reserve"
-    reserve_count = len(list(reserve_dir.glob("*.json"))) if reserve_dir.exists() else 0
+    metrics = collect_inventory_metrics()
     g_status = "⏸️ PAUSADO" if state.get("paused") else "▶️ ATIVO"
     w_status = "⏸️ PAUSADO" if (state.get("paused") or state.get("pause_weekly")) else "▶️ ATIVO"
     d_status = "⏸️ PAUSADO" if (state.get("paused") or state.get("pause_daily_publish")) else "▶️ ATIVO"
@@ -113,8 +286,11 @@ def _format_status(state: dict) -> str:
         f"• Geral: {g_status}\n"
         f"• Fábrica Semanal (Guias): {w_status}\n"
         f"• Publicador Diário (API): {d_status}\n"
-        f"• Guias publicados no site: {guides_count}\n"
-        f"• Guias no Cofre Reserva: {reserve_count}\n"
+        f"• Guias publicados no site: {metrics['guides_count']}\n"
+        f"• Guias no Cofre Reserva: {metrics['reserve_count']}\n"
+        f"• Pins inéditos na fila: {metrics['unpublished_pins']}/{metrics['total_pins_scheduled']} (~{metrics['days_of_pins_left']} dias)\n"
+        f"• Links diretos Amazon: {metrics['direct_linked_supplies']}/{metrics['total_supplies']}\n"
+        f"• Fotos de produto 512×512: {metrics['photos_ready']}/{metrics['unique_asins']}\n"
         f"• Último comando: {last_cmd} ({updated})\n\n"
         "Obs.: O RSS Auto-Publish dentro do Pinterest precisa ser pausado lá nas configurações da sua conta Pinterest."
     )
@@ -127,7 +303,8 @@ def _help_text() -> str:
         "/pausar_semanal — Pausa só a geração semanal de guias\n"
         "/pausar_pins — Pausa só a postagem diária via API\n"
         "/retomar — Reativa todas as automações\n"
-        "/status — Mostra o estado atual do autopilot\n"
+        "/status — Mostra estado do autopilot e resumo de estoque\n"
+        "/estoque — Ver estoque de pins, reservas, links diretos e fotos de produto\n"
         "/ajuda — Lista estes comandos\n\n"
         "Nota: O comando entra em vigor automaticamente na próxima checagem do GitHub Actions."
     )
@@ -172,6 +349,9 @@ def apply_command(cmd: str, state: dict) -> tuple[bool, str | None]:
 
     if norm in {"/status"}:
         return False, _format_status(state)
+
+    if norm in {"/estoque", "/inventory", "/stock"}:
+        return False, format_inventory_report(collect_inventory_metrics())
 
     if norm in {"/ajuda", "/help", "/start"}:
         return False, _help_text()
@@ -249,10 +429,19 @@ def main() -> int:
         choices=["weekly", "daily"],
         help="Evaluate whether the given workflow should run and write GITHUB_OUTPUT",
     )
+    parser.add_argument(
+        "--check-inventory",
+        action="store_true",
+        help="Check pin/product/photo inventory and send low-stock Telegram alert (with 24h cooldown)",
+    )
     args = parser.parse_args()
 
     state, applied = sync_telegram_commands()
     print(f"[TelegramControl] Commands applied: {applied or 'none'} | State: paused={state['paused']}, weekly={state['pause_weekly']}, daily={state['pause_daily_publish']}")
+
+    if args.check_inventory:
+        inv_res = check_and_alert_low_inventory()
+        print(f"[TelegramControl] Inventory check: {inv_res}")
 
     should_run = True
     if args.gate:

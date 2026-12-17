@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from agents.telegram_control import check_and_alert_low_inventory
 from agents.telegram_notifier import send_telegram
 
 CONFIG_DIR = ROOT / "config"
@@ -254,6 +255,15 @@ def run(mode: str = "plan", max_pins: int = 3) -> dict:
     PIPELINE_DIR.mkdir(parents=True, exist_ok=True)
     out_path = PIPELINE_DIR / "05_publish_queue.json"
     out_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    if mode == "api-publish":
+        try:
+            inv_res = check_and_alert_low_inventory()
+            output["inventory_alert"] = inv_res
+            out_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
+        except Exception as exc:
+            print(f"[Agent 5: Publisher] Low-inventory check warning: {exc}")
+
     print(
         f"[Agent 5: Publisher] Mode={mode} | Ready today: {len(eligible_batch)}/{hard_cap} safe pins "
         f"| RSS Feed: {site_url}/pins-rss.xml -> {out_path}"

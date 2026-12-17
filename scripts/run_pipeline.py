@@ -30,6 +30,7 @@ from agents import (
     trend_scout_agent,
     visual_director_agent,
 )
+from agents.telegram_control import check_and_alert_low_inventory
 from agents.telegram_notifier import send_telegram
 
 DOCS_DIR = ROOT / "docs"
@@ -144,6 +145,10 @@ def main() -> None:
                 f"• Site: {r4['site_url']}",
                 level="SUCCESS",
             )
+            try:
+                check_and_alert_low_inventory()
+            except Exception as exc:
+                print(f"[Pipeline] Low-inventory check warning: {exc}")
     except Exception as exc:
         send_telegram(f"Erro crítico no pipeline Nook & Clever:\n`{exc}`", level="ERROR")
         raise
