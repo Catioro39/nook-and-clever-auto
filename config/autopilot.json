@@ -1,8 +1,9 @@
 {
-  "paused": true,
+  "paused": false,
   "pause_weekly": false,
   "pause_daily_publish": false,
-  "last_update_id": 575695715,
-  "updated_at_utc": "2026-12-16 06:44 UTC",
-  "updated_by_command": "/stop"
+  "last_update_id": 575695717,
+  "updated_at_utc": "2026-12-17 01:53 UTC",
+  "updated_by_command": "/retomar",
+  "last_low_stock_alert_utc": ""
 }
