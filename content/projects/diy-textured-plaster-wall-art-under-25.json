@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "magazine_cover",
+      "template": "native_creator_overlay",
       "hook_badge": "NO ART SKILLS NEEDED",
       "headline": "Make $280 Textured Plaster Wall Art for Just $22",
       "subheadline": "The PVA glue trick that stops canvas cracking + supply list",
@@ -100,7 +100,7 @@
       "alt_text": "Warm sunlit apartment interior showcasing textured minimalist wall art styled above a fluted oak cabinet."
     },
     {
-      "template": "editorial_band",
+      "template": "shop_the_look_collage",
       "hook_badge": "$22 THRIFT CANVAS HACK",
       "headline": "Easy DIY Textured Plaster Art Using a $5 Tile Spreader",
       "subheadline": "1-hour weekend craft • Lightweight for renter hanging strips",
@@ -109,7 +109,7 @@
       "alt_text": "Minimalist textured DIY plaster art styling idea for budget-friendly small apartment walls."
     },
     {
-      "template": "bold_lower_third",
+      "template": "amazon_finds_grid",
       "hook_badge": "1-HOUR BUDGET CRAFT",
       "headline": "Stop Paying $300 for Textured Wall Art — Make It for $22",
       "subheadline": "Exact joint compound + glue formula + $12 floater frame hack",

@@ -95,7 +95,7 @@
   ],
   "pin_variants": [
     {
-      "template": "editorial_band",
+      "template": "shop_the_look_collage",
       "hook_badge": "RENTER-SAFE • UNDER $35",
       "headline": "7 Small Laundry Room Hacks That Use Every Inch",
       "subheadline": "Zero drilling • 45-minute reset + full Amazon supply list",
@@ -115,7 +115,7 @@
       "alt_text": "Problem vs solution infographic pin showing an organized small laundry closet with narrow rolling cart and labeled baskets."
     },
     {
-      "template": "checklist_teaser",
+      "template": "amazon_finds_grid",
       "hook_badge": "SUPPLY LIST INCLUDED",
       "headline": "Small Laundry Room Reset Under $35",
       "subheadline": "4 modular organizers that work in any tiny closet",

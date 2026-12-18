@@ -108,6 +108,8 @@ def run(render: bool = True, tall: bool = False) -> dict:
     # Mirror rendered PNG pins into dist/pins/ for Pin-optimized RSS auto-publishing
     if OUTPUT_PINS_DIR.exists():
         DIST_PINS_DIR.mkdir(parents=True, exist_ok=True)
+        for stale in DIST_PINS_DIR.glob("*.png"):
+            stale.unlink()
         for png in OUTPUT_PINS_DIR.glob("*.png"):
             shutil.copy2(png, DIST_PINS_DIR / png.name)
 

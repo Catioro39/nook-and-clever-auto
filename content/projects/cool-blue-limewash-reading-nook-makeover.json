@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "editorial_band",
+      "template": "native_creator_overlay",
       "hook_badge": "2026 COOL BLUE TREND",
       "headline": "DIY Limewash Reading Nook Makeover for $38",
       "subheadline": "2-hour micro-makeover using 2 paint samples + baking soda",
@@ -100,7 +100,7 @@
       "alt_text": "Serene apartment reading nook featuring dusty cool-blue DIY limewash textured wall, cream boucle chair with warm ochre pillow, and brass reading lamp."
     },
     {
-      "template": "bold_lower_third",
+      "template": "shop_the_look_collage",
       "hook_badge": "2-HOUR MICRO-MAKEOVER",
       "headline": "The $38 Faux Limewash Recipe That Looks Like Real Plaster",
       "subheadline": "Renter-friendly repaint • Exact X-stroke technique inside",

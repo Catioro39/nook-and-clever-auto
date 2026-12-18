@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "editorial_band",
+      "template": "shop_the_look_collage",
       "hook_badge": "NEO-DECO FLIP • $46",
       "headline": "Turn a Basic IKEA Cabinet Into a Fluted Oak Sideboard",
       "subheadline": "No table saw needed • 2.5-hour weekend furniture flip",
@@ -100,7 +100,7 @@
       "alt_text": "Warm fluted oak sideboard cabinet DIY flip with brushed brass half-moon pulls styled with a ceramic lamp against a sunlit cream wall."
     },
     {
-      "template": "bold_lower_third",
+      "template": "native_creator_overlay",
       "hook_badge": "NO TABLE SAW NEEDED",
       "headline": "The $46 IKEA Fluted Cabinet Flip That Looks $1,200",
       "subheadline": "Flexible oak pole wrap + half-moon brass pulls tutorial",

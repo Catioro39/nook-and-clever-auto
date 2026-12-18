@@ -11,6 +11,7 @@ import argparse
 import base64
 import csv
 import json
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -18,6 +19,14 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.build_site import (
+    load_direct_amazon_overrides,
+    resolve_amazon_url,
+    resolve_supply_icon,
+)
 CONFIG_DIR = ROOT / "config"
 CONTENT_DIR = ROOT / "content" / "projects"
 TEMPLATES_DIR = ROOT / "templates" / "pins"
@@ -32,9 +41,22 @@ def load_json(path: Path):
 
 def file_to_data_uri(path: Path) -> str:
     ext = path.suffix.lower().lstrip(".")
-    mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext}"
+    if ext == "svg":
+        mime = "image/svg+xml"
+    elif ext in ("jpg", "jpeg"):
+        mime = "image/jpeg"
+    else:
+        mime = f"image/{ext}"
     b64 = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:{mime};base64,{b64}"
+
+
+def trim_supply_label(name: str, limit: int = 38) -> str:
+    txt = " ".join(str(name or "").split())
+    if len(txt) <= limit:
+        return txt
+    cut = txt[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+    return cut or txt[:limit]
 
 
 def generate_pins(tall: bool = False, only_slug: str | None = None) -> None:
@@ -55,6 +77,12 @@ def generate_pins(tall: bool = False, only_slug: str | None = None) -> None:
         projects = [p for p in projects if p["slug"] == only_slug]
 
     PINS_DIR.mkdir(parents=True, exist_ok=True)
+    if not only_slug:
+        for stale_png in PINS_DIR.glob("*.png"):
+            stale_png.unlink()
+
+    direct_overrides = load_direct_amazon_overrides()
+    amazon_tag = brand["monetization"]["amazon_associates_tag"]
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html"]),
@@ -93,6 +121,20 @@ def generate_pins(tall: bool = False, only_slug: str | None = None) -> None:
             checklist = variant.get("checklist_items") or [
                 f"{s['name']} ({s['price']})" for s in proj.get("supplies", [])[:4]
             ]
+            supply_cards = []
+            for s in proj.get("supplies", [])[:4]:
+                url, _, _ = resolve_amazon_url(s, amazon_tag, direct_overrides)
+                img_rel, is_photo = resolve_supply_icon(s, url)
+                img_abs = (ROOT / img_rel).resolve()
+                supply_cards.append(
+                    {
+                        "name": s["name"],
+                        "short_name": trim_supply_label(s["name"]),
+                        "price": s.get("price", ""),
+                        "image_uri": file_to_data_uri(img_abs),
+                        "is_photo": is_photo,
+                    }
+                )
             problem_text = variant.get("problem_text") or (
                 proj.get("mistakes_to_avoid", ["Buying bulky organizers without measuring first."])[0][:105]
             )
@@ -111,6 +153,7 @@ def generate_pins(tall: bool = False, only_slug: str | None = None) -> None:
                 hero_uri=file_to_data_uri(hero_path),
                 detail_uri=file_to_data_uri(detail_path),
                 checklist_items=checklist[:4],
+                supply_cards=supply_cards,
                 problem_text=problem_text,
                 solution_text=solution_text,
             )

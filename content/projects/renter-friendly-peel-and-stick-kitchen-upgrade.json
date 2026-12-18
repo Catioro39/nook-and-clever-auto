@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "magazine_cover",
+      "template": "shop_the_look_collage",
       "hook_badge": "DEPOSIT-SAFE DIY",
       "headline": "3 Renter Kitchen Upgrades Under $50 That Look Custom",
       "subheadline": "Peel-and-stick zellige tile + warm 2700K LEDs + brass pulls",
@@ -100,7 +100,7 @@
       "alt_text": "Sunlit renter friendly kitchen upgrade with glossy cream zellige peel-and-stick backsplash, antique brass pulls, and warm under-cabinet LED glow."
     },
     {
-      "template": "split_collage",
+      "template": "amazon_finds_grid",
       "hook_badge": "SATURDAY PROJECT • 3 HRS",
       "headline": "The Landlord-Safe Backsplash Trick Every Renter Needs",
       "subheadline": "No drywall damage on move-out day + exact Amazon links",
@@ -109,7 +109,7 @@
       "alt_text": "Two-panel collage showing finished renter-friendly kitchen backsplash above and brass pulls, tile sheets, and painter's tape flatlay below."
     },
     {
-      "template": "bold_lower_third",
+      "template": "native_creator_overlay",
       "hook_badge": "$48 WEEKEND FLIP",
       "headline": "Renters: Upgrade Your Kitchen Without Touching Your Deposit",
       "subheadline": "Zero wiring • Removable in 20 minutes • Full supply list",

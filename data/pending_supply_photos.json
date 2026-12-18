@@ -1,30 +1,5 @@
 {
   "_notes": "Pending 1:1 (512x512) Nano Banana studio product thumbnails queued after hitting image-generator capacity limit. Amazon visual specs were already captured; generate directly without re-opening Amazon and normalize to assets/images/supplies/<ASIN>.jpg.",
   "studio_standard": "1:1 square, single centered product filling ~75-80% of the frame with even clean margin on all four sides, slight 3/4 e-commerce catalog angle, soft subtle contact shadow, solid seamless warm studio off-white background (#F8F6F1), soft diffused natural studio lighting from upper-left. STRICTLY FORBIDDEN: zero text, zero brand names, zero labels/logos, zero watermarks, zero badges, zero hands, zero room backgrounds, zero extra props.",
-  "pending": [
-    {
-      "asin": "B0DQHZ62QX",
-      "amazon_url": "https://www.amazon.com/dp/B0DQHZ62QX",
-      "title": "Glass Laundry Storage Containers with Acacia Lids and Scoops (2 Pack)",
-      "prompt": "Two matching wide-mouth clear borosilicate glass laundry detergent canister jars side-by-side topped with flat circular warm medium-brown acacia wood lids, plus two small matching carved acacia wood scoops leaning cleanly in front of the jars. Empty clean clear glass with zero stickers or text labels, on seamless #F8F6F1 studio background."
-    },
-    {
-      "asin": "B0BYJ8Q9GQ",
-      "amazon_url": "https://www.amazon.com/dp/B0BYJ8Q9GQ",
-      "title": "Woven Water Hyacinth Storage Baskets with Clip Labels (Set of 4)",
-      "prompt": "Two matching rectangular braided natural light-tan water hyacinth woven storage baskets arranged slightly staggered at a 3/4 angle, each with rectangular cutout side carry handles and a small plain blank matte-black clip-on tag clipped to the front upper rim (completely blank black tag, zero chalk writing or markers), on seamless #F8F6F1 studio background."
-    },
-    {
-      "asin": "B0D6YSCBBY",
-      "amazon_url": "https://www.amazon.com/dp/B0D6YSCBBY",
-      "title": "Square Self Adhesive Matte Black Metal Towel Hooks (4 Pack)",
-      "prompt": "Pair of matte black powder-coated metal square self-adhesive towel hooks (flat square beveled backplate with subtly rounded corners and thick flat rectangular bar hook arm extending forward then turning sharply 90 degrees upward) arranged cleanly side-by-side at a 3/4 studio angle on seamless #F8F6F1 background."
-    },
-    {
-      "asin": "B0CWL4HS5G",
-      "amazon_url": "https://www.amazon.com/dp/B0CWL4HS5G",
-      "title": "Under Sink Mat, Waterproof Silicone Bathroom Liner, Gray 22x19",
-      "prompt": "Single rectangular medium-cool gray matte flexible silicone bathroom under-sink liner tray at an elevated 3/4 studio angle, rounded corners, continuous raised outer spill-containment wall and recessed inner border groove, clean unbranded matte gray silicone with zero embossed logos or printed cards, on seamless #F8F6F1 background."
-    }
-  ]
+  "pending": []
 }

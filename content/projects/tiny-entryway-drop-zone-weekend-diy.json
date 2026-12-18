@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "magazine_cover",
+      "template": "shop_the_look_collage",
       "hook_badge": "NO FOYER? NO PROBLEM",
       "headline": "Build a Tiny Entryway Drop Zone in Just 10 Inches of Depth",
       "subheadline": "1-hour apartment setup • Exact hanging heights & budget list",
@@ -100,7 +100,7 @@
       "alt_text": "Compact apartment entryway drop zone featuring oak shaker peg rail, narrow floating ledge, slim shoe bench with woven baskets, and terracotta mat."
     },
     {
-      "template": "editorial_band",
+      "template": "native_creator_overlay",
       "hook_badge": "1-HOUR WEEKEND DIY",
       "headline": "Small Apartment Entryway Layout That Stops Clutter",
       "subheadline": "Exact peg rail height (58 in) + slim shoe bench picks",
@@ -109,7 +109,7 @@
       "alt_text": "Sunlit small apartment entryway wall organized with wooden peg rail, linen tote, and narrow slatted shoe bench."
     },
     {
-      "template": "split_collage",
+      "template": "magazine_cover",
       "hook_badge": "SMALL SPACE HACK",
       "headline": "No Entryway Closet? Steal This $42 Wall Layout",
       "subheadline": "Zero wasted inches • Keeps coats, shoes & keys in one spot",

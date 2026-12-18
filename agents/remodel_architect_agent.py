@@ -75,10 +75,10 @@ BOARD_SUPPLY_ARCHETYPES = {
 }
 
 TEMPLATE_ROTATIONS = [
-    ["problem_solution_infographic", "checklist_teaser", "editorial_band"],
-    ["magazine_cover", "split_collage", "bold_lower_third"],
-    ["split_collage", "problem_solution_infographic", "magazine_cover"],
-    ["editorial_band", "bold_lower_third", "checklist_teaser"],
+    ["shop_the_look_collage", "native_creator_overlay", "amazon_finds_grid"],
+    ["native_creator_overlay", "shop_the_look_collage", "magazine_cover"],
+    ["amazon_finds_grid", "shop_the_look_collage", "checklist_teaser"],
+    ["shop_the_look_collage", "problem_solution_infographic", "native_creator_overlay"],
 ]
 
 

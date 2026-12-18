@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: {{ width }}px;
+    height: {{ height }}px;
+    padding: 46px 46px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow: hidden;
+    background: #FAF7F2;
+    color: #1F1D1A;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  }
+  .hdr {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .badge {
+    display: inline-block;
+    background: {{ accent_color }};
+    color: #FAF7F2;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border-radius: 999px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: #1F1D1A;
+  }
+  .sub {
+    font-size: 22px;
+    font-weight: 600;
+    color: #5C544B;
+    line-height: 1.3;
+  }
+  .grid-2x2 {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .tile {
+    background: #FFFFFF;
+    border: 1.5px solid #E4DDD2;
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    box-shadow: 0 8px 24px rgba(31, 29, 26, 0.05);
+  }
+  .tile-media {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    background: #F8F6F1;
+    border: 1px solid #EDE7DD;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .tile-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .tile-media.is-svg img {
+    object-fit: contain;
+    padding: 28px;
+  }
+  .num-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #1F1D1A;
+    color: #FAF7F2;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+  .price-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: {{ accent_color }};
+    color: #FAF7F2;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .tile-title {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.24;
+    color: #1F1D1A;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 52px;
+  }
+  .footer-bar {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1F1D1A;
+    color: #FAF7F2;
+    padding: 18px 30px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .footer-bar span.cta {
+    color: #F2A085;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 19px;
+  }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="badge">{{ variant.hook_badge }}</div>
+    <h1>{{ variant.headline }}</h1>
+    <p class="sub">{{ variant.subheadline }}</p>
+  </div>
+  <div class="grid-2x2">
+    {% for item in supply_cards %}
+    <div class="tile">
+      <div class="tile-media {{ '' if item.is_photo else 'is-svg' }}">
+        <img src="{{ item.image_uri }}" alt="" />
+        <span class="num-badge">{{ '%02d' % loop.index }}</span>
+        <span class="price-badge">{{ item.price }}</span>
+      </div>
+      <div class="tile-title">{{ item.short_name }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="footer-bar">
+    <span>{{ brand.brand_name }}</span>
+    <span class="cta">Tap for Direct Amazon Links &rarr;</span>
+  </div>
+</body>
+</html>

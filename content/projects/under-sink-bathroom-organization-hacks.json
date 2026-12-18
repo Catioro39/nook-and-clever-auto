@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "checklist_teaser",
+      "template": "amazon_finds_grid",
       "hook_badge": "AMAZON FINDS UNDER $29",
       "headline": "Under-Sink Bathroom Organization That Fits Around Pipes",
       "subheadline": "20-minute no-drill setup + exact measurements to check first",
@@ -106,7 +106,7 @@
       "alt_text": "Organized open bathroom vanity cabinet showing clear 2-tier sliding acrylic organizers, bamboo turntable, rolled white washcloths, and matte black door hooks."
     },
     {
-      "template": "editorial_band",
+      "template": "shop_the_look_collage",
       "hook_badge": "20-MINUTE VANITY RESET",
       "headline": "6 Under-Sink Bathroom Hacks That Double Tiny Cabinet Space",
       "subheadline": "L-shaped pull-outs + inside-door hooks • Zero drilling",
@@ -115,7 +115,7 @@
       "alt_text": "Clean bright under-sink bathroom cabinet neatly arranged with clear sliding drawers and bamboo organizer."
     },
     {
-      "template": "split_collage",
+      "template": "checklist_teaser",
       "hook_badge": "TINY BATHROOM WIN",
       "headline": "Finally Organize Around That Awkward Sink Pipe ($29)",
       "subheadline": "Exact P-trap measuring guide + no-drill Amazon organizers",

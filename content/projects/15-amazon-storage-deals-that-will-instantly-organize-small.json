@@ -96,7 +96,7 @@
   ],
   "pin_variants": [
     {
-      "template": "magazine_cover",
+      "template": "amazon_finds_grid",
       "hook_badge": "4 DEALS UNDER $20",
       "headline": "4 Amazon Storage Deals That Double Cabinet Space",
       "subheadline": "Renter-safe organizers from $11 that install in minutes",
@@ -111,7 +111,7 @@
       "alt_text": "Organized apartment pantry cabinet with clear bins, an under-shelf wire basket, glass canisters, and a lazy susan turntable."
     },
     {
-      "template": "editorial_band",
+      "template": "shop_the_look_collage",
       "hook_badge": "RENTER KITCHEN HACK",
       "headline": "Organize Any Tiny Cabinet in 45 Minutes Under $30",
       "subheadline": "Zero-drill slide-ins and turntables built for rentals",
@@ -126,7 +126,7 @@
       "alt_text": "Small pantry shelf featuring an under-shelf wire basket holding linen towels above clear bins and a spice turntable."
     },
     {
-      "template": "bold_lower_third",
+      "template": "native_creator_overlay",
       "hook_badge": "DEALS STARTING AT $11",
       "headline": "4 Under-$20 Organizers That Fix Messy Rental Cabinets",
       "subheadline": "Exact pipe clearances and shelf-fit rules before you buy",
