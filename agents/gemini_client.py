@@ -34,8 +34,14 @@ DEFAULT_IMAGE_MODELS = [
     "imagen-3.0-generate-002",
 ]
 
-# Primary Nano Banana retry waits (seconds): immediate retry (5s) -> 15 min (900s) -> 30 min (1800s)
-DEFAULT_PRIMARY_IMAGE_RETRY_DELAYS = [5, 900, 1800]
+# Primary Nano Banana retry waits (seconds): immediate retry (5s) -> 1 min (60s) -> 2 min (120s)
+DEFAULT_PRIMARY_IMAGE_RETRY_DELAYS = [5, 60, 120]
+
+
+def _sanitize_error(exc: Exception, max_len: int = 160) -> str:
+    """Strip API keys from exception text before logging or sending to Telegram."""
+    msg = re.sub(r"([?&]key=)[^&\s'\"]+", r"\1***", str(exc))
+    return msg[:max_len]
 
 
 def discover_live_models(api_key: str) -> tuple[list[str], list[str]]:
@@ -244,9 +250,9 @@ def generate_image_with_fallback(
     For the primary live model (when fast_retry=False):
       - Attempt 1: immediate
       - Attempt 2: immediate retry (5s)
-      - Attempt 3: wait 15 minutes (900s)
-      - Attempt 4: wait 30 minutes (1800s)
-    If Google returns a hard 0-quota/billing error, skips the 45-min wait immediately and
+      - Attempt 3: wait 1 minute (60s)
+      - Attempt 4: wait 2 minutes (120s)
+    If Google returns a hard 0-quota/billing error, skips waiting immediately and
     falls back to the next model -> free Pollinations Flux -> library fallback.
     """
     api_key = _get_api_key()
@@ -322,7 +328,8 @@ def generate_image_with_fallback(
                     )
                 return True, model
             except Exception as exc:
-                err_msg = f"{model} (tentativa {attempt}/{total_attempts}): {exc}"
+                short_err = _sanitize_error(exc)
+                err_msg = f"{model} (tentativa {attempt}/{total_attempts}): {short_err}"
                 print(f"[GeminiImage] {err_msg}")
                 errors.append(err_msg)
                 if attempt < total_attempts:
@@ -331,24 +338,30 @@ def generate_image_with_fallback(
                         mins = round(wait_s / 60)
                         send_telegram(
                             f"Nano Banana (`{model}`) falhou na tentativa {attempt}/{total_attempts} para `{output_path.name}`.\n"
+                            f"Motivo: `{short_err}`\n"
                             f"Aguardando *{mins} min* para tentar novamente antes de trocar de modelo.",
                             level="WARN",
                         )
                     print(f"[GeminiImage] Waiting {wait_s}s before retry {attempt + 1}/{total_attempts} on {model}...")
                     time.sleep(wait_s)
 
+    primary_err = errors[0] if errors else "n/a"
+    last_err = errors[-1] if errors else "n/a"
+    err_summary = primary_err if primary_err == last_err else f"{primary_err} | {last_err}"
+
     # Free Flux fallback so weekly guides still get unique on-topic photography even on Gemini free tier
     if _generate_via_pollinations_flux(prompt, output_path):
         send_telegram(
             f"Gemini/Nano Banana sem cota de imagem para `{output_path.name}`.\n"
-            f"Foto exclusiva gerada via fallback gratuito `pollinations-flux` (será auditada pelo Agente QA).",
+            f"Foto exclusiva gerada via fallback gratuito `pollinations-flux` (será auditada pelo Agente QA).\n"
+            f"Detalhes: `{err_summary}`",
             level="WARN",
         )
         return True, "pollinations-flux"
 
     send_telegram(
         f"Nenhum modelo de imagem respondeu para `{output_path.name}`. "
-        f"Usando foto editorial reserva da biblioteca.\nDetalhes: {errors[-1] if errors else 'n/a'}",
+        f"Usando foto editorial reserva da biblioteca.\nDetalhes: `{err_summary}`",
         level="WARN",
     )
     return False, "fallback_library_photo"
