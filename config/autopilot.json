@@ -1,10 +1,10 @@
 {
   "paused": false,
   "pause_weekly": false,
-  "pause_daily_publish": false,
+  "pause_daily_publish": true,
   "last_update_id": 575695717,
-  "updated_at_utc": "2026-12-17 01:53 UTC",
-  "updated_by_command": "/retomar",
+  "updated_at_utc": "2026-12-19 04:21 UTC",
+  "updated_by_command": "/pausar_pins",
   "last_low_stock_alert_utc": "2026-12-18 00:54 UTC",
   "last_missing_token_alert_utc": "2026-12-18 00:54 UTC"
 }

@@ -134,6 +134,92 @@ def build_pin_optimized_rss(brand: dict, projects: list[dict]) -> Path:
     return rss_path
 
 
+def build_board_rss_feeds(brand: dict, boards: list[dict], projects: list[dict]) -> dict[str, int]:
+    """
+    Generate one Pin-Optimized RSS 2.0 feed per Pinterest board in dist/rss/<board-id>.xml
+    so native Pinterest RSS Auto-Publish routes every pin directly to the right board
+    with zero extra GitHub Actions minutes and without needing Standard API approval.
+    """
+    site_url = brand["site_url"].rstrip("/")
+    dist_pins = DIST_DIR / "pins"
+    rss_dir = DIST_DIR / "rss"
+    rss_dir.mkdir(parents=True, exist_ok=True)
+    for stale_xml in rss_dir.glob("*.xml"):
+        stale_xml.unlink()
+
+    ordered = sorted(projects, key=lambda p: (p.get("published_date", ""), p["slug"]), reverse=True)
+    counts: dict[str, int] = {}
+
+    for b in boards:
+        bid = b["id"]
+        items_xml: list[str] = []
+        seen_hashes: set[str] = set()
+
+        for proj in ordered:
+            variants = proj.get("pin_variants", [])
+            if not variants:
+                continue
+            chosen_idx: int | None = None
+            is_permalink = True
+            guid_suffix = ""
+            if proj.get("board_id") == bid:
+                chosen_idx = 0
+                is_permalink = True
+            elif proj.get("secondary_board_id") == bid and len(variants) >= 3:
+                chosen_idx = 2
+                is_permalink = False
+                guid_suffix = "#v3"
+            else:
+                continue
+
+            v = variants[chosen_idx]
+            pin_jpg = f"{proj['slug']}__v{chosen_idx + 1}_{v['template']}.jpg"
+            local_pin = (dist_pins / pin_jpg) if (dist_pins / pin_jpg).exists() else (ROOT / proj["hero_image"])
+            pin_url = (
+                f"{site_url}/pins/{pin_jpg}"
+                if (dist_pins / pin_jpg).exists()
+                else f"{site_url}/{proj['hero_image']}"
+            )
+            dest_url = f"{site_url}/projects/{proj['slug']}.html"
+            pin_hash = _file_sha256(local_pin)
+            if pin_hash and pin_hash in seen_hashes:
+                continue
+            if pin_hash:
+                seen_hashes.add(pin_hash)
+
+            guid = f"{dest_url}{guid_suffix}"
+            pub_dt = _stable_pubdate(proj)
+            items_xml.append(
+                f"""    <item>
+      <title>{html.escape(v['pin_title'])}</title>
+      <link>{html.escape(dest_url)}</link>
+      <guid isPermaLink="{'true' if is_permalink else 'false'}">{html.escape(guid)}</guid>
+      <pubDate>{pub_dt}</pubDate>
+      <description>{html.escape(v['pin_description'])}</description>
+      <enclosure url="{html.escape(pin_url)}" type="image/jpeg" />
+      <media:content url="{html.escape(pin_url)}" medium="image" type="image/jpeg" />
+    </item>"""
+            )
+
+        board_title = f"{brand['brand_name']} — {b['name']}"
+        board_desc = b.get("description") or brand["short_bio"]
+        xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{html.escape(board_title)}</title>
+    <link>{html.escape(site_url)}/boards/{html.escape(bid)}.html</link>
+    <description>{html.escape(board_desc)}</description>
+    <language>en-us</language>
+{chr(10).join(items_xml)}
+  </channel>
+</rss>
+"""
+        (rss_dir / f"{bid}.xml").write_text(xml, encoding="utf-8")
+        counts[bid] = len(items_xml)
+
+    return counts
+
+
 def audit_project_html(slug: str) -> dict:
     page_path = DIST_DIR / "projects" / f"{slug}.html"
     content = page_path.read_text(encoding="utf-8")
@@ -160,9 +246,11 @@ def audit_project_html(slug: str) -> dict:
 def run() -> dict:
     build_site()
     brand = load_json(CONFIG_DIR / "brand.json")
+    boards = load_json(CONFIG_DIR / "boards.json")
     projects = [load_json(p) for p in sorted(CONTENT_DIR.glob("*.json"))]
 
     rss_path = build_pin_optimized_rss(brand, projects)
+    board_rss_counts = build_board_rss_feeds(brand, boards, projects)
     audits = [audit_project_html(p["slug"]) for p in projects]
 
     # Verify zero duplicate hero_image paths or SHA-256 hashes across live projects
@@ -187,6 +275,7 @@ def run() -> dict:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "site_url": brand["site_url"],
         "pins_rss_url": f"{brand['site_url'].rstrip('/')}/pins-rss.xml",
+        "board_rss_feeds": board_rss_counts,
         "projects_built": len(projects),
         "all_conversion_checks_passed": all_passed,
         "unique_hero_images_passed": len(duplicate_heroes) == 0,

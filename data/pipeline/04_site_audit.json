@@ -1,8 +1,18 @@
 {
   "agent": "Agent 4 — Site & Conversion Builder",
-  "generated_at_utc": "2026-12-18T13:41:10.781909+00:00",
+  "generated_at_utc": "2026-12-19T04:23:41.725506+00:00",
   "site_url": "https://nook-and-clever.netlify.app",
   "pins_rss_url": "https://nook-and-clever.netlify.app/pins-rss.xml",
+  "board_rss_feeds": {
+    "small-laundry-organization": 1,
+    "renter-kitchen-bath": 4,
+    "weekend-micro-makeovers": 3,
+    "ikea-thrift-flips": 1,
+    "entryway-closet-hacks": 1,
+    "budget-wall-art-decor": 2,
+    "under-30-amazon-finds": 4,
+    "seasonal-home-resets": 0
+  },
   "projects_built": 8,
   "all_conversion_checks_passed": true,
   "unique_hero_images_passed": true,
