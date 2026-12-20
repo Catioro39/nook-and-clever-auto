@@ -1,15 +1,15 @@
-name: Weekly Content Factory (Trends -> Remodel -> Pins -> Cloudflare)
+name: Daily Content Factory (1 Guide/Day -> Pins -> Cloudflare)
 
 on:
   schedule:
-    # Every Sunday at 13:17 UTC (10:17 BRT / 08:17 EST) — off :00 to avoid GitHub cron drops
-    - cron: "17 13 * * 0"
+    # Every day at 13:17 UTC (10:17 BRT / 08:17 EST) — off :00 to avoid GitHub cron drops
+    - cron: "17 13 * * *"
   workflow_dispatch:
     inputs:
       guides_count:
         description: "How many new remodeled DIY guides to produce"
         required: false
-        default: "2"
+        default: "1"
 
 permissions:
   contents: write
@@ -60,7 +60,7 @@ jobs:
       - name: Run 5-Agent Growth Crew + Gemini Content Producer
         if: steps.tg_gate.outputs.should_run == 'true'
         run: |
-          COUNT="${{ github.event.inputs.guides_count || '2' }}"
+          COUNT="${{ github.event.inputs.guides_count || '1' }}"
           python scripts/run_pipeline.py --produce-cloud "$COUNT" --notify-telegram
           python scripts/generate_video_pins.py
 
@@ -76,7 +76,7 @@ jobs:
           git config user.email "bot@nookandclever.local"
           git add content/ assets/photos/ output/ data/ docs/ dist/ config/autopilot.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(crew): weekly trend scout, new guides & pins"
+            git commit -m "chore(crew): daily trend scout, new guide & pins"
             git push
           else
             echo "No new files to commit."
