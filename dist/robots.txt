@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nook-and-clever.netlify.app/sitemap.xml
+Sitemap: https://nookandclever.lucasspierferrari.workers.dev/sitemap.xml

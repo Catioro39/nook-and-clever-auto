@@ -24,7 +24,7 @@ CONTENT_DIR = ROOT / "content" / "projects"
 PIPELINE_DIR = ROOT / "data" / "pipeline"
 DOCS_DIR = ROOT / "docs"
 
-USER_AGENT = "Mozilla/5.0 (compatible; NookAndCleverCrew/2.0; +https://nook-and-clever.netlify.app)"
+USER_AGENT = "Mozilla/5.0 (compatible; NookAndCleverCrew/2.0; +https://nookandclever.lucasspierferrari.workers.dev)"
 
 # Reliable live US editorial & trend feeds
 LIVE_FEEDS = [
