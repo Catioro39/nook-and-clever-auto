@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nookandclever.lucasspierferrari.workers.dev/sitemap.xml
+Sitemap: https://nookandclever.nookclever.workers.dev/sitemap.xml

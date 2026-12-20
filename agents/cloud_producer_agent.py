@@ -158,7 +158,7 @@ FALLBACK_PHOTO_BY_BOARD = {
     "seasonal-home-resets": "assets/photos/organization-detail.jpg",
 }
 
-SYSTEM_PROMPT = """You are the Senior Editorial DIY Writer for Nook & Clever (nookandclever.lucasspierferrari.workers.dev), a US small-space DIY, renter-friendly makeover, and home organization publication (Apartment Therapy / Domino tone).
+SYSTEM_PROMPT = """You are the Senior Editorial DIY Writer for Nook & Clever (nookandclever.nookclever.workers.dev), a US small-space DIY, renter-friendly makeover, and home organization publication (Apartment Therapy / Domino tone).
 
 Strict Editorial Rules:
 1. Natural American English (en-US), USD prices ($), imperial measurements (inches, ft).
