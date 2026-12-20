@@ -183,10 +183,10 @@ def collect_inventory_metrics() -> dict:
     missing_photos = max(0, len(unique_asins) - photos_ready)
 
     reasons: list[str] = []
-    if unpublished_pins <= 6:
-        reasons.append(f"Fila de pins baixa ({unpublished_pins} inéditos restantes ≈ {days_of_pins_left} dias a 3/dia)")
-    if reserve_count == 0:
-        reasons.append("Cofre Reserva zerado (0 guias de backup)")
+    if unpublished_pins <= 21:
+        reasons.append(f"Menos de 1 semana de pins inéditos ({unpublished_pins} restantes ≈ {days_of_pins_left} dias a 3/dia)")
+    if reserve_count < 7:
+        reasons.append(f"Cofre Reserva com menos de 1 semana ({reserve_count}/7 guias de backup para o ritmo de 1/dia)")
     if unlinked_supplies > 0:
         reasons.append(f"{unlinked_supplies} produto(s) sem link direto /dp/ASIN")
     if missing_photos > 0:
