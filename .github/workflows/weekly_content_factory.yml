@@ -1,9 +1,9 @@
-name: Weekly Content Factory (Trends -> Remodel -> Pins -> Netlify)
+name: Weekly Content Factory (Trends -> Remodel -> Pins -> Cloudflare)
 
 on:
   schedule:
-    # Every Sunday at 13:00 UTC (10:00 BRT / 08:00 EST)
-    - cron: "0 13 * * 0"
+    # Every Sunday at 13:17 UTC (10:17 BRT / 08:17 EST) — off :00 to avoid GitHub cron drops
+    - cron: "17 13 * * 0"
   workflow_dispatch:
     inputs:
       guides_count:
@@ -74,7 +74,7 @@ jobs:
         run: |
           git config user.name "nook-and-clever-bot"
           git config user.email "bot@nookandclever.local"
-          git add content/ assets/photos/ output/ data/ docs/ config/autopilot.json
+          git add content/ assets/photos/ output/ data/ docs/ dist/ config/autopilot.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(crew): weekly trend scout, new guides & pins"
             git push

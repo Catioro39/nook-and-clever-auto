@@ -47,6 +47,7 @@ DEFAULT_STATE = {
     "updated_by_command": "",
     "last_low_stock_alert_utc": "",
     "last_missing_token_alert_utc": "",
+    "last_pin_style_review_utc": "",
 }
 
 
@@ -208,7 +209,55 @@ def collect_inventory_metrics() -> dict:
     }
 
 
-def format_inventory_report(metrics: dict, header: str = "📦 Nook & Clever — Estoque & Abastecimento") -> str:
+def days_until_pin_style_review(state: dict, interval_days: int = 30) -> int:
+    """Return days remaining until the next 30-day Pin template & analytics review."""
+    last_dt = _parse_utc_stamp(state.get("last_pin_style_review_utc", ""))
+    if not last_dt:
+        return 0
+    elapsed_days = (datetime.now(timezone.utc) - last_dt).days
+    return max(0, interval_days - elapsed_days)
+
+
+def _format_pin_review_line(state: dict, interval_days: int = 30) -> str:
+    days_left = days_until_pin_style_review(state, interval_days=interval_days)
+    if days_left <= 0:
+        return "hoje (hora de renovar!)"
+    return f"em {days_left} dia(s)"
+
+
+def check_and_alert_pin_style_review(
+    state_path: Path = AUTOPILOT_PATH,
+    interval_days: int = 30,
+    force: bool = False,
+) -> dict:
+    """Send a Telegram reminder every interval_days to review Pinterest Analytics & refresh Pin templates."""
+    state = load_state(state_path)
+    days_left = days_until_pin_style_review(state, interval_days=interval_days)
+    if days_left > 0 and not force:
+        return {"alerted": False, "days_until_next": days_left}
+
+    token = _get_env("TELEGRAM_BOT_TOKEN")
+    chat_id = _get_env("TELEGRAM_CHAT_ID")
+    last_txt = state.get("last_pin_style_review_utc") or "nunca revisado"
+    msg = (
+        "🎨 Hora de revisar o Pinterest e renovar os modelos de Pin!\n\n"
+        f"Já se passaram {interval_days} dias desde a última atualização dos templates ({last_txt}).\n\n"
+        "O que fazer agora:\n"
+        "1. Abra o Pinterest Analytics e veja quais Pins tiveram mais saves e cliques.\n"
+        "2. Volte no Antigravity e peça para analisar os formatos em alta no nicho e renovar 1–2 templates de Pin."
+    )
+    sent = send_reply(token, chat_id, msg)
+    if sent:
+        state["last_pin_style_review_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        save_state(state, state_path)
+    return {"alerted": sent, "days_until_next": interval_days if sent else 0}
+
+
+def format_inventory_report(
+    metrics: dict,
+    header: str = "📦 Nook & Clever — Estoque & Abastecimento",
+    state: dict | None = None,
+) -> str:
     lines = [
         header,
         "",
@@ -218,6 +267,8 @@ def format_inventory_report(metrics: dict, header: str = "📦 Nook & Clever —
         f"• Produtos com link direto Amazon: {metrics['direct_linked_supplies']}/{metrics['total_supplies']}",
         f"• Fotos de produto (512×512): {metrics['photos_ready']}/{metrics['unique_asins']}",
     ]
+    if state is not None:
+        lines.append(f"• Próxima revisão de modelos de Pin: {_format_pin_review_line(state)}")
     if metrics["needs_restock"]:
         lines.append("")
         lines.append("Motivos para abastecer:")
@@ -315,6 +366,7 @@ def _format_status(state: dict) -> str:
         f"• Pins inéditos na fila: {metrics['unpublished_pins']}/{metrics['total_pins_scheduled']} (~{metrics['days_of_pins_left']} dias)\n"
         f"• Links diretos Amazon: {metrics['direct_linked_supplies']}/{metrics['total_supplies']}\n"
         f"• Fotos de produto 512×512: {metrics['photos_ready']}/{metrics['unique_asins']}\n"
+        f"• Próxima revisão de modelos de Pin: {_format_pin_review_line(state)}\n"
         f"• Último comando: {last_cmd} ({updated})\n\n"
         "Obs.: O RSS Auto-Publish dentro do Pinterest precisa ser pausado lá nas configurações da sua conta Pinterest."
     )
@@ -375,7 +427,7 @@ def apply_command(cmd: str, state: dict) -> tuple[bool, str | None]:
         return False, _format_status(state)
 
     if norm in {"/estoque", "/inventory", "/stock"}:
-        return False, format_inventory_report(collect_inventory_metrics())
+        return False, format_inventory_report(collect_inventory_metrics(), state=state)
 
     if norm in {"/ajuda", "/help", "/start"}:
         return False, _help_text()
