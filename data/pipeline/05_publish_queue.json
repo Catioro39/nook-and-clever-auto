@@ -1,55 +1,61 @@
 {
   "agent": "Agent 5 — Safe Pinterest Publisher & Scheduler",
-  "generated_at_utc": "2026-12-18T00:54:33.773866+00:00",
-  "mode": "api-publish",
+  "generated_at_utc": "2026-12-21T21:43:15.882255+00:00",
+  "mode": "plan",
   "anti_ban_guardrails": {
-    "daily_hard_cap": 1,
+    "daily_hard_cap": 3,
     "published_today": 0,
-    "remaining_safe_slots_today": 1,
+    "remaining_safe_slots_today": 3,
     "url_cooldown_days": 7
   },
   "automation_channels": {
-    "native_rss_autopublish_url": "https://nook-and-clever.netlify.app/pins-rss.xml",
+    "native_rss_autopublish_url": "https://nookandclever.nookclever.workers.dev/pins-rss.xml",
     "bulk_schedule_csv": "output/pinterest_schedule.csv",
-    "official_api_v5_status": "missing_token_set_PINTEREST_ACCESS_TOKEN_in_env",
+    "official_api_v5_status": "not_requested",
     "official_api_token_configured": false
   },
-  "total_scheduled_pins_ready": 24,
+  "total_scheduled_pins_ready": 27,
   "next_safe_batch_today": [
     {
-      "scheduled_date_est": "2026-12-17",
+      "scheduled_date_est": "2026-12-22",
       "scheduled_time_est": "08:30",
       "board_name": "Under $30 Amazon Home Organization Finds",
-      "template": "magazine_cover",
-      "pin_image_file": "output/pins/15-amazon-storage-deals-that-will-instantly-organize-small__v1_magazine_cover.png",
+      "template": "amazon_finds_grid",
+      "pin_image_file": "output/pins/15-amazon-storage-deals-that-will-instantly-organize-small__v1_amazon_finds_grid.png",
       "pin_title": "4 No-Drill Amazon Storage Deals Under $20 for Small Apartment Cabinets",
       "pin_description": "Tired of cramming bottles under your sink? These 4 budget Amazon storage deals under $20 each use L-shaped pull-outs, 9-inch turntables, and slide-in baskets to organize tiny cabinets with zero drilling. Tap for exact measurements and the 45-minute setup guide!",
       "alt_text": "Organized apartment pantry cabinet with clear bins, an under-shelf wire basket, glass canisters, and a lazy susan turntable.",
-      "destination_url": "https://nook-and-clever.netlify.app/projects/15-amazon-storage-deals-that-will-instantly-organize-small.html",
+      "destination_url": "https://nookandclever.nookclever.workers.dev/projects/15-amazon-storage-deals-that-will-instantly-organize-small.html",
       "dimensions": "1000x1500",
-      "image_sha256": "1680d5d1f881dc966f620f2caa3d396fb1dd951398363ad1f3a15ae9b5705d36"
+      "image_sha256": "90187c214d9c078990410f057344119ea8e9cff6b8877782cb1d02ad1eb4a289"
+    },
+    {
+      "scheduled_date_est": "2026-12-22",
+      "scheduled_time_est": "12:15",
+      "board_name": "Weekend Micro Makeovers & Cool Blue Sanctuaries",
+      "template": "native_creator_overlay",
+      "pin_image_file": "output/pins/cool-blue-limewash-reading-nook-makeover__v1_native_creator_overlay.png",
+      "pin_title": "Cool Blue DIY Faux Limewash Reading Nook Makeover ($38 Weekend Project)",
+      "pin_description": "Obsessed with the 2026 Cool Blue sanctuary trend? Skip $80 specialty paint and create a soft, cloudy limewash reading nook accent wall in 2 hours using 2 flat paint samples and baking soda. Tap for the exact mixing ratio!",
+      "alt_text": "Serene apartment reading nook featuring dusty cool-blue DIY limewash textured wall, cream boucle chair with warm ochre pillow, and brass reading lamp.",
+      "destination_url": "https://nookandclever.nookclever.workers.dev/projects/cool-blue-limewash-reading-nook-makeover.html",
+      "dimensions": "1000x1500",
+      "image_sha256": "910dc1a8941ed49e8905b99d888503188725f9b44099854f09666ce5939206b8"
+    },
+    {
+      "scheduled_date_est": "2026-12-22",
+      "scheduled_time_est": "16:30",
+      "board_name": "Budget DIY Wall Art, Plaster & Upcycled Decor",
+      "template": "native_creator_overlay",
+      "pin_image_file": "output/pins/diy-textured-plaster-wall-art-under-25__v1_native_creator_overlay.png",
+      "pin_title": "DIY Textured Plaster Wall Art Under $25 (No-Crack Canvas Trick)",
+      "pin_description": "Want oversized neutral textured wall art without spending $300? Make your own sculptural plaster arch canvas in 1 hour using $7 joint compound, a notched spreader, and our no-crack glue mix. Tap for exact ratios!",
+      "alt_text": "Warm sunlit apartment interior showcasing textured minimalist wall art styled above a fluted oak cabinet.",
+      "destination_url": "https://nookandclever.nookclever.workers.dev/projects/diy-textured-plaster-wall-art-under-25.html",
+      "dimensions": "1000x1500",
+      "image_sha256": "48369f9ed672c37a2aa3cc8ec4815c4ea655514f2272af746037b8255ecfdffa"
     }
   ],
   "api_publish_results": [],
-  "cooldown_skips_count": 0,
-  "inventory_alert": {
-    "alerted": true,
-    "metrics": {
-      "guides_count": 8,
-      "reserve_count": 2,
-      "total_pins_scheduled": 24,
-      "unpublished_pins": 24,
-      "days_of_pins_left": 8.0,
-      "total_supplies": 32,
-      "direct_linked_supplies": 32,
-      "unlinked_supplies": 0,
-      "unique_asins": 31,
-      "photos_ready": 27,
-      "missing_photos": 4,
-      "needs_restock": true,
-      "reasons": [
-        "4 produto(s) sem foto 512×512 de estúdio"
-      ]
-    }
-  }
+  "cooldown_skips_count": 0
 }

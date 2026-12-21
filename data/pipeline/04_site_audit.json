@@ -1,6 +1,6 @@
 {
   "agent": "Agent 4 — Site & Conversion Builder",
-  "generated_at_utc": "2026-12-20T00:24:56.710196+00:00",
+  "generated_at_utc": "2026-12-21T21:43:15.881792+00:00",
   "site_url": "https://nookandclever.nookclever.workers.dev",
   "pins_rss_url": "https://nookandclever.nookclever.workers.dev/pins-rss.xml",
   "board_rss_feeds": {
@@ -8,12 +8,12 @@
     "renter-kitchen-bath": 4,
     "weekend-micro-makeovers": 3,
     "ikea-thrift-flips": 1,
-    "entryway-closet-hacks": 1,
+    "entryway-closet-hacks": 2,
     "budget-wall-art-decor": 2,
-    "under-30-amazon-finds": 4,
+    "under-30-amazon-finds": 5,
     "seasonal-home-resets": 0
   },
-  "projects_built": 8,
+  "projects_built": 9,
   "all_conversion_checks_passed": true,
   "unique_hero_images_passed": true,
   "duplicate_hero_images": [],
@@ -78,6 +78,16 @@
     },
     {
       "slug": "small-laundry-room-organization-under-35",
+      "conversion_passed": true,
+      "amazon_cta_buttons": 4,
+      "has_ftc_disclosure": true,
+      "has_pinterest_rich_pin_meta": true,
+      "has_howto_schema": true,
+      "has_sponsored_rel": true,
+      "has_ad_slots_ready": false
+    },
+    {
+      "slug": "small-reach-in-closet-organization-under-40",
       "conversion_passed": true,
       "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,

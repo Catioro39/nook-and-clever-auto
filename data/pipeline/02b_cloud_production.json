@@ -1,25 +1,28 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-15T02:02:55.547655+00:00",
-  "requested_count": 2,
-  "produced_count": 2,
+  "generated_at_utc": "2026-12-21T21:42:50.635013+00:00",
+  "requested_count": 1,
+  "produced_count": 1,
+  "promoted_from_reserve_count": 1,
+  "reserve_added_count": 0,
+  "reserve_remaining_count": 1,
   "produced": [
     {
-      "slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
-      "title": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass ($27)",
-      "board_id": "seasonal-home-resets",
-      "text_model_used": "gemini-4-hydrogen",
-      "image_model_used": "pollinations-flux",
-      "hero_image": "assets/photos/5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil-hero.jpg"
-    },
-    {
-      "slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
-      "title": "16 Brilliant Bathroom Storage Ideas From Real Homes Under $35",
-      "board_id": "renter-kitchen-bath",
-      "text_model_used": "gemini-4-hydrogen",
-      "image_model_used": "pollinations-flux",
-      "hero_image": "assets/photos/16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom-hero.jpg"
+      "slug": "small-reach-in-closet-organization-under-40",
+      "title": "Small Reach-In Closet Organization Under $40 (No-Drill Renter Guide)",
+      "board_id": "entryway-closet-hacks",
+      "text_model_used": "reserve_vault",
+      "image_model_used": "nano_banana_reserve",
+      "hero_image": "assets/photos/small-closet-reset-hero.jpg",
+      "promoted_from_reserve": true
     }
   ],
-  "skipped": []
+  "reserved_added": [],
+  "skipped": [
+    {
+      "slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
+      "reason": "image_generation_unavailable_no_duplicate_fallback",
+      "quarantined_to": "content/quarantine/5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil.json"
+    }
+  ]
 }
