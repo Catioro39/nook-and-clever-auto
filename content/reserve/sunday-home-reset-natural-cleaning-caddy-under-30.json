@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "editorial_band",
+      "template": "shop_the_look_collage",
       "hook_badge": "SUNDAY RESET • $28",
       "headline": "Build a $28 Non-Toxic Amber Glass Cleaning Caddy",
       "subheadline": "3 stone-safe DIY spray recipes + exact under-sink caddy size",
@@ -100,7 +100,7 @@
       "alt_text": "Warm oak and woven cleaning caddy on a sunlit counter holding three 16 oz amber glass spray bottles, waffle cloths, and a wooden brush."
     },
     {
-      "template": "magazine_cover",
+      "template": "native_creator_overlay",
       "hook_badge": "3 NATURAL RECIPES",
       "headline": "3 DIY Cleaning Sprays That Replace 90% of Bottles",
       "subheadline": "Renter stone-safe formulas • 25-minute Sunday reset setup",
@@ -109,7 +109,7 @@
       "alt_text": "Three minimalist labeled amber glass cleaning spray bottles neatly arranged in a small apartment kitchen caddy."
     },
     {
-      "template": "bold_lower_third",
+      "template": "amazon_finds_grid",
       "hook_badge": "25-MINUTE RESET",
       "headline": "The $28 Cleaning Caddy That Makes Sunday Resets Easy",
       "subheadline": "Exact spray ratios + what never to mix in glass bottles",

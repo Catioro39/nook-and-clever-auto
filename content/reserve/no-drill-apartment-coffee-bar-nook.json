@@ -1,0 +1,117 @@
+{
+  "slug": "no-drill-apartment-coffee-bar-nook",
+  "title": "No-Drill Apartment Coffee Bar Nook: Cozy Upgrade Under $50",
+  "short_title": "No-Drill Coffee Bar Nook",
+  "meta_description": "Build a warm apartment coffee corner in one afternoon with ivory Zellige peel-and-stick tile, warm 2700K LED strip glow, oak ledge shelf, and brass pulls.",
+  "board_id": "weekend-micro-makeovers",
+  "secondary_board_id": "renter-kitchen-bath",
+  "published_date": "2026-12-24",
+  "updated_date": "2026-12-24",
+  "hero_image": "assets/photos/no-drill-apartment-coffee-bar-nook-hero.jpg",
+  "detail_image": "assets/photos/kitchen-hero.jpg",
+  "trend_tag": "Coffee Nook DIY",
+  "specs": {
+    "budget": "$49",
+    "time": "2 Hours",
+    "difficulty": "Beginner",
+    "renter_friendly": "Move-Out Safe",
+    "space_needed": "24 to 36 in counter corner"
+  },
+  "intro": [
+    "Even a 28-inch strip of bare rental kitchen counter can feel like a dedicated café corner when you layer warm lighting, subtle tile texture, and one slim ledge for everyday mugs.",
+    "This renter-safe coffee bar upgrade sticks zero permanent mortar or hardwiring—just warm 2700K magnetic LED bars, glossy ivory 3D peel-and-stick tile, and quick screwdriver hardware swaps."
+  ],
+  "why_it_works": "Matching warm 2700K under-cabinet lighting against glossy ivory Zellige texture eliminates harsh overhead shadows and makes even builder-grade rental laminate counters look deliberate.",
+  "supplies": [
+    {
+      "name": "Warm Ivory 3D Zellige Peel-and-Stick Tile (9x9 in, 10-Pack)",
+      "price": "$28",
+      "why": "Cuts with sharp scissors and mimics glossy handmade ceramic tile with soft undulating light reflections.",
+      "amazon_query": "cream zellige peel and stick tile backsplash glossy",
+      "amazon_url": "https://www.amazon.com/dp/B0GSXQHTGV"
+    },
+    {
+      "name": "Rechargeable Magnetic Under-Cabinet LED Bars (2-Pack, 2700K)",
+      "price": "$21",
+      "why": "Snaps off magnetically to recharge via USB—creates instant café warmth without electricians.",
+      "amazon_query": "rechargeable under cabinet led lighting warm white 2700k magnetic",
+      "amazon_url": "https://www.amazon.com/dp/B0H3372JXC"
+    },
+    {
+      "name": "24-Inch Light Oak Floating Picture Ledge Shelves (2-Pack)",
+      "price": "$22",
+      "why": "Optional upgrade that frees up counter depth by holding espresso cups, spoons, and small jars vertically.",
+      "amazon_query": "narrow floating wall ledge shelf oak 24 inch entryway",
+      "amazon_url": "https://www.amazon.com/dp/B0GDF14R4T"
+    },
+    {
+      "name": "Antique Brass Arch Cabinet Pulls (3-Inch, 10-Pack)",
+      "price": "$19",
+      "why": "Optional 10-minute upgrade—save the landlord's original knobs in a labeled zip bag for move-out day.",
+      "amazon_query": "brushed antique brass cabinet pulls 3 inch center to center 10 pack",
+      "amazon_url": "https://www.amazon.com/dp/B0CQJPQJGG"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "1. Degrease Wall & Mark Your Level Line",
+      "body": "Scrub the 24–36 inch backsplash section with dish soap and dry completely. Measure up from the countertop and draw a light pencil level line 18 inches high before peeling any tile backing."
+    },
+    {
+      "heading": "2. Apply Deposit-Safe Painter's Tape Barrier (Optional)",
+      "body": "If your wall is flat drywall rather than glazed tile, run overlapping strips of delicate-surface painter's tape first so peel-and-stick sheets release cleanly when you move out without tearing drywall paper."
+    },
+    {
+      "heading": "3. Press 3D Zellige Sheets Bottom-to-Top",
+      "body": "Start flush along the counter edge, overlapping faux-grout borders tightly as you move outward. Trim around outlets with kitchen shears after killing the breaker briefly for safety."
+    },
+    {
+      "heading": "4. Snap Magnetic 2700K LED Bars & Swap Pulls",
+      "body": "Stick the steel magnetic strip under the upper cabinet lip, snap both LED bars into place, and switch to warm 2700K glow. Finish by swapping lower cabinet pulls with a standard Phillips screwdriver."
+    }
+  ],
+  "mistakes_to_avoid": [
+    "Picking 5000K cool-blue daylight LED bars—they make cream tile look sterile and highlight every smudge.",
+    "Installing peel-and-stick tile straight behind an open gas burner without checking heat clearance (keep coffee bar safely away from high stovetop flames).",
+    "Throwing away original rental cabinet screws and pulls—tape them inside a freezer bag tucked in a high cabinet."
+  ],
+  "faqs": [
+    {
+      "q": "How long do rechargeable magnetic LED bars last per charge?",
+      "a": "On motion-sensor or short morning coffee sessions, most 10.5-inch bars run 2 to 4 weeks between quick USB-C recharges."
+    },
+    {
+      "q": "Will glossy peel-and-stick tile wipe clean from coffee splashes?",
+      "a": "Yes—3D PU gel tile resists water and espresso drips cleanly with a damp microfiber cloth and mild dish soap."
+    }
+  ],
+  "pin_variants": [
+    {
+      "template": "shop_the_look_collage",
+      "hook_badge": "RENTER COFFEE BAR",
+      "headline": "Build a Cozy No-Drill Apartment Coffee Bar Corner",
+      "subheadline": "Ivory Zellige tile • Warm 2700K LED • Oak ledge • Brass pulls",
+      "pin_title": "No-Drill Renter Friendly Coffee Bar Nook Idea (Exact Amazon Kit)",
+      "pin_description": "Transform a bare 28-inch rental kitchen counter into a warm café corner in 2 hours! Layer glossy ivory peel-and-stick Zellige tile, magnetic 2700K LED glow, and brass hardware swaps with zero permanent damage.",
+      "alt_text": "Warm sunlit apartment coffee bar nook with glossy ivory Zellige peel-and-stick tile, warm under-cabinet LED glow, oak floating ledge with mugs, and antique brass pulls."
+    },
+    {
+      "template": "native_creator_overlay",
+      "hook_badge": "2-HOUR MICRO MAKEOVER",
+      "headline": "Turn 28 Inches of Rental Counter Into a Coffee Bar",
+      "subheadline": "Warm 2700K lighting + easy deposit-safe backsplash trick",
+      "pin_title": "Small Apartment Coffee Bar Makeover (100% Renter Safe)",
+      "pin_description": "No built-in coffee bar? Steal this 2-hour layout using magnetic warm LED bars, scissors-cut Zellige tile, and a slim oak mug ledge that keeps your counter clear.",
+      "alt_text": "Cozy sunlit small apartment coffee bar countertop nook featuring warm ceramic mugs on an oak ledge and glowing under-cabinet lighting."
+    },
+    {
+      "template": "amazon_finds_grid",
+      "hook_badge": "4 COFFEE BAR FINDS",
+      "headline": "4 Amazon Upgrades Behind This Renter Coffee Bar",
+      "subheadline": "Zero hardwiring • Move-out safe • Direct Amazon links",
+      "pin_title": "4 Amazon Finds for a Warm Renter Friendly Coffee Bar Nook",
+      "pin_description": "Shop the exact 4 renter-safe upgrades for a tiny kitchen coffee corner: ivory Zellige peel-and-stick sheets, warm 2700K rechargeable LED bars, oak floating ledges, and antique brass pulls.",
+      "alt_text": "2x2 numbered Amazon finds grid showing ivory Zellige tile, silver magnetic LED light bars, light oak floating ledges, and antique brass cabinet pulls."
+    }
+  ]
+}

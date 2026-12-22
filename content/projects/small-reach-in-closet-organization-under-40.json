@@ -11,7 +11,7 @@
   "detail_image": "assets/photos/organization-detail.jpg",
   "trend_tag": "Tiny Closet Reset",
   "specs": {
-    "budget": "$39",
+    "budget": "$25",
     "time": "1 Hour",
     "difficulty": "Beginner",
     "renter_friendly": "100% No-Drill",
@@ -24,32 +24,32 @@
   "why_it_works": "Slim 0.2-inch velvet hangers recover up to 12 inches of horizontal rod space on a 4-foot bar, while a hanging vertical sweater column and two structured top-shelf baskets stop folded stacks from toppling onto the floor.",
   "supplies": [
     {
-      "name": "Non-Slip Slim Beige Velvet Hangers (50-Pack, 0.2-Inch Thick)",
-      "price": "$23",
+      "name": "Non-Slip Slim Ivory Velvet Hangers (30-Pack, 0.24-Inch Thick)",
+      "price": "$12",
       "why": "Cuts hanger thickness by half compared to tubular plastic and keeps silk or linen straps from sliding off.",
       "amazon_query": "slim beige velvet hangers 50 pack non slip space saving",
-      "amazon_url": ""
+      "amazon_url": "https://www.amazon.com/dp/B01M7S9C6N"
     },
     {
-      "name": "5-Tier Hanging Linen Closet Sweater Shelf Organizer (12 x 12 x 42 in)",
-      "price": "$16",
-      "why": "Velcros directly over any standard 1.25-inch closet rod with zero tools—holds bulky knits and denim vertically.",
+      "name": "5-Tier Hanging Beige Fabric Closet Shelf Organizer (12 x 11.5 x 40 in)",
+      "price": "$13",
+      "why": "Hangs directly from any standard closet rod with dual metal hooks and side pockets—holds folded knits and denim vertically.",
       "amazon_query": "5 shelf hanging closet organizer beige linen sturdy velcro",
-      "amazon_url": ""
+      "amazon_url": "https://www.amazon.com/dp/B07GVG99K7"
     },
     {
-      "name": "Woven Water Hyacinth Top-Shelf Storage Baskets (Set of 2, 14 x 11 in)",
-      "price": "$24",
+      "name": "Woven Water Hyacinth Top-Shelf Storage Baskets (Set of 4)",
+      "price": "$26",
       "why": "Optional upgrade that corrals off-season bags, scarves, and travel pouches on high shelves without sagging.",
       "amazon_query": "water hyacinth woven storage baskets set of 2 closet shelf",
-      "amazon_url": ""
+      "amazon_url": "https://www.amazon.com/dp/B0BYJ8Q9GQ"
     },
     {
-      "name": "2-Tier Slim Low-Profile Bamboo Closet Shoe Rack (26-Inch Wide)",
-      "price": "$22",
-      "why": "Optional upgrade that keeps 6 to 8 pairs of everyday shoes neatly elevated under short hanging shirts.",
+      "name": "2-Tier Slim Bamboo Closet Entryway Shoe Bench",
+      "price": "$95",
+      "why": "Optional upgrade that keeps everyday shoes neatly elevated under short hanging shirts.",
       "amazon_query": "2 tier narrow bamboo closet floor shoe rack 26 inch",
-      "amazon_url": ""
+      "amazon_url": "https://www.amazon.com/dp/B0CJ2F612D"
     }
   ],
   "steps": [
@@ -91,7 +91,7 @@
   ],
   "pin_variants": [
     {
-      "template": "editorial_band",
+      "template": "shop_the_look_collage",
       "hook_badge": "NO-DRILL CLOSET • $39",
       "headline": "Double a Small Reach-In Closet for Just $39",
       "subheadline": "1-hour renter reset • Exact 12-inch shelf depth rules inside",
@@ -100,7 +100,7 @@
       "alt_text": "Bright organized small apartment reach-in closet with beige velvet hangers, hanging linen sweater organizer, woven top baskets, and low shoe rack."
     },
     {
-      "template": "checklist_teaser",
+      "template": "amazon_finds_grid",
       "hook_badge": "1-HOUR CLOSET RESET",
       "headline": "Small Apartment Closet Organization Under $40",
       "subheadline": "Zero drilling • Works on wooden rods and wire shelves",
@@ -115,7 +115,7 @@
       "alt_text": "Organized small bedroom closet checklist pin showing velvet hangers, woven baskets, and hanging sweater shelves."
     },
     {
-      "template": "bold_lower_third",
+      "template": "native_creator_overlay",
       "hook_badge": "TINY CLOSET WIN",
       "headline": "The $39 Reach-In Closet Layout That Fits Twice as Much",
       "subheadline": "No custom build needed • Pack it up on move-out day",
