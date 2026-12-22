@@ -1,16 +1,16 @@
 {
   "agent": "Agent 4 — Site & Conversion Builder",
-  "generated_at_utc": "2026-12-22T00:37:57.769919+00:00",
+  "generated_at_utc": "2026-12-22T13:37:32.580682+00:00",
   "site_url": "https://nookandclever.nookclever.workers.dev",
   "pins_rss_url": "https://nookandclever.nookclever.workers.dev/pins-rss.xml",
   "board_rss_feeds": {
     "small-laundry-organization": 1,
-    "renter-kitchen-bath": 4,
-    "weekend-micro-makeovers": 3,
+    "renter-kitchen-bath": 1,
+    "weekend-micro-makeovers": 1,
     "ikea-thrift-flips": 1,
     "entryway-closet-hacks": 2,
-    "budget-wall-art-decor": 2,
-    "under-30-amazon-finds": 5,
+    "budget-wall-art-decor": 1,
+    "under-30-amazon-finds": 2,
     "seasonal-home-resets": 0
   },
   "projects_built": 9,

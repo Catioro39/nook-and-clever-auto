@@ -149,31 +149,21 @@ def build_board_rss_feeds(brand: dict, boards: list[dict], projects: list[dict])
 
     ordered = sorted(projects, key=lambda p: (p.get("published_date", ""), p["slug"]), reverse=True)
     counts: dict[str, int] = {}
+    # Global uniqueness lock across ALL board RSS feeds so no guide or image ever posts twice
+    seen_guids: set[str] = set()
+    seen_hashes: set[str] = set()
 
     for b in boards:
         bid = b["id"]
         items_xml: list[str] = []
-        seen_hashes: set[str] = set()
 
         for proj in ordered:
             variants = proj.get("pin_variants", [])
-            if not variants:
-                continue
-            chosen_idx: int | None = None
-            is_permalink = True
-            guid_suffix = ""
-            if proj.get("board_id") == bid:
-                chosen_idx = 0
-                is_permalink = True
-            elif proj.get("secondary_board_id") == bid and len(variants) >= 3:
-                chosen_idx = 2
-                is_permalink = False
-                guid_suffix = "#v3"
-            else:
+            if not variants or proj.get("board_id") != bid:
                 continue
 
-            v = variants[chosen_idx]
-            pin_jpg = f"{proj['slug']}__v{chosen_idx + 1}_{v['template']}.jpg"
+            v = variants[0]
+            pin_jpg = f"{proj['slug']}__v1_{v['template']}.jpg"
             local_pin = (dist_pins / pin_jpg) if (dist_pins / pin_jpg).exists() else (ROOT / proj["hero_image"])
             pin_url = (
                 f"{site_url}/pins/{pin_jpg}"
@@ -182,18 +172,19 @@ def build_board_rss_feeds(brand: dict, boards: list[dict], projects: list[dict])
             )
             dest_url = f"{site_url}/projects/{proj['slug']}.html"
             pin_hash = _file_sha256(local_pin)
-            if pin_hash and pin_hash in seen_hashes:
+            if dest_url in seen_guids or (pin_hash and pin_hash in seen_hashes):
                 continue
+            seen_guids.add(dest_url)
             if pin_hash:
                 seen_hashes.add(pin_hash)
 
-            guid = f"{dest_url}{guid_suffix}"
+            guid = dest_url
             pub_dt = _stable_pubdate(proj)
             items_xml.append(
                 f"""    <item>
       <title>{html.escape(v['pin_title'])}</title>
       <link>{html.escape(dest_url)}</link>
-      <guid isPermaLink="{'true' if is_permalink else 'false'}">{html.escape(guid)}</guid>
+      <guid isPermaLink="true">{html.escape(guid)}</guid>
       <pubDate>{pub_dt}</pubDate>
       <description>{html.escape(v['pin_description'])}</description>
       <enclosure url="{html.escape(pin_url)}" type="image/jpeg" />
