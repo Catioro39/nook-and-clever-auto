@@ -118,6 +118,8 @@ def generate_pins(tall: bool = False, only_slug: str | None = None) -> None:
 
             hero_path = (ROOT / proj["hero_image"]).resolve()
             detail_path = (ROOT / proj.get("detail_image", proj["hero_image"])).resolve()
+            if not detail_path.exists():
+                detail_path = hero_path
             checklist = variant.get("checklist_items") or [
                 f"{s['name']} ({s['price']})" for s in proj.get("supplies", [])[:4]
             ]
