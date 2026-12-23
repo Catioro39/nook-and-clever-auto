@@ -1,8 +1,8 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-21 21:41 UTC
+- **Generated:** 2026-12-23 19:36 UTC
 - **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
-- **Live Signals Scanned:** 44 across 6 active US feeds
+- **Live Signals Scanned:** 42 across 6 active US feeds
 - **Board Gaps (0 guides yet):** Seasonal Resets
 
 ## Blended Priority Queue (Live Trends + Proven Evergreen Winners)
@@ -22,28 +22,28 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** One of the highest-converting Amazon Associates categories on Pinterest; visual before/after triggers massive outbound clicks.
 
-### 4. [LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy
-- **Board:** Renter Friendly Kitchen & Bathroom Upgrades
-- **Source:** Google News: Small Space Organization
-- **Why / Signal:** 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters &nbsp;&nbsp; Apartment Therapy
+### 4. [LIVE TREND • 71/100] Wood Walls, Floral Wallpaper, and Pink Floors in This Cabin’s Living Room Work
+- **Board:** Seasonal Home Resets, Cozy Hosting & Cleaning Hacks
+- **Source:** Apartment Therapy
+- **Why / Signal:** There's no paint on the cabinets — but there is paint in another unexpected space.
+  READ MORE...
 
 ### 5. [EVERGREEN WINNER • 92/100] Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods
 - **Board:** Tiny Entryway & Small Closet Storage DIY
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Top Q1 + year-round search term; huge multi-item Amazon cart value (rod extenders, slim hangers, shelf dividers).
 
-### 6. [LIVE TREND • 61/100] A $300 Makeover Brightened This “Functional Eyesore” of an ‘80s Kitchen
+### 6. [LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy
 - **Board:** Renter Friendly Kitchen & Bathroom Upgrades
-- **Source:** Apartment Therapy
-- **Why / Signal:** Plus, this first-time cabinet painter has some great DIY tips for getting the job done.
-  READ MORE...
+- **Source:** Google News: Small Space Organization
+- **Why / Signal:** 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters &nbsp;&nbsp; Apartment Therapy
 
 ### 7. [EVERGREEN WINNER • 87/100] Over-the-Toilet Small Bathroom Storage Ideas That Don't Look Cluttered
 - **Board:** Renter Friendly Kitchen & Bathroom Upgrades
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Massive year-round US search volume; high conversion on bamboo shelves, woven baskets, and brass toilet-paper stands.
 
-### 8. [LIVE TREND • 57/100] My Grandpa’s “Rule of 3" for Hosting Is Brilliant
-- **Board:** Seasonal Home Resets, Cozy Hosting & Cleaning Hacks
-- **Source:** Apartment Therapy
-- **Why / Signal:** As a textbook introvert who values my alone time more than anything, I surprisingly love hosting visitors &#8212; within reason, of course. I live in a pretty small one-bedroom apartment, meaning it&#8217;s close quarters crashing in my liv
+### 8. [LIVE TREND • 62/100] Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics - IndexBox
+- **Board:** Small Laundry Room Organization & Utility Hacks
+- **Source:** Google News: Trending Home Organization (7d)
+- **Why / Signal:** Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics &nbsp;&nbsp; IndexBox

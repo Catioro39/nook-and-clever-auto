@@ -1,6 +1,6 @@
 {
   "agent": "Agent 2 — Remodel & Conversion Architect",
-  "generated_at_utc": "2026-12-21T21:41:51.368956+00:00",
+  "generated_at_utc": "2026-12-23T19:36:32.400877+00:00",
   "briefs_count": 4,
   "remodel_briefs": [
     {
@@ -139,73 +139,6 @@
     },
     {
       "priority": 3,
-      "signal_type": "live_trend",
-      "source_inspiration": "16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy",
-      "conversion_score": 62,
-      "proposed_slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
-      "target_url": "https://nookandclever.nookclever.workers.dev/projects/16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom.html",
-      "target_board_id": "renter-kitchen-bath",
-      "target_board_name": "Renter Friendly Kitchen & Bathroom Upgrades",
-      "remodeled_title": "16 Brilliant Bathroom Storage Ideas to Steal from Real (Renter-Safe DIY Under $35)",
-      "budget_cap": "$35",
-      "conversion_mechanics": {
-        "renter_safety_required": true,
-        "imperial_measurements_required": true,
-        "mistakes_to_avoid_count": 3,
-        "min_affiliate_supplies": 4
-      },
-      "monetizable_supplies": [
-        {
-          "name": "Thick Waterproof Peel-and-Stick Tile / Contact Paper",
-          "est_price": "$26",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=peel+and+stick+tile+backsplash+renter+friendly&tag=nookandclever-20"
-        },
-        {
-          "name": "No-Drill Adhesive Shower / Bath Organizer Rack",
-          "est_price": "$18",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=no+drill+adhesive+bathroom+organizer+matte+black&tag=nookandclever-20"
-        },
-        {
-          "name": "Delicate-Surface Painter's Tape (Deposit Barrier)",
-          "est_price": "$7",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=frogtape+delicate+surface+yellow+painters+tape&tag=nookandclever-20"
-        },
-        {
-          "name": "Brushed Brass Cabinet Hardware Pack",
-          "est_price": "$19",
-          "amazon_affiliate_url": "https://www.amazon.com/s?k=brushed+brass+cabinet+pulls+3+inch&tag=nookandclever-20"
-        }
-      ],
-      "pin_strategy_variants": [
-        {
-          "variant": 1,
-          "template": "amazon_finds_grid",
-          "hook_type": "Budget + Curiosity / Result",
-          "hook_badge": "RENTER-SAFE • UNDER $35",
-          "suggested_headline": "16 Brilliant Bathroom Storage Ideas to Steal fro Under $35",
-          "cta_goal": "Click for exact dimensions + landlord-safe steps"
-        },
-        {
-          "variant": 2,
-          "template": "shop_the_look_collage",
-          "hook_type": "Supply Checklist / Buyer Intent",
-          "hook_badge": "4-ITEM AMAZON LIST",
-          "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
-          "cta_goal": "High-intent Amazon Associates click-through"
-        },
-        {
-          "variant": 3,
-          "template": "checklist_teaser",
-          "hook_type": "Mistake Prevention / Time Hook",
-          "hook_badge": "60-MINUTE WEEKEND WIN",
-          "suggested_headline": "Stop Wasting Space: Try This $35 Layout",
-          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
-        }
-      ],
-      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
-    },
-    {
-      "priority": 4,
       "signal_type": "evergreen_niche_winner",
       "source_inspiration": "Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods",
       "conversion_score": 92,
@@ -246,7 +179,7 @@
       "pin_strategy_variants": [
         {
           "variant": 1,
-          "template": "shop_the_look_collage",
+          "template": "amazon_finds_grid",
           "hook_type": "Budget + Curiosity / Result",
           "hook_badge": "RENTER-SAFE • UNDER $32",
           "suggested_headline": "Tiny Reach-In Closet Double-Space Hacks Using Ve Under $32",
@@ -254,7 +187,7 @@
         },
         {
           "variant": 2,
-          "template": "problem_solution_infographic",
+          "template": "shop_the_look_collage",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $32 Supply List for This Weekend Reset",
@@ -262,7 +195,7 @@
         },
         {
           "variant": 3,
-          "template": "native_creator_overlay",
+          "template": "checklist_teaser",
           "hook_type": "Mistake Prevention / Time Hook",
           "hook_badge": "60-MINUTE WEEKEND WIN",
           "suggested_headline": "Stop Wasting Space: Try This $32 Layout",
@@ -270,6 +203,73 @@
         }
       ],
       "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed 'Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
+    },
+    {
+      "priority": 4,
+      "signal_type": "live_trend",
+      "source_inspiration": "16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy",
+      "conversion_score": 62,
+      "proposed_slug": "16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom",
+      "target_url": "https://nookandclever.nookclever.workers.dev/projects/16-brilliant-bathroom-storage-ideas-to-steal-from-real-hom.html",
+      "target_board_id": "renter-kitchen-bath",
+      "target_board_name": "Renter Friendly Kitchen & Bathroom Upgrades",
+      "remodeled_title": "16 Brilliant Bathroom Storage Ideas to Steal from Real (Renter-Safe DIY Under $35)",
+      "budget_cap": "$35",
+      "conversion_mechanics": {
+        "renter_safety_required": true,
+        "imperial_measurements_required": true,
+        "mistakes_to_avoid_count": 3,
+        "min_affiliate_supplies": 4
+      },
+      "monetizable_supplies": [
+        {
+          "name": "Thick Waterproof Peel-and-Stick Tile / Contact Paper",
+          "est_price": "$26",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=peel+and+stick+tile+backsplash+renter+friendly&tag=nookandclever-20"
+        },
+        {
+          "name": "No-Drill Adhesive Shower / Bath Organizer Rack",
+          "est_price": "$18",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=no+drill+adhesive+bathroom+organizer+matte+black&tag=nookandclever-20"
+        },
+        {
+          "name": "Delicate-Surface Painter's Tape (Deposit Barrier)",
+          "est_price": "$7",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=frogtape+delicate+surface+yellow+painters+tape&tag=nookandclever-20"
+        },
+        {
+          "name": "Brushed Brass Cabinet Hardware Pack",
+          "est_price": "$19",
+          "amazon_affiliate_url": "https://www.amazon.com/s?k=brushed+brass+cabinet+pulls+3+inch&tag=nookandclever-20"
+        }
+      ],
+      "pin_strategy_variants": [
+        {
+          "variant": 1,
+          "template": "shop_the_look_collage",
+          "hook_type": "Budget + Curiosity / Result",
+          "hook_badge": "RENTER-SAFE • UNDER $35",
+          "suggested_headline": "16 Brilliant Bathroom Storage Ideas to Steal fro Under $35",
+          "cta_goal": "Click for exact dimensions + landlord-safe steps"
+        },
+        {
+          "variant": 2,
+          "template": "problem_solution_infographic",
+          "hook_type": "Supply Checklist / Buyer Intent",
+          "hook_badge": "4-ITEM AMAZON LIST",
+          "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
+          "cta_goal": "High-intent Amazon Associates click-through"
+        },
+        {
+          "variant": 3,
+          "template": "native_creator_overlay",
+          "hook_type": "Mistake Prevention / Time Hook",
+          "hook_badge": "60-MINUTE WEEKEND WIN",
+          "suggested_headline": "Stop Wasting Space: Try This $35 Layout",
+          "cta_goal": "Maximize saves + outbound clicks to full tutorial"
+        }
+      ],
+      "photo_direction": "Vertical 2:3 natural daylight 35mm DSLR apartment interior photo showing the completed '16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters' in warm Nook & Clever palette (light oak, warm cream, terracotta/sage accents, zero text)."
     }
   ]
 }

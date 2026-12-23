@@ -1,6 +1,6 @@
 {
   "agent": "Agent 5 — Safe Pinterest Publisher & Scheduler",
-  "generated_at_utc": "2026-12-21T21:43:15.882255+00:00",
+  "generated_at_utc": "2026-12-23T19:46:07.271217+00:00",
   "mode": "plan",
   "anti_ban_guardrails": {
     "daily_hard_cap": 3,
@@ -14,10 +14,10 @@
     "official_api_v5_status": "not_requested",
     "official_api_token_configured": false
   },
-  "total_scheduled_pins_ready": 27,
+  "total_scheduled_pins_ready": 30,
   "next_safe_batch_today": [
     {
-      "scheduled_date_est": "2026-12-22",
+      "scheduled_date_est": "2026-12-24",
       "scheduled_time_est": "08:30",
       "board_name": "Under $30 Amazon Home Organization Finds",
       "template": "amazon_finds_grid",
@@ -30,8 +30,21 @@
       "image_sha256": "90187c214d9c078990410f057344119ea8e9cff6b8877782cb1d02ad1eb4a289"
     },
     {
-      "scheduled_date_est": "2026-12-22",
+      "scheduled_date_est": "2026-12-24",
       "scheduled_time_est": "12:15",
+      "board_name": "IKEA Hacks & Neo-Deco Thrift Furniture Flips",
+      "template": "shop_the_look_collage",
+      "pin_image_file": "output/pins/budget-studio-nightstand-fluted-makeover__v1_shop_the_look_collage.png",
+      "pin_title": "DIY Fluted Oak Nightstand Flip (No Table Saw Needed)",
+      "pin_description": "Skip $600 designer bedside tables! Wrap any flat-front cabinet door in flexible red oak tambour, seal with matte water-based polycrylic, and mount brushed brass half-moon pulls in one weekend afternoon.",
+      "alt_text": "Sunlit small apartment bedroom showing a DIY fluted red oak tambour nightstand with brushed brass half-moon edge pulls and cream ceramic lamp.",
+      "destination_url": "https://nookandclever.nookclever.workers.dev/projects/budget-studio-nightstand-fluted-makeover.html",
+      "dimensions": "1000x1500",
+      "image_sha256": "57be8424d5473ac8366931a598db9654581756834784373eb6901c2baa2f0b69"
+    },
+    {
+      "scheduled_date_est": "2026-12-24",
+      "scheduled_time_est": "16:30",
       "board_name": "Weekend Micro Makeovers & Cool Blue Sanctuaries",
       "template": "native_creator_overlay",
       "pin_image_file": "output/pins/cool-blue-limewash-reading-nook-makeover__v1_native_creator_overlay.png",
@@ -41,19 +54,6 @@
       "destination_url": "https://nookandclever.nookclever.workers.dev/projects/cool-blue-limewash-reading-nook-makeover.html",
       "dimensions": "1000x1500",
       "image_sha256": "910dc1a8941ed49e8905b99d888503188725f9b44099854f09666ce5939206b8"
-    },
-    {
-      "scheduled_date_est": "2026-12-22",
-      "scheduled_time_est": "16:30",
-      "board_name": "Budget DIY Wall Art, Plaster & Upcycled Decor",
-      "template": "native_creator_overlay",
-      "pin_image_file": "output/pins/diy-textured-plaster-wall-art-under-25__v1_native_creator_overlay.png",
-      "pin_title": "DIY Textured Plaster Wall Art Under $25 (No-Crack Canvas Trick)",
-      "pin_description": "Want oversized neutral textured wall art without spending $300? Make your own sculptural plaster arch canvas in 1 hour using $7 joint compound, a notched spreader, and our no-crack glue mix. Tap for exact ratios!",
-      "alt_text": "Warm sunlit apartment interior showcasing textured minimalist wall art styled above a fluted oak cabinet.",
-      "destination_url": "https://nookandclever.nookclever.workers.dev/projects/diy-textured-plaster-wall-art-under-25.html",
-      "dimensions": "1000x1500",
-      "image_sha256": "48369f9ed672c37a2aa3cc8ec4815c4ea655514f2272af746037b8255ecfdffa"
     }
   ],
   "api_publish_results": [],

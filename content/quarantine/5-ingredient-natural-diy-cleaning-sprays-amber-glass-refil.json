@@ -1,137 +1,137 @@
 {
   "slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
-  "title": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass Under $27",
-  "short_title": "5-Ingredient DIY Cleaning Sprays ($27)",
-  "meta_description": "Make 3 renter-safe natural DIY cleaning sprays in 16 oz amber glass bottles for under $27. Five simple ingredients, stone-safe recipe, zero harsh fumes.",
+  "title": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass Setup ($27)",
+  "short_title": "5-Ingredient DIY Cleaning Sprays",
+  "meta_description": "Make 3 natural DIY cleaning sprays in amber glass bottles for $27. Five safe pantry ingredients, renter-friendly under-sink storage, and zero harsh fumes.",
   "board_id": "seasonal-home-resets",
   "secondary_board_id": "renter-kitchen-bath",
-  "published_date": "2026-12-21",
-  "updated_date": "2026-12-21",
+  "published_date": "2026-12-23",
+  "updated_date": "2026-12-23",
   "hero_image": "assets/photos/5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil-hero.jpg",
   "detail_image": "assets/photos/organization-detail.jpg",
-  "trend_tag": "Natural Home Reset",
+  "trend_tag": "Low-Tox Refill Reset",
   "specs": {
     "budget": "$27",
     "time": "30 Minutes",
     "difficulty": "Beginner",
-    "renter_friendly": "100% No-Drill & Deposit-Safe",
-    "space_needed": "12 in x 4 in under-sink strip (10 in height)"
+    "renter_friendly": "100% No-Drill & Move-Out Ready",
+    "space_needed": "15 x 9 in under-sink footprint (10.5 in vertical clearance)"
   },
   "intro": [
-    "Open most apartment cabinets under the kitchen sink and you will find half a dozen neon plastic spray bottles leaking sticky rings onto the shelf liner. Worse, strong synthetic fragrances linger for hours in small, poorly ventilated kitchens, and harsh acidic cleaners can quietly dull rental marble or sealed laminate countertops right before a move-out inspection.",
-    "Replacing that mismatched clutter with three refillable 16 oz amber glass bottles costs $27 on Amazon and takes about 30 minutes at the kitchen counter. Using just five basic ingredients — distilled water, white vinegar, 70% rubbing alcohol, unscented Castile soap, and lemon essential oil — you get a dedicated stone-safe daily spray, a streak-free mirror cleaner, and a tile reset spray that look calm enough to sit right beside your dish soap."
+    "In a small apartment kitchen or bathroom, mismatched plastic spray bottles hog precious under-sink inches and leave a strong chemical cloud hanging in rooms without great ventilation. Worse, buying separate specialty cleaners for counters, mirrors, and tub tile easily runs $30 to $40 every few months while crowding a tiny cabinet around the drain pipe.",
+    "For $27—about $16 for a trio of 16 oz amber glass spray bottles and roughly $11 for five grocery-aisle staples—you can mix three dedicated, low-fume cleaners that cover every surface in a rental. Pairing those bottles with a slim under-sink caddy, neutral waffle cloths, and a stackable refill bin keeps the entire station upright, leak-free, and packed in two minutes on move-out day."
   ],
-  "why_it_works": "Amber-tinted glass blocks UV light that breaks down citrus essential oils, and swapping six plastic jugs for three identical 2.9-inch-wide bottles cuts under-sink footprint in half while preventing chemical fumes in tight apartment spaces. Separating vinegar and Castile soap into distinct bottles also stops the soapy curd reaction that clogs standard DIY triggers.",
+  "why_it_works": "UV-blocking 16 oz amber glass protects essential oils and gentle surfactants from light degradation, while pre-measured pantry ratios let you refill all three bottles in five minutes without harsh fumes. Separating acidic vinegar sprays from castile-soap formulas also keeps rental stone countertops safe from etching and avoids cloudy residue.",
   "supplies": [
     {
       "name": "16 oz Amber Glass Spray Bottles with Waterproof Labels (Set of 3)",
+      "price": "$16",
+      "why": "The 8.5-inch height clears standard sink plumbing while thick amber glass prevents essential oils from breaking down.",
+      "amazon_query": "amber glass spray bottles 16 oz waterproof labels",
+      "amazon_url": "https://www.amazon.com/s?k=amber+glass+spray+bottles+16+oz+waterproof+labels&tag=nookandclever-20"
+    },
+    {
+      "name": "Collapsible Under-Sink Cleaning Caddy with Handle (15 x 9 in)",
+      "price": "$15",
+      "why": "Corrals all three 3-inch-wide bottles in one grab-and-go tray so nothing tips over against the P-trap.",
+      "amazon_query": "cleaning caddy organizer under sink handle",
+      "amazon_url": "https://www.amazon.com/s?k=cleaning+caddy+organizer+under+sink+handle&tag=nookandclever-20"
+    },
+    {
+      "name": "Waffle-Weave Microfiber Cleaning Cloths (12-Pack, 12 x 12 in)",
       "price": "$12",
-      "why": "Each 8.5-inch-tall bottle fits standard 10-inch shelf clearances and includes UV-blocking glass plus peel-clean vinyl labels.",
-      "amazon_query": "amber glass spray bottles 16 oz waterproof labels set of 3",
-      "amazon_url": ""
+      "why": "Textured waffle pockets lift kitchen grease and dry mirrors lint-free without burning through paper towels.",
+      "amazon_query": "waffle weave microfiber cleaning cloths neutral",
+      "amazon_url": "https://www.amazon.com/s?k=waffle+weave+microfiber+cleaning+cloths+neutral&tag=nookandclever-20"
     },
     {
-      "name": "Waffle-Weave Microfiber Cleaning Cloths (4-Pack, Gray)",
-      "price": "$6",
-      "why": "Textured waffle weave picks up mirror lint and kitchen grease without streaking glass or shedding fibers on matte faucets.",
-      "amazon_query": "waffle weave microfiber cleaning cloths neutral gray",
-      "amazon_url": ""
-    },
-    {
-      "name": "Unscented Pure Castile Liquid Soap (8 oz)",
-      "price": "$5",
-      "why": "Plant-based concentrated soap lifts everyday counter grease safely on marble, quartz, granite, and sealed rental wood.",
-      "amazon_query": "unscented pure liquid castile soap 8 oz",
-      "amazon_url": ""
-    },
-    {
-      "name": "Pure Lemon Essential Oil (10 mL)",
-      "price": "$4",
-      "why": "Adds a crisp, residue-free citrus scent that cuts the sharp smell of vinegar without heavy synthetic fragrance.",
-      "amazon_query": "pure lemon essential oil 10 ml",
-      "amazon_url": ""
+      "name": "Stackable Clear Seasonal Storage Bins with Latching Lids",
+      "price": "$24",
+      "why": "Keeps bulk white vinegar, distilled water, castile soap, and spare cloths sealed and upright in a closet or upper shelf.",
+      "amazon_query": "clear stackable storage bins latching lids",
+      "amazon_url": "https://www.amazon.com/s?k=clear+stackable+storage+bins+latching+lids&tag=nookandclever-20"
     }
   ],
   "steps": [
     {
-      "heading": "1. Measure Under-Sink Clearance & Check Surfaces",
-      "body": "Before opening any bottles, grab a tape measure and confirm you have at least 10 inches of vertical clearance where the bottles will sit — standard 16 oz amber glass spray bottles stand 8.5 to 9.25 inches tall with the trigger attached. Also inspect your rental countertops: natural marble, travertine, granite sealant, and grout will etch from vinegar, so note which rooms need the Castile soap formula only."
+      "heading": "1. Measure Under-Sink Clearance Around the Plumbing",
+      "body": "Before unpacking your setup, measure the vertical clearance on both sides of your sink P-trap. Standard 16 oz amber glass spray bottles stand 8.5 inches tall with the nozzle attached, so aim for at least 10.5 inches of vertical height and a 15 x 9 inch floor footprint for a caddy. If your supply valves sit low, slide the caddy forward toward the cabinet door hinges where pipes rarely interfere."
     },
     {
-      "heading": "2. Rinse & Label Bottles Before Pouring",
-      "body": "Swish each glass bottle with warm tap water and dry the exterior thoroughly so the waterproof vinyl labels adhere flat with zero trapped bubbles. Place each label about 3 inches up from the base (where your thumb does not rub during spraying) and write the exact bottle role: Daily Stone-Safe, Glass & Mirror, and Tile & Sink Reset. When moving out or changing recipes later, soak labels in hot soapy water for 5 minutes for a clean, residue-free peel."
+      "heading": "2. Stage Your 5 Safe Pantry Ingredients",
+      "body": "Line up the five core ingredients on a dry towel: distilled water (prevents hard-water mineral spots), 5% white distilled vinegar, unscented liquid castile soap, 70% isopropyl rubbing alcohol, and lemon or tea tree essential oil. Using distilled water instead of tap water keeps sprayer nozzles from clogging over time. Keep a small funnel or measuring cup handy so you do not spill concentrates on wood veneer."
     },
     {
-      "heading": "3. Mix 3 Non-Reactive Recipes (Water First)",
-      "body": "Use local grocery staples (distilled water, 5% distilled white vinegar, and 70% rubbing alcohol — usually under $6 combined if not already in your pantry) and always pour distilled water in first so soap does not foam over the rim. For Bottle 1 (Daily Countertop, stone-safe), mix 14 oz distilled water, 1 tbsp Castile soap, and 10 drops lemon oil. For Bottle 2 (Glass & Mirror), mix 10 oz distilled water, 4 oz rubbing alcohol, and 2 tbsp white vinegar. For Bottle 3 (Kitchen & Tile Reset), mix 8 oz distilled water, 7 oz white vinegar, and 12 drops lemon oil."
+      "heading": "3. Mix Three Dedicated Sprays in Separate Bottles",
+      "body": "For your Stone-Safe All-Purpose Spray, combine 15 oz distilled water, 1 tablespoon liquid castile soap, and 10 drops lemon essential oil—swirl gently instead of shaking to avoid suds. For Streak-Free Glass & Mirror Spray, mix 8 oz distilled water, 6 oz white vinegar, and 2 oz rubbing alcohol. For Bath & Chrome Refresh, combine 10 oz distilled water, 6 oz white vinegar, and 10 drops tea tree oil; never combine vinegar and castile soap in the same bottle, as the acid curdles the soap into a waxy film."
     },
     {
-      "heading": "4. Line Bottles Single-File Beside the P-Trap",
-      "body": "Most renters lose 8 inches of usable shelf depth by clustering chunky jugs in front of the plumbing drain pipe. Instead, slide a narrow 12-by-4-inch strip along the far left or right cabinet wall — three 2.9-inch-wide amber glass bottles sit shoulder-to-shoulder cleanly in front of the P-trap, freeing the center zone for trash bags or a collapsible cleaning caddy."
+      "heading": "4. Apply Waterproof Labels & Flag Stone Surfaces",
+      "body": "Wipe the outside of each bottle dry with a microfiber cloth before pressing on waterproof labels at eye level. Clearly mark the castile-soap bottle as 'All-Purpose / Stone-Safe' and the vinegar bottles as 'Glass Only' or 'Bath & Chrome.' Renters with marble, travertine, or unsealed granite vanities should only use the castile spray on stone so vinegar never dulls or etches the landlord's finish."
     },
     {
-      "heading": "5. Patch-Test Hidden Rental Finishes First",
-      "body": "Twist each trigger nozzle to a fine mist (not a jet stream) and test two spritzes on a tucked-away spot — such as the underside lip of a cabinet or the far corner of a vanity backsplash. Wipe dry with a folded waffle-weave microfiber cloth and wait 5 minutes to confirm zero hazing, tackiness, or dull spots on painted trim, brushed brass, or laminate edges."
+      "heading": "5. Build a Grab-and-Go Under-Sink Caddy",
+      "body": "Stand all three 16 oz bottles on one side of your 15 x 9 inch caddy and tuck four folded 12 x 12 inch waffle-weave cloths upright beside them. Storing cloths vertically rather than flat saves roughly 3 inches of width and lets you grab a dry towel one-handed. Set the caddy on a washable silicone mat or folded liner if your cabinet bottom shows older water stains."
     },
     {
-      "heading": "6. Pair With Folded Cloths & Set a Seasonal Refill Habit",
-      "body": "Quarter-fold your four microfiber cloths into neat 6-by-6-inch squares and stack them directly behind or beside the bottles, designating one dark cloth for bathroom mirrors so kitchen grease never smears glass. Keep the bottles upright out of direct heater vents (under 80°F) and give each bottle a gentle two-second swirl before spraying since natural oils float slightly between weekly resets."
+      "heading": "6. Seal Bulk Refills in a Stackable Closet Bin",
+      "body": "Pouring from heavy half-gallon jugs under a cramped sink leads to spills, so store extra distilled water, bulk vinegar, castile soap, and the remaining eight microfiber cloths inside a clear latching bin on a closet floor or pantry shelf. Label the bin front so seasonal top-offs take under three minutes. When your lease ends, snap the lid shut and carry the entire refill kit straight to the moving truck."
     }
   ],
   "mistakes_to_avoid": [
-    "Mixing white vinegar and Castile soap in the same bottle — vinegar is acidic and soap is alkaline, so combining them cancels out their cleaning power and forms thick, slimy soap curds that clog spray nozzles within days.",
-    "Spraying the vinegar tile cleaner on marble, travertine, granite sealant, or unsealed wood — even diluted 5% white vinegar dulls and etches natural stone, turning a quick weekend clean into a costly rental deposit repair.",
-    "Pouring essential oil straight into an empty bottle before water — undiluted citrus oils can soften internal plastic dip tubes and leave strong rings at the base; always add distilled water first and stay within 10 to 12 drops per 16 oz."
+    "Mixing white vinegar and liquid castile soap in the same bottle—acid neutralizes castile soap and leaves a cloudy, sticky film on counters.",
+    "Spraying vinegar cleaners on natural marble, travertine, limestone, or unsealed granite rental countertops, which causes permanent dull etch marks.",
+    "Skipping bottle labels or using tap water in humid apartments, which makes formulas harder to tell apart and encourages mineral buildup in spray triggers."
   ],
   "faqs": [
     {
-      "q": "Will amber glass bottles break easily in a small apartment kitchen or bathroom?",
-      "a": "Thick 16 oz amber glass handles everyday bumping inside a cabinet just fine, though it can crack if dropped onto ceramic tile. Add a thin $3 cork coaster or non-slip shelf liner underneath, and stick to carrying bottles by the neck rather than the trigger cap when moving between rooms."
+      "q": "How long do homemade natural cleaning sprays stay fresh in amber glass?",
+      "a": "Sprays made with distilled water, vinegar, and rubbing alcohol easily stay effective for 3 to 6 months out of direct sunlight. Mix the castile-soap all-purpose bottle in smaller 16 oz batches so you use it up within 6 to 8 weeks."
     },
     {
-      "q": "Are these DIY sprays safe to keep under the sink around pets or light-colored rental wood?",
-      "a": "Skip the essential oil entirely in households with cats or sensitive pets — the distilled water, white vinegar, and unscented Castile soap bases clean effectively without added scent. For wood cabinets and unsealed floors, stick strictly to a barely damp microfiber cloth sprayed lightly with the Castile soap mix and dry immediately."
+      "q": "Are glass spray bottles safe for a small rental with tiled floors?",
+      "a": "Yes—keeping the 16 oz amber bottles nested inside a walled caddy prevents tipping inside cabinets, and you can slip a $2 silicone sleeve or thick rubber band around the base for extra grip when carrying them into the bathroom."
     }
   ],
   "pin_variants": [
     {
       "template": "editorial_band",
-      "hook_badge": "DIY HOME RESET · $27",
-      "headline": "5-Ingredient DIY Cleaning Sprays Under $27",
-      "subheadline": "3 amber glass formulas in 30 minutes flat",
+      "hook_badge": "RENTER RESET UNDER $27",
+      "headline": "5-Ingredient DIY Natural Cleaning Sprays ($27 Setup)",
+      "subheadline": "3 amber glass refills + slim under-sink caddy",
       "checklist_items": [
-        "Amber glass spray bottles ($12)",
-        "Waffle microfiber cloths ($6)",
-        "Unscented Castile soap ($5)",
-        "Lemon essential oil ($4)"
+        "16 oz Amber Glass Bottles ($16)",
+        "Slim Cleaning Caddy ($15)",
+        "Waffle Microfiber Cloths ($12)",
+        "Clear Refill Storage Bin ($24)"
       ],
-      "pin_title": "5-Ingredient Natural DIY Cleaning Sprays in Amber Glass (Under $27)",
-      "pin_description": "Build 3 natural DIY cleaning sprays in amber glass bottles for $27: stone-safe daily spray, streak-free glass cleaner, citrus tile spray, zero harsh fumes, and refillable labels. Step #4 saves 8 inches under crowded sinks. See the exact ratios and pantry swaps!",
-      "alt_text": "Three 16 oz amber glass spray bottles with waterproof labels next to folded gray waffle microfiber cloths on a bright kitchen counter."
+      "pin_title": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass Setup ($27)",
+      "pin_description": "Make 3 natural DIY cleaning sprays for $27 using 5 safe pantry staples, amber glass spray bottles, and a slim under-sink caddy. Zero harsh fumes, stone-safe options, and easy move-out packing—plus Step #3 reveals why two popular ingredients never mix.",
+      "alt_text": "Three labeled 16 oz amber glass spray bottles arranged in a slim under-sink cleaning caddy with neutral waffle-weave microfiber cloths."
     },
     {
       "template": "editorial_band",
-      "hook_badge": "RENTER-SAFE · 30 MIN",
-      "headline": "3 Natural Cleaning Sprays With 5 Ingredients",
-      "subheadline": "Zero marble etching and just $27 total",
-      "pin_title": "3 Renter-Safe DIY Cleaning Spray Recipes Using Just 5 Ingredients",
-      "pin_description": "Ditch neon under-sink bottles with 3 homemade cleaning sprays: one stone-safe counter mix, streak-free mirror spray, vinegar tile reset, amber UV protection, and 30-minute prep. Avoid the #1 mixing mistake that clogs nozzles. Grab the printable measurements now!",
-      "alt_text": "Amber glass DIY cleaning spray bottle filled with lemon water next to fresh castile soap, white vinegar, and a clean white cloth."
+      "hook_badge": "30-MIN APARTMENT RESET",
+      "headline": "3 Amber Glass DIY Cleaning Sprays Under $27",
+      "subheadline": "Non-toxic recipes safe for small apartments",
+      "pin_title": "3 Non-Toxic DIY Cleaning Spray Recipes in Amber Glass Bottles ($27)",
+      "pin_description": "Ditch cluttered plastic bottles with 3 non-toxic DIY cleaning sprays in 16 oz amber glass for $27. Save 10 inches under your sink, cut harsh fumes, get streak-free mirrors, and protect rental marble—check Mistake #1 before spraying your kitchen counters.",
+      "alt_text": "Labeled amber glass cleaning spray bottles next to folded neutral waffle cloths on a bright apartment kitchen countertop."
     },
     {
       "template": "editorial_band",
-      "hook_badge": "UNDER $27 AMAZON KIT",
-      "headline": "Amber Glass Cleaning Spray Kit for $27",
-      "subheadline": "4 refillable finds that fit a 10 in shelf",
+      "hook_badge": "UNDER-SINK AMAZON FINDS",
+      "headline": "Amber Glass Cleaning Spray Bottles & Refill Kit ($27)",
+      "subheadline": "4 budget Amazon picks for a neat refill station",
       "checklist_items": [
-        "3x 16 oz amber bottles ($12)",
-        "4x waffle cloths ($6)",
-        "8 oz Castile soap ($5)",
-        "Lemon essential oil ($4)"
+        "16 oz Amber Glass Bottles ($16)",
+        "Collapsible Sink Caddy ($15)",
+        "12-Pack Waffle Cloths ($12)",
+        "Stackable Refill Bins ($24)"
       ],
-      "pin_title": "$27 Amazon Amber Glass Cleaning Kit & 5-Ingredient Spray Guide",
-      "pin_description": "Stock an under-sink cleaning reset for $27: three 16 oz amber glass bottles, quick-dry waffle cloths, Castile soap, lemon oil, and clean waterproof labels. Most renters miss the shelf height rule in Step #1 before ordering. Save the full Amazon shopping list!",
-      "alt_text": "Organized under-sink cabinet holding three amber glass cleaning bottles, neutral waffle cloths, Castile soap, and lemon essential oil."
+      "pin_title": "Amber Glass Spray Bottles & $27 DIY Cleaning Caddy Setup for Renters",
+      "pin_description": "Build a tidy apartment cleaning station with 16 oz amber glass spray bottles, waffle cloths, and a $27 DIY refill routine. Maximize tight cabinet clearance, store bulk refills neatly, avoid etched stone counters, and pack up fast on move-out day—see Step #1 first.",
+      "alt_text": "Organized under-sink cleaning station featuring amber glass spray bottles, a handled caddy, microfiber cloths, and a clear storage bin."
     }
   ]
 }
