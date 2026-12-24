@@ -1,8 +1,8 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-23 19:36 UTC
+- **Generated:** 2026-12-24 19:32 UTC
 - **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
-- **Live Signals Scanned:** 42 across 6 active US feeds
+- **Live Signals Scanned:** 40 across 6 active US feeds
 - **Board Gaps (0 guides yet):** Seasonal Resets
 
 ## Blended Priority Queue (Live Trends + Proven Evergreen Winners)
@@ -22,28 +22,27 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** One of the highest-converting Amazon Associates categories on Pinterest; visual before/after triggers massive outbound clicks.
 
-### 4. [LIVE TREND • 71/100] Wood Walls, Floral Wallpaper, and Pink Floors in This Cabin’s Living Room Work
-- **Board:** Seasonal Home Resets, Cozy Hosting & Cleaning Hacks
-- **Source:** Apartment Therapy
-- **Why / Signal:** There's no paint on the cabinets — but there is paint in another unexpected space.
-  READ MORE...
+### 4. [LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy
+- **Board:** Renter Friendly Kitchen & Bathroom Upgrades
+- **Source:** Google News: Small Space Organization
+- **Why / Signal:** 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters &nbsp;&nbsp; Apartment Therapy
 
 ### 5. [EVERGREEN WINNER • 92/100] Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods
 - **Board:** Tiny Entryway & Small Closet Storage DIY
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Top Q1 + year-round search term; huge multi-item Amazon cart value (rod extenders, slim hangers, shelf dividers).
 
-### 6. [LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy
-- **Board:** Renter Friendly Kitchen & Bathroom Upgrades
-- **Source:** Google News: Small Space Organization
-- **Why / Signal:** 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters &nbsp;&nbsp; Apartment Therapy
+### 6. [LIVE TREND • 62/100] Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics - IndexBox
+- **Board:** Small Laundry Room Organization & Utility Hacks
+- **Source:** Google News: Trending Home Organization (7d)
+- **Why / Signal:** Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics &nbsp;&nbsp; IndexBox
 
 ### 7. [EVERGREEN WINNER • 87/100] Over-the-Toilet Small Bathroom Storage Ideas That Don't Look Cluttered
 - **Board:** Renter Friendly Kitchen & Bathroom Upgrades
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Massive year-round US search volume; high conversion on bamboo shelves, woven baskets, and brass toilet-paper stands.
 
-### 8. [LIVE TREND • 62/100] Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics - IndexBox
-- **Board:** Small Laundry Room Organization & Utility Hacks
+### 8. [LIVE TREND • 62/100] Kitchen Storage Containers Pack Market Growth to 2035 Supported by Solution-Led Meal Prep and Pantry Organization - News and Statistics - IndexBox
+- **Board:** Renter Friendly Kitchen & Bathroom Upgrades
 - **Source:** Google News: Trending Home Organization (7d)
-- **Why / Signal:** Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics &nbsp;&nbsp; IndexBox
+- **Why / Signal:** Kitchen Storage Containers Pack Market Growth to 2035 Supported by Solution-Led Meal Prep and Pantry Organization - News and Statistics &nbsp;&nbsp; IndexBox

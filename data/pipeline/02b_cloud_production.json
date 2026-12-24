@@ -1,19 +1,20 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-23T19:42:56.637134+00:00",
+  "generated_at_utc": "2026-12-24T19:32:20.443958+00:00",
   "requested_count": 1,
   "produced_count": 1,
-  "promoted_from_reserve_count": 0,
+  "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 7,
+  "reserve_remaining_count": 11,
   "produced": [
     {
-      "slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
-      "title": "5-Ingredient Natural DIY Cleaning Sprays & Amber Glass Setup ($27)",
-      "board_id": "seasonal-home-resets",
-      "text_model_used": "gemini-4-hydrogen",
-      "image_model_used": "pollinations-flux",
-      "hero_image": "assets/photos/5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil-hero.jpg"
+      "slug": "cozy-reading-corner-lighting-and-pillow-refresh",
+      "title": "Cozy Apartment Reading Corner Refresh: Brass Lamp & Chalk Wall DIY",
+      "board_id": "weekend-micro-makeovers",
+      "text_model_used": "reserve_vault",
+      "image_model_used": "nano_banana_reserve",
+      "hero_image": "assets/photos/cozy-reading-corner-lighting-and-pillow-refresh-hero.jpg",
+      "promoted_from_reserve": true
     }
   ],
   "reserved_added": [],

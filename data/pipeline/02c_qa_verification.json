@@ -1,26 +1,99 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2026-12-23T19:45:37.004586+00:00",
-  "vision_enabled": true,
-  "total_checked": 1,
-  "approved": 0,
+  "generated_at_utc": "2026-12-24T19:32:20.448784+00:00",
+  "vision_enabled": false,
+  "total_checked": 11,
+  "approved": 11,
   "auto_healed_photos": 0,
-  "quarantined": 1,
+  "quarantined": 0,
   "checks": [
     {
-      "slug": "5-ingredient-natural-diy-cleaning-sprays-amber-glass-refil",
+      "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
       "deterministic_ok": true,
       "deterministic_issues": [],
-      "vision_checked": true,
-      "verdict": "REJECT",
-      "reason": "The blurry AI photo shows a watermarked sink alcove with drilled shelves instead of amber spray bottles or under-sink storage.",
-      "vision_model": "gemini-4-helium",
-      "vision_scores": {
-        "photo_matches_topic": 30,
-        "article_makes_sense": 62,
-        "visual_quality": 28,
-        "has_artifacts": true
-      }
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "budget-studio-nightstand-fluted-makeover",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "cool-blue-limewash-reading-nook-makeover",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "cozy-reading-corner-lighting-and-pillow-refresh",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "diy-textured-plaster-wall-art-under-25",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "ikea-cabinet-neo-deco-fluted-flip",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "small-laundry-room-organization-under-35",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "small-reach-in-closet-organization-under-40",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "tiny-entryway-drop-zone-weekend-diy",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "under-sink-bathroom-organization-hacks",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
     }
   ]
 }
