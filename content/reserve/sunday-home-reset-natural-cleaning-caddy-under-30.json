@@ -11,11 +11,11 @@
   "detail_image": "assets/photos/organization-detail.jpg",
   "trend_tag": "Sunday Reset Ritual",
   "specs": {
-    "budget": "$28",
+    "budget": "$32",
     "time": "25 Minutes",
     "difficulty": "Super Easy",
     "renter_friendly": "100% No-Drill",
-    "space_needed": "Fits 11 x 8 in under-sink spot"
+    "space_needed": "Fits 13.5 x 11.5 in under-sink spot"
   },
   "intro": [
     "Most apartment under-sink cabinets collect six half-empty chemical sprays that leak sticky rings onto the shelf and smell harsh in small, low-ventilation rooms.",
@@ -24,32 +24,32 @@
   "why_it_works": "Amber glass blocks UV light so essential oils and hydrogen peroxide do not break down on open shelves, while keeping your three core sprays, waffle cloths, and scrub brush in one 11-inch portable caddy cuts room-to-room walking in half.",
   "supplies": [
     {
-      "name": "16 oz Amber Glass Spray Bottles with Matte Black Trigger Nozzles (3-Pack)",
-      "price": "$15",
-      "why": "Thick UV-protective glass with leak-proof mist/stream triggers and waterproof minimalist labels.",
+      "name": "16 oz Amber Glass Spray Bottles with Matte Black Trigger Nozzles (2-Pack)",
+      "price": "$12",
+      "why": "Thick UV-protective Boston-round amber glass with leak-proof mist/stream triggers and blank chalkboard labels.",
       "amazon_query": "16 oz amber glass spray bottles black trigger 3 pack labels",
-      "amazon_url": ""
+      "amazon_url": "https://www.amazon.com/dp/B0833TGWWS"
     },
     {
-      "name": "Compact Wood & Woven Cane Portable Cleaning Caddy (11 x 8 in)",
-      "price": "$13",
-      "why": "Narrow enough to tuck beside a kitchen P-trap pipe yet wide enough for three 16 oz bottles plus cloths.",
-      "amazon_query": "small wooden cleaning caddy handle under sink 11 inch",
-      "amazon_url": ""
-    },
-    {
-      "name": "Waffle-Weave Microfiber Kitchen & Glass Cleaning Cloths (6-Pack)",
-      "price": "$11",
-      "why": "Optional upgrade that leaves zero lint on bathroom mirrors and stainless steel faucets.",
+      "name": "Waffle-Weave Microfiber Kitchen & Glass Cleaning Cloths (6-Pack, Beige)",
+      "price": "$14",
+      "why": "Raised 12x12 honeycomb weave leaves zero lint on bathroom mirrors, glass stovetops, and chrome faucets.",
       "amazon_query": "waffle weave microfiber cleaning cloths beige neutral 6 pack",
-      "amazon_url": ""
+      "amazon_url": "https://www.amazon.com/dp/B07TGGB6CH"
     },
     {
-      "name": "Beechwood Round Dish & Sink Scrub Brush with Replaceable Head",
-      "price": "$9",
-      "why": "Optional upgrade for scrubbing porcelain sinks and stovetop grates with baking soda paste.",
-      "amazon_query": "wooden dish scrub brush replaceable head natural bristle",
-      "amazon_url": ""
+      "name": "22 x 19 in Waterproof Silicone Under-Sink Liner Tray",
+      "price": "$15",
+      "why": "Raised lip catches accidental spray drips under the sink and keeps your wooden cleaning caddy dry.",
+      "amazon_query": "silicone under sink mat waterproof bathroom vanity",
+      "amazon_url": "https://www.amazon.com/dp/B0CWL4HS5G"
+    },
+    {
+      "name": "3-Section Natural Bamboo Portable Cleaning Caddy with Handle",
+      "price": "$40",
+      "why": "Optional upgrade that partitions spray bottles, cloths, and scrub brushes in one sturdy grab-and-go bamboo carrier.",
+      "amazon_query": "small wooden cleaning caddy handle under sink 11 inch",
+      "amazon_url": "https://www.amazon.com/dp/B07HMG8RGT"
     }
   ],
   "steps": [

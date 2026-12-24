@@ -130,11 +130,11 @@ def promote_from_reserve(needed: int, today: str | None = None) -> list[dict]:
     if promoted:
         titles = "\n".join(f"• *{p['title']}* (`{p['board_id']}`)" for p in promoted)
         send_telegram(
-            f"Nano Banana indisponível/barrado — promovido(s) *{len(promoted)} guia(s) do Cofre Reserva*:\n"
+            f"Publicado(s) *{len(promoted)} guia(s) verificado(s) do Cofre Reserva*:\n"
             f"{titles}\n\n"
             f"📦 Reservas restantes em `content/reserve/`: `{remaining}`"
-            + ("\n⚠️ Estoque reserva ZERADO! Peça para gerar novos guias reserva." if remaining == 0 else ""),
-            level="WARN" if remaining == 0 else "INFO",
+            + ("\n⚠️ Estoque reserva ZERADO! Volte no Antigravity para reabastecer." if remaining == 0 else ""),
+            level="WARN" if remaining < 7 else "INFO",
         )
     return promoted
 
@@ -145,6 +145,9 @@ VALID_TEMPLATES = {
     "checklist_teaser",
     "bold_lower_third",
     "problem_solution_infographic",
+    "shop_the_look_collage",
+    "amazon_finds_grid",
+    "native_creator_overlay",
 }
 
 FALLBACK_PHOTO_BY_BOARD = {
@@ -349,32 +352,35 @@ def run(count: int = 2, reserve_target: int = TARGET_RESERVE_BUFFER) -> dict:
     briefs = briefs_data.get("remodel_briefs", [])
     used_brief_slugs: set[str] = set()
 
-    for brief in briefs:
-        if len(produced) >= count:
-            break
-        used_brief_slugs.add(brief["proposed_slug"])
-        item = _produce_one(brief, CONTENT_DIR)
-        if item:
-            produced.append(item)
-        elif live_image_failed:
-            break
-
-    deficit = max(0, count - len(produced))
-    promoted_reserves = promote_from_reserve(needed=deficit, today=today) if deficit > 0 else []
+    # Reserve-First: publish pre-vetted Nano-Banana + verified-ASIN guides from content/reserve/
+    # cleanly without noisy 0-quota cloud retries or blurry Pollinations fallbacks.
+    promoted_reserves = promote_from_reserve(needed=count, today=today) if count > 0 else []
     produced.extend(promoted_reserves)
 
-    # Top up the Reserve Vault automatically whenever live generation succeeds
-    if not live_image_failed and count_reserve_guides() < reserve_target:
+    # Fall back to live cloud generation only if Reserve Vault did not cover the requested count
+    if len(produced) < count:
         for brief in briefs:
-            if count_reserve_guides() >= reserve_target:
+            if len(produced) >= count:
                 break
-            if brief["proposed_slug"] in used_brief_slugs:
-                continue
-            item = _produce_one(brief, RESERVE_DIR)
+            used_brief_slugs.add(brief["proposed_slug"])
+            item = _produce_one(brief, CONTENT_DIR)
             if item:
-                reserved_added.append(item)
+                produced.append(item)
             elif live_image_failed:
                 break
+
+        # Top up the Reserve Vault automatically whenever live generation succeeded
+        if not live_image_failed and count_reserve_guides() < reserve_target:
+            for brief in briefs:
+                if count_reserve_guides() >= reserve_target:
+                    break
+                if brief["proposed_slug"] in used_brief_slugs:
+                    continue
+                item = _produce_one(brief, RESERVE_DIR)
+                if item:
+                    reserved_added.append(item)
+                elif live_image_failed:
+                    break
 
     report = {
         "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
