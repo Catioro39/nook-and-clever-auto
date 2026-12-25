@@ -1,9 +1,9 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2026-12-24T19:32:20.448784+00:00",
+  "generated_at_utc": "2026-12-25T19:19:40.434091+00:00",
   "vision_enabled": false,
-  "total_checked": 11,
-  "approved": 11,
+  "total_checked": 12,
+  "approved": 12,
   "auto_healed_photos": 0,
   "quarantined": 0,
   "checks": [
@@ -49,6 +49,14 @@
     },
     {
       "slug": "ikea-cabinet-neo-deco-fluted-flip",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "laundry-detergent-decant-shelf-reset",
       "deterministic_ok": true,
       "deterministic_issues": [],
       "vision_checked": false,

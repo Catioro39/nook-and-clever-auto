@@ -1,19 +1,19 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-24T19:32:20.443958+00:00",
+  "generated_at_utc": "2026-12-25T19:19:40.428105+00:00",
   "requested_count": 1,
   "produced_count": 1,
   "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 11,
+  "reserve_remaining_count": 10,
   "produced": [
     {
-      "slug": "cozy-reading-corner-lighting-and-pillow-refresh",
-      "title": "Cozy Apartment Reading Corner Refresh: Brass Lamp & Chalk Wall DIY",
-      "board_id": "weekend-micro-makeovers",
+      "slug": "laundry-detergent-decant-shelf-reset",
+      "title": "Small Laundry Shelf Reset: Decant & Slim Cart Hack Under $50",
+      "board_id": "small-laundry-organization",
       "text_model_used": "reserve_vault",
       "image_model_used": "nano_banana_reserve",
-      "hero_image": "assets/photos/cozy-reading-corner-lighting-and-pillow-refresh-hero.jpg",
+      "hero_image": "assets/photos/laundry-detergent-decant-shelf-reset-hero.jpg",
       "promoted_from_reserve": true
     }
   ],

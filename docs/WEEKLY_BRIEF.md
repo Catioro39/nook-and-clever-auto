@@ -1,8 +1,8 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-24 19:32 UTC
+- **Generated:** 2026-12-25 19:19 UTC
 - **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
-- **Live Signals Scanned:** 40 across 6 active US feeds
+- **Live Signals Scanned:** 42 across 6 active US feeds
 - **Board Gaps (0 guides yet):** Seasonal Resets
 
 ## Blended Priority Queue (Live Trends + Proven Evergreen Winners)
@@ -32,17 +32,18 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Top Q1 + year-round search term; huge multi-item Amazon cart value (rod extenders, slim hangers, shelf dividers).
 
-### 6. [LIVE TREND • 62/100] Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics - IndexBox
-- **Board:** Small Laundry Room Organization & Utility Hacks
-- **Source:** Google News: Trending Home Organization (7d)
-- **Why / Signal:** Large Food Storage Jars Market Demand to Rise by 2035 as Pantry Organization Gains Ground - News and Statistics &nbsp;&nbsp; IndexBox
+### 6. [LIVE TREND • 61/100] The 11 Best DIY Closet Systems You Can Buy Right Now
+- **Board:** Tiny Entryway & Small Closet Storage DIY
+- **Source:** Apartment Therapy
+- **Why / Signal:** These off-the-shelf products can really make a difference in your home.
+  READ MORE...
 
 ### 7. [EVERGREEN WINNER • 87/100] Over-the-Toilet Small Bathroom Storage Ideas That Don't Look Cluttered
 - **Board:** Renter Friendly Kitchen & Bathroom Upgrades
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Massive year-round US search volume; high conversion on bamboo shelves, woven baskets, and brass toilet-paper stands.
 
-### 8. [LIVE TREND • 62/100] Kitchen Storage Containers Pack Market Growth to 2035 Supported by Solution-Led Meal Prep and Pantry Organization - News and Statistics - IndexBox
-- **Board:** Renter Friendly Kitchen & Bathroom Upgrades
-- **Source:** Google News: Trending Home Organization (7d)
-- **Why / Signal:** Kitchen Storage Containers Pack Market Growth to 2035 Supported by Solution-Led Meal Prep and Pantry Organization - News and Statistics &nbsp;&nbsp; IndexBox
+### 8. [LIVE TREND • 61/100] The Best Pots-and-Pans Organizers for Less Chaotic Cabinets - Architectural Digest
+- **Board:** Under $30 Amazon Home Organization Finds
+- **Source:** Google News: Small Space Organization
+- **Why / Signal:** The Best Pots-and-Pans Organizers for Less Chaotic Cabinets &nbsp;&nbsp; Architectural Digest
