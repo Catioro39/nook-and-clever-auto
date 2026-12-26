@@ -1,19 +1,19 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-25T19:19:40.428105+00:00",
+  "generated_at_utc": "2026-12-26T18:05:32.660715+00:00",
   "requested_count": 1,
   "produced_count": 1,
   "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 10,
+  "reserve_remaining_count": 9,
   "produced": [
     {
-      "slug": "laundry-detergent-decant-shelf-reset",
-      "title": "Small Laundry Shelf Reset: Decant & Slim Cart Hack Under $50",
-      "board_id": "small-laundry-organization",
+      "slug": "narrow-hallway-coat-and-shoe-wall-hack",
+      "title": "Narrow Hallway Coat & Shoe Wall Hack (Fits 11-Inch Depth)",
+      "board_id": "entryway-closet-hacks",
       "text_model_used": "reserve_vault",
       "image_model_used": "nano_banana_reserve",
-      "hero_image": "assets/photos/laundry-detergent-decant-shelf-reset-hero.jpg",
+      "hero_image": "assets/photos/narrow-hallway-coat-and-shoe-wall-hack-hero.jpg",
       "promoted_from_reserve": true
     }
   ],

@@ -1,17 +1,17 @@
 {
   "agent": "Agent 3 — Visual Retention & Hook Director",
-  "generated_at_utc": "2026-12-25T19:20:15.415993+00:00",
-  "total_pins_audited": 36,
-  "avg_retention_ctr_score": 95.4,
+  "generated_at_utc": "2026-12-26T18:06:08.441191+00:00",
+  "total_pins_audited": 39,
+  "avg_retention_ctr_score": 94.1,
   "template_distribution": {
     "amazon_finds_grid": 8,
-    "shop_the_look_collage": 12,
-    "native_creator_overlay": 10,
+    "shop_the_look_collage": 13,
+    "native_creator_overlay": 11,
     "checklist_teaser": 3,
-    "magazine_cover": 2,
+    "magazine_cover": 3,
     "problem_solution_infographic": 1
   },
-  "mirrored_to_dist_pins": 36,
+  "mirrored_to_dist_pins": 39,
   "project_audits": [
     {
       "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
@@ -396,6 +396,63 @@
           "recommendations": [],
           "variant_index": 3,
           "pin_file": "output/pins/laundry-detergent-decant-shelf-reset__v3_native_creator_overlay.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "narrow-hallway-coat-and-shoe-wall-hack",
+      "variants_count": 3,
+      "avg_ctr_score": 78.7,
+      "variants": [
+        {
+          "template": "shop_the_look_collage",
+          "headline": "Turn a Tight Hallway Wall Into a Calm Coat & Shoe Zone",
+          "retention_ctr_score": 93,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 2,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/narrow-hallway-coat-and-shoe-wall-hack__v1_shop_the_look_collage.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "native_creator_overlay",
+          "headline": "The Exact 11-Inch Entryway Formula for Tiny Apartments",
+          "retention_ctr_score": 84,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 1,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/narrow-hallway-coat-and-shoe-wall-hack__v2_native_creator_overlay.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "magazine_cover",
+          "headline": "Narrow Hallway Storage That Feels Built-In",
+          "retention_ctr_score": 59,
+          "checks": {
+            "has_number_or_price_anchor": false,
+            "ctr_hook_strength": 1,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [
+            "Add a concrete USD price ('$29') or list count ('7 Hacks') to boost CTR."
+          ],
+          "variant_index": 3,
+          "pin_file": "output/pins/narrow-hallway-coat-and-shoe-wall-hack__v3_magazine_cover.png",
           "exists_on_disk": true
         }
       ]
