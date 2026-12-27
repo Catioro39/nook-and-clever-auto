@@ -1,9 +1,9 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2026-12-26T18:05:32.665850+00:00",
+  "generated_at_utc": "2026-12-27T18:29:10.222147+00:00",
   "vision_enabled": false,
-  "total_checked": 13,
-  "approved": 13,
+  "total_checked": 14,
+  "approved": 14,
   "auto_healed_photos": 0,
   "quarantined": 0,
   "checks": [
@@ -65,6 +65,14 @@
     },
     {
       "slug": "narrow-hallway-coat-and-shoe-wall-hack",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "no-drill-apartment-coffee-bar-nook",
       "deterministic_ok": true,
       "deterministic_issues": [],
       "vision_checked": false,

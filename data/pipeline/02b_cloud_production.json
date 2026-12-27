@@ -1,19 +1,19 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-26T18:05:32.660715+00:00",
+  "generated_at_utc": "2026-12-27T18:29:10.216733+00:00",
   "requested_count": 1,
   "produced_count": 1,
   "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 9,
+  "reserve_remaining_count": 8,
   "produced": [
     {
-      "slug": "narrow-hallway-coat-and-shoe-wall-hack",
-      "title": "Narrow Hallway Coat & Shoe Wall Hack (Fits 11-Inch Depth)",
-      "board_id": "entryway-closet-hacks",
+      "slug": "no-drill-apartment-coffee-bar-nook",
+      "title": "No-Drill Apartment Coffee Bar Nook: Cozy Upgrade Under $50",
+      "board_id": "weekend-micro-makeovers",
       "text_model_used": "reserve_vault",
       "image_model_used": "nano_banana_reserve",
-      "hero_image": "assets/photos/narrow-hallway-coat-and-shoe-wall-hack-hero.jpg",
+      "hero_image": "assets/photos/no-drill-apartment-coffee-bar-nook-hero.jpg",
       "promoted_from_reserve": true
     }
   ],
