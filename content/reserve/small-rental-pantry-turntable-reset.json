@@ -87,15 +87,6 @@
   ],
   "pin_variants": [
     {
-      "template": "shop_the_look_collage",
-      "hook_badge": "PANTRY RESET • NO DRILL",
-      "headline": "Double a Small Rental Pantry in Just 40 Minutes",
-      "subheadline": "Exact 9-inch turntable sizing + slide-on wire baskets",
-      "pin_title": "Small Rental Pantry Organization: 4 No-Drill Amazon Organizers",
-      "pin_description": "Stop losing jars in the back of a tiny 12-inch apartment pantry! Pair 9-inch clear turntables with slide-on under-shelf baskets to claim wasted vertical air with zero drilling. Tap for exact clearances and direct Amazon links!",
-      "alt_text": "Bright organized small apartment pantry with clear 9-inch lazy susan turntables, white wire under-shelf baskets, glass jars with acacia lids, and woven hyacinth bins."
-    },
-    {
       "template": "amazon_finds_grid",
       "hook_badge": "4 PANTRY FINDS",
       "headline": "4 Amazon Pantry Organizers Made for Tiny Shelves",
@@ -112,6 +103,15 @@
       "pin_title": "No-Drill Small Pantry Makeover for Renters (Before Buying Bins)",
       "pin_description": "Maximize narrow apartment pantry shelves without spending hundreds on built-ins. Learn how to layer rotating 9-inch turntables and slide-on wire baskets for easy daily visibility.",
       "alt_text": "Sunlit organized small apartment pantry cabinet featuring clear acrylic turntables, glass canisters with wood lids, and woven baskets."
+    },
+    {
+      "template": "shop_the_look_collage",
+      "hook_badge": "PANTRY RESET • NO DRILL",
+      "headline": "Double a Small Rental Pantry in Just 40 Minutes",
+      "subheadline": "Exact 9-inch turntable sizing + slide-on wire baskets",
+      "pin_title": "Small Rental Pantry Organization: 4 No-Drill Amazon Organizers",
+      "pin_description": "Stop losing jars in the back of a tiny 12-inch apartment pantry! Pair 9-inch clear turntables with slide-on under-shelf baskets to claim wasted vertical air with zero drilling. Tap for exact clearances and direct Amazon links!",
+      "alt_text": "Bright organized small apartment pantry with clear 9-inch lazy susan turntables, white wire under-shelf baskets, glass jars with acacia lids, and woven hyacinth bins."
     }
   ]
 }

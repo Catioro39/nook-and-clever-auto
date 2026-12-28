@@ -91,20 +91,20 @@
   ],
   "pin_variants": [
     {
-      "template": "shop_the_look_collage",
+      "template": "native_creator_overlay",
       "hook_badge": "SUNDAY RESET • $28",
-      "headline": "Build a $28 Non-Toxic Amber Glass Cleaning Caddy",
-      "subheadline": "3 stone-safe DIY spray recipes + exact under-sink caddy size",
-      "pin_title": "Sunday Home Reset: $28 DIY Amber Glass Cleaning Caddy & 3 Natural Spray Recipes",
+      "headline": "3 DIY Cleaning Sprays That Replace 90% of Bottles",
+      "subheadline": "Renter stone-safe formulas • 25-minute Sunday reset setup",
+      "pin_title": "3 Natural DIY Cleaning Spray Recipes & $28 Amber Glass Caddy (Stone-Safe)",
       "pin_description": "Ditch leaky neon plastic bottles under your sink! Build a calm $28 amber glass cleaning caddy with 3 stone-safe, streak-free natural spray recipes (including the soap + vinegar mistake that clogs triggers). Tap for exact ratios & Amazon links!",
       "alt_text": "Warm oak and woven cleaning caddy on a sunlit counter holding three 16 oz amber glass spray bottles, waffle cloths, and a wooden brush."
     },
     {
-      "template": "native_creator_overlay",
+      "template": "shop_the_look_collage",
       "hook_badge": "3 NATURAL RECIPES",
-      "headline": "3 DIY Cleaning Sprays That Replace 90% of Bottles",
-      "subheadline": "Renter stone-safe formulas • 25-minute Sunday reset setup",
-      "pin_title": "3 Natural DIY Cleaning Spray Recipes for Small Apartments (Stone-Safe)",
+      "headline": "Build a $28 Non-Toxic Amber Glass Cleaning Caddy",
+      "subheadline": "3 stone-safe DIY spray recipes + exact under-sink caddy size",
+      "pin_title": "Sunday Home Reset: $28 DIY Amber Glass Cleaning Caddy & 3 Natural Spray Recipes",
       "pin_description": "Simplify your Sunday home reset in 25 minutes. Get 3 streak-free DIY spray formulas for glass, counters, and daily messes—plus the exact 11-inch portable caddy that fits beside apartment sink pipes.",
       "alt_text": "Three minimalist labeled amber glass cleaning spray bottles neatly arranged in a small apartment kitchen caddy."
     },

@@ -87,19 +87,19 @@
   ],
   "pin_variants": [
     {
-      "template": "shop_the_look_collage",
-      "hook_badge": "SEASONAL LINEN RESET",
-      "headline": "Refresh a Tiny Hallway Linen Closet in 45 Minutes",
-      "subheadline": "Pillowcase bundle trick + breathable woven & wire baskets",
-      "pin_title": "Small Hallway Linen Closet Organization Ideas (No-Drill Renter Guide)",
-      "pin_description": "Stop sheet stacks from avalanching every time you open your rental linen closet! Pair breathable woven baskets with slide-in wire shelves and the pillowcase-bundle trick in 45 minutes.",
-      "alt_text": "Bright organized apartment hallway linen closet with folded cream towels, braided water hyacinth baskets, paper-rope cubes, white under-shelf baskets, and bamboo peg rail."
-    },
-    {
-      "template": "native_creator_overlay",
+      "template": "magazine_cover",
       "hook_badge": "45-MINUTE CLOSET RESET",
       "headline": "The 4-Item Linen Closet System That Stays Tidy",
       "subheadline": "Zero plastic bins • Breathable storage for narrow 12-inch shelves",
+      "pin_title": "Small Hallway Linen Closet Organization Ideas (45-Min No-Drill Reset)",
+      "pin_description": "Stop sheet stacks from avalanching every time you open your rental linen closet! Pair breathable woven baskets with slide-in wire shelves and the pillowcase-bundle trick in 45 minutes.",
+      "alt_text": "Bright organized apartment hallway linen closet with folded cream towels, braided water hyacinth baskets, white under-shelf baskets, and bamboo peg rail."
+    },
+    {
+      "template": "native_creator_overlay",
+      "hook_badge": "SEASONAL LINEN RESET",
+      "headline": "Refresh a Tiny Hallway Linen Closet in 45 Minutes",
+      "subheadline": "Pillowcase bundle trick + breathable woven & wire baskets",
       "pin_title": "Aesthetic Small Linen Closet Makeover Using Woven & Wire Baskets",
       "pin_description": "Keep sheets fresh and bath towels neat on shallow rental shelves without buying bulky plastic tubs. Includes exact shelf-clearance checks and direct Amazon links.",
       "alt_text": "Sunlit hallway linen closet organized with neutral towels, woven baskets, and under-shelf wire storage."

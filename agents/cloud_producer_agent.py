@@ -72,8 +72,10 @@ def count_reserve_guides() -> int:
 def promote_from_reserve(needed: int, today: str | None = None) -> list[dict]:
     """
     Move up to `needed` pre-built, Nano-Banana-photographed reserve guides from
-    content/reserve/ -> content/projects/ when live image generation fails or QA quarantines a guide.
-    Updates published_date/updated_date to today so pins-rss.xml publishes them cleanly as fresh items.
+    content/reserve/ -> content/projects/ prioritizing:
+      1. Boards with the fewest live guides (fills empty boards first)
+      2. Never repeating the previous day's board_id or v1 pin template back-to-back
+    Updates published_date/updated_date to today so per-board RSS feeds publish them as fresh items.
     """
     if needed <= 0 or not RESERVE_DIR.exists():
         return []
@@ -81,31 +83,78 @@ def promote_from_reserve(needed: int, today: str | None = None) -> list[dict]:
     promoted: list[dict] = []
 
     live_hashes = set()
+    board_counts: dict[str, int] = {}
+    live_meta: list[tuple[str, str, str, str]] = []
     for pfile in CONTENT_DIR.glob("*.json") if CONTENT_DIR.exists() else []:
         try:
             d = load_json(pfile)
-            h = _file_sha256(ROOT / (d.get("hero_image") or ""))
-            if h:
-                live_hashes.add(h)
         except Exception:
             continue
+        h = _file_sha256(ROOT / (d.get("hero_image") or ""))
+        if h:
+            live_hashes.add(h)
+        bid = d.get("board_id") or ""
+        if bid:
+            board_counts[bid] = board_counts.get(bid, 0) + 1
+        v1_tpl = (d.get("pin_variants") or [{}])[0].get("template", "")
+        live_meta.append((d.get("published_date") or "", d.get("slug") or pfile.stem, bid, v1_tpl))
 
-    for rfile in sorted(RESERVE_DIR.glob("*.json")):
-        if len(promoted) >= needed:
+    live_meta.sort()
+    last_board = live_meta[-1][2] if live_meta else ""
+    last_v1_template = live_meta[-1][3] if live_meta else ""
+    recent_templates = [m[3] for m in live_meta[-3:]]
+
+    while len(promoted) < needed:
+        candidates: list[tuple[tuple, Path, dict, str]] = []
+        for rfile in sorted(RESERVE_DIR.glob("*.json")):
+            try:
+                proj = load_json(rfile)
+            except Exception:
+                continue
+            slug = proj.get("slug") or rfile.stem
+            if (CONTENT_DIR / f"{slug}.json").exists():
+                continue
+            hero_abs = ROOT / (proj.get("hero_image") or "")
+            h = _file_sha256(hero_abs)
+            if not h or h in live_hashes:
+                print(f"[Agent 2.5: ReserveVault] Skipped reserve '{slug}' (missing or duplicate photo hash).")
+                continue
+            bid = proj.get("board_id") or ""
+            v1_tpl = (proj.get("pin_variants") or [{}])[0].get("template", "")
+            score = (
+                1 if bid == last_board else 0,
+                board_counts.get(bid, 0),
+                1 if v1_tpl == last_v1_template else 0,
+                recent_templates.count(v1_tpl),
+                slug,
+            )
+            candidates.append((score, rfile, proj, h))
+
+        if not candidates:
             break
-        try:
-            proj = load_json(rfile)
-        except Exception:
-            continue
+
+        candidates.sort(key=lambda item: item[0])
+        _, rfile, proj, h = candidates[0]
         slug = proj.get("slug") or rfile.stem
         target_file = CONTENT_DIR / f"{slug}.json"
-        if target_file.exists():
-            continue
-        hero_abs = ROOT / (proj.get("hero_image") or "")
-        h = _file_sha256(hero_abs)
-        if not h or h in live_hashes:
-            print(f"[Agent 2.5: ReserveVault] Skipped reserve '{slug}' (missing or duplicate photo hash).")
-            continue
+
+        # Anti-repetition guard: never emit the exact same v1 template back-to-back on RSS
+        variants = proj.get("pin_variants") or []
+        if variants and variants[0].get("template") == last_v1_template:
+            preferred = ("native_creator_overlay", "magazine_cover", "amazon_finds_grid", "shop_the_look_collage")
+            swap_idx = None
+            for pref in preferred:
+                if pref == last_v1_template:
+                    continue
+                for i in range(1, len(variants)):
+                    if variants[i].get("template") == pref:
+                        swap_idx = i
+                        break
+                if swap_idx is not None:
+                    break
+            if swap_idx is not None:
+                variants[0], variants[swap_idx] = variants[swap_idx], variants[0]
+                proj["pin_variants"] = variants
 
         proj["published_date"] = today
         proj["updated_date"] = today
@@ -113,22 +162,34 @@ def promote_from_reserve(needed: int, today: str | None = None) -> list[dict]:
         target_file.write_text(json.dumps(proj, indent=2, ensure_ascii=False), encoding="utf-8")
         rfile.unlink(missing_ok=True)
         live_hashes.add(h)
+
+        bid = proj["board_id"]
+        v1_used = (proj.get("pin_variants") or [{}])[0].get("template", "")
+        board_counts[bid] = board_counts.get(bid, 0) + 1
+        last_board = bid
+        last_v1_template = v1_used
+        recent_templates = (recent_templates + [v1_used])[-3:]
+
         promoted.append(
             {
                 "slug": slug,
                 "title": proj["title"],
-                "board_id": proj["board_id"],
+                "board_id": bid,
+                "v1_template": v1_used,
                 "text_model_used": "reserve_vault",
                 "image_model_used": "nano_banana_reserve",
                 "hero_image": proj["hero_image"],
                 "promoted_from_reserve": True,
             }
         )
-        print(f"[Agent 2.5: ReserveVault] Promoted reserve guide '{slug}' -> content/projects/")
+        print(
+            f"[Agent 2.5: ReserveVault] Promoted reserve guide '{slug}' -> content/projects/ "
+            f"(board={bid}, v1={v1_used})"
+        )
 
     remaining = count_reserve_guides()
     if promoted:
-        titles = "\n".join(f"• *{p['title']}* (`{p['board_id']}`)" for p in promoted)
+        titles = "\n".join(f"• *{p['title']}* (`{p['board_id']}` | `{p.get('v1_template', '')}`)" for p in promoted)
         send_telegram(
             f"Publicado(s) *{len(promoted)} guia(s) verificado(s) do Cofre Reserva*:\n"
             f"{titles}\n\n"
