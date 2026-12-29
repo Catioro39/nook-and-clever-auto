@@ -1,9 +1,9 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2026-12-28T23:22:56.710948+00:00",
+  "generated_at_utc": "2026-12-29T20:47:11.255134+00:00",
   "vision_enabled": false,
-  "total_checked": 15,
-  "approved": 15,
+  "total_checked": 16,
+  "approved": 16,
   "auto_healed_photos": 0,
   "quarantined": 0,
   "checks": [
@@ -89,6 +89,14 @@
     },
     {
       "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "seasonal-linen-closet-basket-refresh",
       "deterministic_ok": true,
       "deterministic_issues": [],
       "vision_checked": false,

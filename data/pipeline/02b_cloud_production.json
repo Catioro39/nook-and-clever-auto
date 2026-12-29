@@ -1,19 +1,20 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-28T23:22:56.705315+00:00",
+  "generated_at_utc": "2026-12-29T20:47:11.248013+00:00",
   "requested_count": 1,
   "produced_count": 1,
   "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 7,
+  "reserve_remaining_count": 5,
   "produced": [
     {
-      "slug": "renter-bathroom-countertop-and-door-reset",
-      "title": "Tiny Rental Bathroom Storage: Clear Countertop & Door Hack Under $45",
-      "board_id": "renter-kitchen-bath",
+      "slug": "seasonal-linen-closet-basket-refresh",
+      "title": "Small Hallway Linen Closet Refresh: 4 No-Drill Storage Upgrades",
+      "board_id": "seasonal-home-resets",
+      "v1_template": "magazine_cover",
       "text_model_used": "reserve_vault",
       "image_model_used": "nano_banana_reserve",
-      "hero_image": "assets/photos/renter-bathroom-countertop-and-door-reset-hero.jpg",
+      "hero_image": "assets/photos/seasonal-linen-closet-basket-refresh-hero.jpg",
       "promoted_from_reserve": true
     }
   ],

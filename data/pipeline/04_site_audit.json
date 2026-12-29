@@ -1,6 +1,6 @@
 {
   "agent": "Agent 4 — Site & Conversion Builder",
-  "generated_at_utc": "2026-12-28T23:23:39.998202+00:00",
+  "generated_at_utc": "2026-12-29T20:47:59.225510+00:00",
   "site_url": "https://nookandclever.nookclever.workers.dev",
   "pins_rss_url": "https://nookandclever.nookclever.workers.dev/pins-rss.xml",
   "board_rss_feeds": {
@@ -11,9 +11,9 @@
     "entryway-closet-hacks": 3,
     "budget-wall-art-decor": 1,
     "under-30-amazon-finds": 2,
-    "seasonal-home-resets": 0
+    "seasonal-home-resets": 1
   },
-  "projects_built": 15,
+  "projects_built": 16,
   "all_conversion_checks_passed": true,
   "unique_hero_images_passed": true,
   "duplicate_hero_images": [],
@@ -128,6 +128,16 @@
     },
     {
       "slug": "renter-friendly-peel-and-stick-kitchen-upgrade",
+      "conversion_passed": true,
+      "amazon_cta_buttons": 4,
+      "has_ftc_disclosure": true,
+      "has_pinterest_rich_pin_meta": true,
+      "has_howto_schema": true,
+      "has_sponsored_rel": true,
+      "has_ad_slots_ready": false
+    },
+    {
+      "slug": "seasonal-linen-closet-basket-refresh",
       "conversion_passed": true,
       "amazon_cta_buttons": 4,
       "has_ftc_disclosure": true,

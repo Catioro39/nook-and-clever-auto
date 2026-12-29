@@ -1,8 +1,8 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-28 23:22 UTC
+- **Generated:** 2026-12-29 20:47 UTC
 - **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
-- **Live Signals Scanned:** 43 across 6 active US feeds
+- **Live Signals Scanned:** 44 across 6 active US feeds
 - **Board Gaps (0 guides yet):** Seasonal Resets
 
 ## Blended Priority Queue (Live Trends + Proven Evergreen Winners)
@@ -22,10 +22,10 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** One of the highest-converting Amazon Associates categories on Pinterest; visual before/after triggers massive outbound clicks.
 
-### 4. [LIVE TREND • 62/100] This Renter-Friendly Redo Made Yellow-Toned Cabinets Look So Much Better - Apartment Therapy
+### 4. [LIVE TREND • 62/100] Woman Gives Her Tiny NYC Bathroom a Makeover With Renter-Friendly DIYs - Yahoo
 - **Board:** Renter Friendly Kitchen & Bathroom Upgrades
-- **Source:** Google News: Small Space Organization
-- **Why / Signal:** This Renter-Friendly Redo Made Yellow-Toned Cabinets Look So Much Better &nbsp;&nbsp; Apartment Therapy
+- **Source:** Google News: Viral Renter & Small-Space Hacks (7d)
+- **Why / Signal:** Woman Gives Her Tiny NYC Bathroom a Makeover With Renter-Friendly DIYs &nbsp;&nbsp; Yahoo
 
 ### 5. [EVERGREEN WINNER • 92/100] Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods
 - **Board:** Tiny Entryway & Small Closet Storage DIY

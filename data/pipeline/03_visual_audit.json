@@ -1,17 +1,17 @@
 {
   "agent": "Agent 3 — Visual Retention & Hook Director",
-  "generated_at_utc": "2026-12-28T23:23:37.848020+00:00",
-  "total_pins_audited": 45,
-  "avg_retention_ctr_score": 94.0,
+  "generated_at_utc": "2026-12-29T20:47:56.646765+00:00",
+  "total_pins_audited": 48,
+  "avg_retention_ctr_score": 94.1,
   "template_distribution": {
-    "amazon_finds_grid": 10,
+    "amazon_finds_grid": 11,
     "shop_the_look_collage": 15,
-    "native_creator_overlay": 13,
+    "native_creator_overlay": 14,
     "checklist_teaser": 3,
-    "magazine_cover": 3,
+    "magazine_cover": 4,
     "problem_solution_infographic": 1
   },
-  "mirrored_to_dist_pins": 45,
+  "mirrored_to_dist_pins": 48,
   "project_audits": [
     {
       "slug": "15-amazon-storage-deals-that-will-instantly-organize-small",
@@ -620,6 +620,61 @@
           "recommendations": [],
           "variant_index": 3,
           "pin_file": "output/pins/renter-friendly-peel-and-stick-kitchen-upgrade__v3_native_creator_overlay.png",
+          "exists_on_disk": true
+        }
+      ]
+    },
+    {
+      "slug": "seasonal-linen-closet-basket-refresh",
+      "variants_count": 3,
+      "avg_ctr_score": 94.7,
+      "variants": [
+        {
+          "template": "magazine_cover",
+          "headline": "The 4-Item Linen Closet System That Stays Tidy",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 3,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 1,
+          "pin_file": "output/pins/seasonal-linen-closet-basket-refresh__v1_magazine_cover.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "native_creator_overlay",
+          "headline": "Refresh a Tiny Hallway Linen Closet in 45 Minutes",
+          "retention_ctr_score": 100,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 5,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 2,
+          "pin_file": "output/pins/seasonal-linen-closet-basket-refresh__v2_native_creator_overlay.png",
+          "exists_on_disk": true
+        },
+        {
+          "template": "amazon_finds_grid",
+          "headline": "4 Amazon Organizers for Narrow Apartment Linen Closets",
+          "retention_ctr_score": 84,
+          "checks": {
+            "has_number_or_price_anchor": true,
+            "ctr_hook_strength": 1,
+            "mobile_headline_length_ok": true,
+            "unique_template_for_url": true,
+            "seo_description_and_alt_ok": true
+          },
+          "recommendations": [],
+          "variant_index": 3,
+          "pin_file": "output/pins/seasonal-linen-closet-basket-refresh__v3_amazon_finds_grid.png",
           "exists_on_disk": true
         }
       ]

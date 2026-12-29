@@ -1,6 +1,6 @@
 {
   "agent": "Agent 2 — Remodel & Conversion Architect",
-  "generated_at_utc": "2026-12-28T23:22:56.029708+00:00",
+  "generated_at_utc": "2026-12-29T20:47:10.685494+00:00",
   "briefs_count": 4,
   "remodel_briefs": [
     {
@@ -45,7 +45,7 @@
       "pin_strategy_variants": [
         {
           "variant": 1,
-          "template": "shop_the_look_collage",
+          "template": "native_creator_overlay",
           "hook_type": "Budget + Curiosity / Result",
           "hook_badge": "RENTER-SAFE • UNDER $27",
           "suggested_headline": "5-Ingredient Natural DIY Cleaning Sprays & Amber Under $27",
@@ -53,7 +53,7 @@
         },
         {
           "variant": 2,
-          "template": "native_creator_overlay",
+          "template": "shop_the_look_collage",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $27 Supply List for This Weekend Reset",
@@ -112,7 +112,7 @@
       "pin_strategy_variants": [
         {
           "variant": 1,
-          "template": "native_creator_overlay",
+          "template": "magazine_cover",
           "hook_type": "Budget + Curiosity / Result",
           "hook_badge": "RENTER-SAFE • UNDER $35",
           "suggested_headline": "16 Brilliant Bathroom Storage Ideas to Steal fro Under $35",
@@ -120,7 +120,7 @@
         },
         {
           "variant": 2,
-          "template": "shop_the_look_collage",
+          "template": "native_creator_overlay",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $35 Supply List for This Weekend Reset",
@@ -128,7 +128,7 @@
         },
         {
           "variant": 3,
-          "template": "magazine_cover",
+          "template": "shop_the_look_collage",
           "hook_type": "Mistake Prevention / Time Hook",
           "hook_badge": "60-MINUTE WEEKEND WIN",
           "suggested_headline": "Stop Wasting Space: Try This $35 Layout",
@@ -187,7 +187,7 @@
         },
         {
           "variant": 2,
-          "template": "shop_the_look_collage",
+          "template": "native_creator_overlay",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $29 Supply List for This Weekend Reset",
@@ -254,7 +254,7 @@
         },
         {
           "variant": 2,
-          "template": "problem_solution_infographic",
+          "template": "magazine_cover",
           "hook_type": "Supply Checklist / Buyer Intent",
           "hook_badge": "4-ITEM AMAZON LIST",
           "suggested_headline": "Exact $32 Supply List for This Weekend Reset",
