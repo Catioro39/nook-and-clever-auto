@@ -1,20 +1,20 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-29T20:47:11.248013+00:00",
+  "generated_at_utc": "2026-12-30T20:14:54.804891+00:00",
   "requested_count": 1,
   "produced_count": 1,
   "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 5,
+  "reserve_remaining_count": 7,
   "produced": [
     {
-      "slug": "seasonal-linen-closet-basket-refresh",
-      "title": "Small Hallway Linen Closet Refresh: 4 No-Drill Storage Upgrades",
-      "board_id": "seasonal-home-resets",
-      "v1_template": "magazine_cover",
+      "slug": "no-drill-gallery-wall-brass-light-under-50",
+      "title": "Build a $300-Look Gallery Wall with Cordless Brass Lighting for $46 (Zero Nails)",
+      "board_id": "budget-wall-art-decor",
+      "v1_template": "native_creator_overlay",
       "text_model_used": "reserve_vault",
       "image_model_used": "nano_banana_reserve",
-      "hero_image": "assets/photos/seasonal-linen-closet-basket-refresh-hero.jpg",
+      "hero_image": "assets/photos/no-drill-gallery-wall-brass-light-hero.jpg",
       "promoted_from_reserve": true
     }
   ],
