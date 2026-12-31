@@ -1,9 +1,9 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2026-12-30T20:14:54.810049+00:00",
+  "generated_at_utc": "2026-12-31T20:37:33.507040+00:00",
   "vision_enabled": false,
-  "total_checked": 17,
-  "approved": 17,
+  "total_checked": 18,
+  "approved": 18,
   "auto_healed_photos": 0,
   "quarantined": 0,
   "checks": [
@@ -121,6 +121,14 @@
     },
     {
       "slug": "small-reach-in-closet-organization-under-40",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "sunday-home-reset-natural-cleaning-caddy-under-30",
       "deterministic_ok": true,
       "deterministic_issues": [],
       "vision_checked": false,

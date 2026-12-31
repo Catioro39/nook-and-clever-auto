@@ -1,6 +1,6 @@
 {
   "agent": "Agent 5 — Safe Pinterest Publisher & Scheduler",
-  "generated_at_utc": "2026-12-30T20:15:38.225793+00:00",
+  "generated_at_utc": "2026-12-31T20:38:18.372243+00:00",
   "mode": "plan",
   "anti_ban_guardrails": {
     "daily_hard_cap": 3,
@@ -14,10 +14,10 @@
     "official_api_v5_status": "not_requested",
     "official_api_token_configured": false
   },
-  "total_scheduled_pins_ready": 51,
+  "total_scheduled_pins_ready": 54,
   "next_safe_batch_today": [
     {
-      "scheduled_date_est": "2026-12-31",
+      "scheduled_date_est": "2027-01-01",
       "scheduled_time_est": "08:30",
       "board_name": "Under $30 Amazon Home Organization Finds",
       "template": "amazon_finds_grid",
@@ -30,7 +30,7 @@
       "image_sha256": "90187c214d9c078990410f057344119ea8e9cff6b8877782cb1d02ad1eb4a289"
     },
     {
-      "scheduled_date_est": "2026-12-31",
+      "scheduled_date_est": "2027-01-01",
       "scheduled_time_est": "12:15",
       "board_name": "IKEA Hacks & Neo-Deco Thrift Furniture Flips",
       "template": "shop_the_look_collage",
@@ -43,7 +43,7 @@
       "image_sha256": "57be8424d5473ac8366931a598db9654581756834784373eb6901c2baa2f0b69"
     },
     {
-      "scheduled_date_est": "2026-12-31",
+      "scheduled_date_est": "2027-01-01",
       "scheduled_time_est": "16:30",
       "board_name": "Weekend Micro Makeovers & Cool Blue Sanctuaries",
       "template": "native_creator_overlay",

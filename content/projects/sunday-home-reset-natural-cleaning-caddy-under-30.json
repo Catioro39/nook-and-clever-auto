@@ -5,8 +5,8 @@
   "meta_description": "Replace cluttered neon plastic bottles under your sink with a grab-and-go $28 amber glass cleaning caddy—3 natural DIY spray recipes, exact ratios, and refill list.",
   "board_id": "seasonal-home-resets",
   "secondary_board_id": "under-30-amazon-finds",
-  "published_date": "2026-12-20",
-  "updated_date": "2026-12-20",
+  "published_date": "2026-12-31",
+  "updated_date": "2026-12-31",
   "hero_image": "assets/photos/sunday-cleaning-caddy-hero.jpg",
   "detail_image": "assets/photos/organization-detail.jpg",
   "trend_tag": "Sunday Reset Ritual",
@@ -91,13 +91,13 @@
   ],
   "pin_variants": [
     {
-      "template": "native_creator_overlay",
-      "hook_badge": "SUNDAY RESET • $28",
-      "headline": "3 DIY Cleaning Sprays That Replace 90% of Bottles",
-      "subheadline": "Renter stone-safe formulas • 25-minute Sunday reset setup",
-      "pin_title": "3 Natural DIY Cleaning Spray Recipes & $28 Amber Glass Caddy (Stone-Safe)",
-      "pin_description": "Ditch leaky neon plastic bottles under your sink! Build a calm $28 amber glass cleaning caddy with 3 stone-safe, streak-free natural spray recipes (including the soap + vinegar mistake that clogs triggers). Tap for exact ratios & Amazon links!",
-      "alt_text": "Warm oak and woven cleaning caddy on a sunlit counter holding three 16 oz amber glass spray bottles, waffle cloths, and a wooden brush."
+      "template": "amazon_finds_grid",
+      "hook_badge": "25-MINUTE RESET",
+      "headline": "The $28 Cleaning Caddy That Makes Sunday Resets Easy",
+      "subheadline": "Exact spray ratios + what never to mix in glass bottles",
+      "pin_title": "Aesthetic Under-Sink Cleaning Caddy Setup Under $30 (Full Supply List)",
+      "pin_description": "Tired of digging through sticky bottles under your rental sink? Pack these 3 amber glass sprays, waffle cloths, and scrub brush into one portable caddy for a 20-minute Sunday apartment reset.",
+      "alt_text": "Editorial sunlit kitchen counter with organized amber glass spray bottles and natural cleaning supplies."
     },
     {
       "template": "shop_the_look_collage",
@@ -109,13 +109,13 @@
       "alt_text": "Three minimalist labeled amber glass cleaning spray bottles neatly arranged in a small apartment kitchen caddy."
     },
     {
-      "template": "amazon_finds_grid",
-      "hook_badge": "25-MINUTE RESET",
-      "headline": "The $28 Cleaning Caddy That Makes Sunday Resets Easy",
-      "subheadline": "Exact spray ratios + what never to mix in glass bottles",
-      "pin_title": "Aesthetic Under-Sink Cleaning Caddy Setup Under $30 (Full Supply List)",
-      "pin_description": "Tired of digging through sticky bottles under your rental sink? Pack these 3 amber glass sprays, waffle cloths, and scrub brush into one portable caddy for a 20-minute Sunday apartment reset.",
-      "alt_text": "Editorial sunlit kitchen counter with organized amber glass spray bottles and natural cleaning supplies."
+      "template": "native_creator_overlay",
+      "hook_badge": "SUNDAY RESET • $28",
+      "headline": "3 DIY Cleaning Sprays That Replace 90% of Bottles",
+      "subheadline": "Renter stone-safe formulas • 25-minute Sunday reset setup",
+      "pin_title": "3 Natural DIY Cleaning Spray Recipes & $28 Amber Glass Caddy (Stone-Safe)",
+      "pin_description": "Ditch leaky neon plastic bottles under your sink! Build a calm $28 amber glass cleaning caddy with 3 stone-safe, streak-free natural spray recipes (including the soap + vinegar mistake that clogs triggers). Tap for exact ratios & Amazon links!",
+      "alt_text": "Warm oak and woven cleaning caddy on a sunlit counter holding three 16 oz amber glass spray bottles, waffle cloths, and a wooden brush."
     }
   ]
 }

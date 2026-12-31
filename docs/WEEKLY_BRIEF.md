@@ -1,8 +1,8 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2026-12-30 20:14 UTC
+- **Generated:** 2026-12-31 20:37 UTC
 - **Seasonal Lead Window (45–60d ahead):** January Home Reset & Cozy Winter Micro-Makeovers (publish now -> peaks ~February 2027)
-- **Live Signals Scanned:** 45 across 6 active US feeds
+- **Live Signals Scanned:** 49 across 6 active US feeds
 - **Board Gaps (0 guides yet):** None — all boards active!
 
 ## Blended Priority Queue (Live Trends + Proven Evergreen Winners)
@@ -42,7 +42,7 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Massive year-round US search volume; high conversion on bamboo shelves, woven baskets, and brass toilet-paper stands.
 
-### 8. [LIVE TREND • 62/100] Airtight Food Storage Jars Market Growth to 2035 Supported by Pantry Organization and Premium Storage Demand - IndexBox
-- **Board:** Small Laundry Room Organization & Utility Hacks
-- **Source:** Google News: Trending Home Organization (7d)
-- **Why / Signal:** Airtight Food Storage Jars Market Growth to 2035 Supported by Pantry Organization and Premium Storage Demand &nbsp;&nbsp; IndexBox
+### 8. [LIVE TREND • 61/100] The Best Pots-and-Pans Organizers for Less Chaotic Cabinets - Architectural Digest
+- **Board:** Under $30 Amazon Home Organization Finds
+- **Source:** Google News: Small Space Organization
+- **Why / Signal:** The Best Pots-and-Pans Organizers for Less Chaotic Cabinets &nbsp;&nbsp; Architectural Digest
