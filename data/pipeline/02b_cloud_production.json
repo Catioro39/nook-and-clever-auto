@@ -1,20 +1,20 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2026-12-31T20:37:33.502445+00:00",
+  "generated_at_utc": "2027-01-01T20:52:59.981347+00:00",
   "requested_count": 1,
   "produced_count": 1,
   "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 6,
+  "reserve_remaining_count": 5,
   "produced": [
     {
-      "slug": "sunday-home-reset-natural-cleaning-caddy-under-30",
-      "title": "Sunday Home Reset: Build a $28 Non-Toxic Amber Glass Cleaning Caddy",
-      "board_id": "seasonal-home-resets",
-      "v1_template": "amazon_finds_grid",
+      "slug": "no-drill-shower-corner-spa-caddy-reset",
+      "title": "No-Drill Rental Shower Spa Reset Under $50: Matte Black Corner Caddy + Amber Pumps",
+      "board_id": "renter-kitchen-bath",
+      "v1_template": "shop_the_look_collage",
       "text_model_used": "reserve_vault",
       "image_model_used": "nano_banana_reserve",
-      "hero_image": "assets/photos/sunday-cleaning-caddy-hero.jpg",
+      "hero_image": "assets/photos/no-drill-shower-corner-spa-hero.jpg",
       "promoted_from_reserve": true
     }
   ],
