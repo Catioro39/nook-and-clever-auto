@@ -1,9 +1,9 @@
 {
   "agent": "Agent QA — Editorial Sense & Vision Verifier",
-  "generated_at_utc": "2027-01-01T20:52:59.986665+00:00",
+  "generated_at_utc": "2027-01-02T18:57:24.951956+00:00",
   "vision_enabled": false,
-  "total_checked": 19,
-  "approved": 19,
+  "total_checked": 20,
+  "approved": 20,
   "auto_healed_photos": 0,
   "quarantined": 0,
   "checks": [
@@ -41,6 +41,14 @@
     },
     {
       "slug": "diy-textured-plaster-wall-art-under-25",
+      "deterministic_ok": true,
+      "deterministic_issues": [],
+      "vision_checked": false,
+      "verdict": "APPROVE",
+      "reason": "Passed deterministic editorial & image integrity checks."
+    },
+    {
+      "slug": "ikea-billy-bookcase-brass-lighting-library-hack-under-45",
       "deterministic_ok": true,
       "deterministic_issues": [],
       "vision_checked": false,

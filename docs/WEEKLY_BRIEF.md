@@ -1,8 +1,8 @@
 # Nook & Clever — Weekly Trend + Evergreen Intelligence Brief
 
-- **Generated:** 2027-01-01 20:52 UTC
+- **Generated:** 2027-01-02 18:57 UTC
 - **Seasonal Lead Window (45–60d ahead):** Spring Declutter & Pantry Reset (publish now -> peaks ~February 2027)
-- **Live Signals Scanned:** 49 across 6 active US feeds
+- **Live Signals Scanned:** 45 across 6 active US feeds
 - **Board Gaps (0 guides yet):** None — all boards active!
 
 ## Blended Priority Queue (Live Trends + Proven Evergreen Winners)
@@ -12,20 +12,20 @@
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** One of the highest-converting Amazon Associates categories on Pinterest; visual before/after triggers massive outbound clicks.
 
-### 2. [LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy
-- **Board:** Renter Friendly Kitchen & Bathroom Upgrades
+### 2. [LIVE TREND • 76/100] 24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces - Refinery29
+- **Board:** Under $30 Amazon Home Organization Finds
 - **Source:** Google News: Small Space Organization
-- **Why / Signal:** 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters &nbsp;&nbsp; Apartment Therapy
+- **Why / Signal:** 24 Renter-Friendly Amazon Fixtures & Storage Solutions for Small Spaces &nbsp;&nbsp; Refinery29
 
 ### 3. [EVERGREEN WINNER • 92/100] Tiny Reach-In Closet Double-Space Hacks Using Velvet Hangers & Tiered Rods
 - **Board:** Tiny Entryway & Small Closet Storage DIY
 - **Source:** Niche Evergreen Proven Bank (US Pinterest)
 - **Why / Signal:** Top Q1 + year-round search term; huge multi-item Amazon cart value (rod extenders, slim hangers, shelf dividers).
 
-### 4. [LIVE TREND • 62/100] This Renter-Friendly Redo Made Yellow-Toned Cabinets Look So Much Better - Apartment Therapy
+### 4. [LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters - Apartment Therapy
 - **Board:** Renter Friendly Kitchen & Bathroom Upgrades
 - **Source:** Google News: Small Space Organization
-- **Why / Signal:** This Renter-Friendly Redo Made Yellow-Toned Cabinets Look So Much Better &nbsp;&nbsp; Apartment Therapy
+- **Why / Signal:** 16 Brilliant Bathroom Storage Ideas to Steal from Real Homeowners and Renters &nbsp;&nbsp; Apartment Therapy
 
 ### 5. [EVERGREEN WINNER • 90/100] 5-Ingredient Natural DIY Cleaning Sprays & Amber Glass Refill Station
 - **Board:** Seasonal Home Resets, Cozy Hosting & Cleaning Hacks

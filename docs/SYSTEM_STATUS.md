@@ -1,6 +1,6 @@
 # Nook & Clever — Multi-Agent Growth System Status
 
-**Last Full Crew Run:** 2027-01-01 20:53 UTC  
+**Last Full Crew Run:** 2027-01-02 18:58 UTC  
 **Live Website:** https://nookandclever.nookclever.workers.dev  
 **Pinterest Auto-Publish Pin RSS:** https://nookandclever.nookclever.workers.dev/pins-rss.xml  
 
@@ -10,25 +10,25 @@
 
 | Agent | Role | Status | Key Output |
 | :--- | :--- | :--- | :--- |
-| **Agent 1** | Trend & Viral Niche Scout | OK | 49 live signals + 8 evergreen winners (`01_trend_queue.json`) |
+| **Agent 1** | Trend & Viral Niche Scout | OK | 45 live signals + 8 evergreen winners (`01_trend_queue.json`) |
 | **Agent 2** | Remodel & Conversion Architect | OK | 4 remodeled under-$50 blueprints (`02_remodel_briefs.json`) |
-| **Agent QA** | Editorial Sense & Vision Verifier | PASS | 19/19 approved, 0 photo fixes, 0 blocked (`02c_qa_verification.json`) |
-| **Agent 3** | Visual Retention & Hook Director | OK | 57 pins audited — Avg CTR Score **94.5/100** (`03_visual_audit.json`) |
-| **Agent 4** | Site & Conversion Builder | PASS | 19 guides + `pins-rss.xml` + FTC/RichPin/HowTo checks (`04_site_audit.json`) |
+| **Agent QA** | Editorial Sense & Vision Verifier | PASS | 20/20 approved, 0 photo fixes, 0 blocked (`02c_qa_verification.json`) |
+| **Agent 3** | Visual Retention & Hook Director | OK | 60 pins audited — Avg CTR Score **94.4/100** (`03_visual_audit.json`) |
+| **Agent 4** | Site & Conversion Builder | PASS | 20 guides + `pins-rss.xml` + FTC/RichPin/HowTo checks (`04_site_audit.json`) |
 | **Agent 5** | Safe Pinterest Publisher | OK | 3/3 safe pins queued today (`05_publish_queue.json`) |
 
 ## Visual Variety Distribution (Anti-Spam Guarantee)
-- **Templates Active:** `amazon_finds_grid`: 12, `checklist_teaser`: 3, `magazine_cover`: 6, `native_creator_overlay`: 17, `problem_solution_infographic`: 1, `shop_the_look_collage`: 18
-- **Pins Mirrored to Live CDN (`dist/pins/`):** 57 PNG files
+- **Templates Active:** `amazon_finds_grid`: 12, `checklist_teaser`: 3, `magazine_cover`: 7, `native_creator_overlay`: 18, `problem_solution_infographic`: 1, `shop_the_look_collage`: 19
+- **Pins Mirrored to Live CDN (`dist/pins/`):** 60 PNG files
 
 ## Next 4 Remodeled Opportunities Ready to Produce
 
 1. **[EVERGREEN WINNER • 95/100] Rental Pantry Organization With Clear Turntables & Und (Renter-Safe DIY Under $29)**
    - Board: `Under $30 Amazon Home Organization Finds` | Budget: `$29` | Templates: `native_creator_overlay, shop_the_look_collage, amazon_finds_grid`
-1. **[LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real (Renter-Safe DIY Under $35)**
-   - Board: `Renter Friendly Kitchen & Bathroom Upgrades` | Budget: `$35` | Templates: `magazine_cover, native_creator_overlay, shop_the_look_collage`
 1. **[EVERGREEN WINNER • 92/100] Tiny Reach-In Closet Double-Space Hacks Using Velvet H (Renter-Safe DIY Under $32)**
-   - Board: `Tiny Entryway & Small Closet Storage DIY` | Budget: `$32` | Templates: `amazon_finds_grid, native_creator_overlay, checklist_teaser`
+   - Board: `Tiny Entryway & Small Closet Storage DIY` | Budget: `$32` | Templates: `magazine_cover, native_creator_overlay, shop_the_look_collage`
+1. **[LIVE TREND • 62/100] 16 Brilliant Bathroom Storage Ideas to Steal from Real (Renter-Safe DIY Under $35)**
+   - Board: `Renter Friendly Kitchen & Bathroom Upgrades` | Budget: `$35` | Templates: `amazon_finds_grid, native_creator_overlay, checklist_teaser`
 1. **[EVERGREEN WINNER • 90/100] 5-Ingredient Natural DIY Cleaning Sprays & Amber Glass (Renter-Safe DIY Under $27)**
    - Board: `Seasonal Home Resets, Cozy Hosting & Cleaning Hacks` | Budget: `$27` | Templates: `shop_the_look_collage, magazine_cover, native_creator_overlay`
 

@@ -1,20 +1,20 @@
 {
   "agent": "Agent 2.5 — Autonomous Cloud Content Producer",
-  "generated_at_utc": "2027-01-01T20:52:59.981347+00:00",
+  "generated_at_utc": "2027-01-02T18:57:24.946618+00:00",
   "requested_count": 1,
   "produced_count": 1,
   "promoted_from_reserve_count": 1,
   "reserve_added_count": 0,
-  "reserve_remaining_count": 5,
+  "reserve_remaining_count": 10,
   "produced": [
     {
-      "slug": "no-drill-shower-corner-spa-caddy-reset",
-      "title": "No-Drill Rental Shower Spa Reset Under $50: Matte Black Corner Caddy + Amber Pumps",
-      "board_id": "renter-kitchen-bath",
-      "v1_template": "shop_the_look_collage",
+      "slug": "ikea-billy-bookcase-brass-lighting-library-hack-under-45",
+      "title": "Make a Basic White IKEA Billy Bookcase Look Built-In for $39 (Zero Hardwiring)",
+      "board_id": "ikea-thrift-flips",
+      "v1_template": "magazine_cover",
       "text_model_used": "reserve_vault",
       "image_model_used": "nano_banana_reserve",
-      "hero_image": "assets/photos/no-drill-shower-corner-spa-hero.jpg",
+      "hero_image": "assets/photos/ikea-billy-brass-library-hero.jpg",
       "promoted_from_reserve": true
     }
   ],
